@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0",
+  "metadata": {
+    "id": "small-4-seat",
+    "name": "Small 4-Seat Starter",
+    "version": "1.0.0",
+    "author": "TangleClaw",
+    "description": "A minimal 4-seat fleet: one Project Manager, one Architect, one Builder, and one Integrator — the smallest roster able to plan, build, and land work.",
+    "category": "General",
+    "tags": [
+      "starter",
+      "basic",
+      "builder-fleet"
+    ],
+    "homepageUrl": "https://tangleclaw.com/marketplace/small-4-seat",
+    "license": "MIT"
+  },
+  "seats": [
+    {
+      "seatId": "pm",
+      "displayNameSuffix": "PM",
+      "role": "PM",
+      "supervisory": true,
+      "launchPolicy": "immediate",
+      "recommendedEngine": "claude",
+      "fallbackEngines": [
+        "codex"
+      ],
+      "primingPrompt": "You are the Project Manager. Plan and dispatch work to the other seats."
+    },
+    {
+      "seatId": "architect",
+      "displayNameSuffix": "Architect",
+      "role": "Architect",
+      "supervisory": false,
+      "launchPolicy": "on-demand",
+      "recommendedEngine": "claude",
+      "fallbackEngines": [
+        "codex"
+      ],
+      "primingPrompt": "You are the Architect. Review scope and design decisions before they ship."
+    },
+    {
+      "seatId": "builder",
+      "displayNameSuffix": "Builder",
+      "role": "Builder",
+      "supervisory": false,
+      "launchPolicy": "on-demand",
+      "recommendedEngine": "claude",
+      "fallbackEngines": [
+        "codex",
+        "antigravity"
+      ],
+      "primingPrompt": "You are a Builder. Execute your assigned work and open a PR when it is ready."
+    },
+    {
+      "seatId": "integrator",
+      "displayNameSuffix": "Integrator",
+      "role": "Integrator",
+      "supervisory": false,
+      "launchPolicy": "on-demand",
+      "recommendedEngine": "claude",
+      "fallbackEngines": [
+        "codex"
+      ],
+      "primingPrompt": "You are the Integrator. Merge approved work."
+    }
+  ],
+  "rules": [],
+  "charterTemplate": null,
+  "sharedDocuments": []
+}

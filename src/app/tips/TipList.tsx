@@ -3,6 +3,12 @@ import { ChevronDown } from "lucide-react";
 import { tips } from "@/data/tips";
 import { Command, Explorer, matches } from "../components/Explorer";
 
+const related: Record<string, string> = {
+  "privacy-mode": "help-settings",
+  "workload-receipts": "help-continuity",
+  "multi-engine": "help-engines",
+  "portable-fleet": "help-fleets-and-roles",
+};
 export default function TipList() {
   return (
     <Explorer
@@ -46,6 +52,14 @@ export default function TipList() {
                       ))}
                     </ol>
                     {t.snippet && <Command text={t.snippet} />}
+                    <a className="inlineLink" href={"/docs/" + related[t.slug]}>
+                      Read the guide →
+                    </a>
+                    {t.slug === "portable-fleet" && (
+                      <a className="inlineLink" href="/marketplace#small-4-seat">
+                        Inspect the starter →
+                      </a>
+                    )}
                   </details>
                 </article>
               ))}

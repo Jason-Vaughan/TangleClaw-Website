@@ -1,9 +1,9 @@
 const roles = [
-  ["Architect", "Design & specs", "Claude / Gemini"],
+  ["Architect", "Design & specs", "Claude Code"],
   ["Parallel builders", "Implementation", "Codex / Aider"],
-  ["Reviewers", "Code & diff review", "Codex / Grok"],
-  ["QA / Verifier", "Evidence checks", "Gemini / Claude"],
-  ["Observer", "Health & drift", "Antigravity"],
+  ["Reviewers", "Code & diff review", "Codex / Grok Build"],
+  ["QA / Verifier", "Evidence checks", "Antigravity (Gemini)"],
+  ["Observer", "Health & drift", "OpenClaw"],
 ];
 const tiers = [
   ["Human Operator", "Final approval", "var(--tc-gold)"],

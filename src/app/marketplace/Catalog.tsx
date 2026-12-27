@@ -2,14 +2,13 @@
 import { Boxes, ChevronDown, FlaskConical, GitBranch, PenTool } from "lucide-react";
 import { packs } from "@/data/fleet-packs";
 import { Explorer, matches } from "../components/Explorer";
-import { source } from "../links";
 
 const icons = [Boxes, GitBranch, PenTool, FlaskConical];
 
 export default function Catalog() {
   return (
     <Explorer
-      filters={["Engineering", "Creative Studio", "Research"]}
+      filters={["General", "Engineering", "Creative Studio", "Research"]}
       placeholder="Search packs, roles or engines"
     >
       {(q, filter) => {
@@ -33,11 +32,6 @@ export default function Catalog() {
             <div className="pair cards">
               {items.map((pack) => {
                 const Icon = icons[packs.indexOf(pack)];
-                const excerpt = {
-                  schemaVersion: "1.0",
-                  metadata: { id: pack.id, name: pack.name },
-                  seats: pack.roles.map((role) => ({ role })),
-                };
                 return (
                   <article className="panel pack" key={pack.id}>
                     <div className="meta">
@@ -56,22 +50,19 @@ export default function Catalog() {
                         <span key={e}>{e}</span>
                       ))}
                     </div>
-                    <details>
-                      <summary>
-                        Preview blueprint &amp; import <ChevronDown />
-                      </summary>
-                      <code>{pack.id}.fleet.json</code>
-                      <p>
-                        {pack.builtIn
-                          ? "Open the Guided Setup Wizard and choose Fleet Spec. Select the Small 4-Seat Starter, validate it and review the import plan before applying it."
-                          : "This concept is not available for download. To try the workflow today, open Fleet Spec in the Guided Setup Wizard and select the built-in starter or paste your own blueprint. Validate it and review the import plan."}
-                      </p>
-                      <p>Illustrative excerpt · incomplete file</p>
-                      <pre>{JSON.stringify(excerpt, null, 2)}</pre>
-                      <a className="inlineLink" href={source + "/lib/v6/fleet-template-spec.js"}>
-                        View the import schema ↗
+                    {pack.builtIn ? (
+                      <a className="inlineLink" href="#small-4-seat">
+                        Inspect this template ↑
                       </a>
-                    </details>
+                    ) : (
+                      <details>
+                        <summary>
+                          Preview roles <ChevronDown />
+                        </summary>
+                        <p>{pack.roles.join(" · ")}</p>
+                        <p>This TangleStore concept is not yet available for download.</p>
+                      </details>
+                    )}
                   </article>
                 );
               })}

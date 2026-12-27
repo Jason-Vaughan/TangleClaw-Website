@@ -1,8 +1,9 @@
+import fleet from "../../public/small-4-seat.fleet.json";
 export const packs = [
   {
     id: "small-4-seat",
     name: "Small 4-Seat Starter",
-    category: "Engineering",
+    category: fleet.metadata.category,
     roles: ["Project Manager", "Architect", "Builder", "Integrator"],
     engines: ["Claude Code", "Codex", "Antigravity"],
     summary:

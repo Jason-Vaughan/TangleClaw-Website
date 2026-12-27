@@ -1,0 +1,65 @@
+[
+  {
+    "file": "01-dashboard-multi-engine.png",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 717118,
+    "sha256": "4683aeb296ed2f93c1b00a7acdac4e2adb24c5cd03b5e5612428a1b835790204"
+  },
+  {
+    "file": "02-wizard-small-4-seat-preview.png",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 1099345,
+    "sha256": "a72481bad4d8695bc1d85118bb9d4c84d0f07188294fde9149f8e96c1f64828f"
+  },
+  {
+    "file": "03-wizard-small-4-seat-configure.png",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 1137606,
+    "sha256": "2cec7955e03db2e1c65545117517b218a894ee0424a6ffe92d88ac683a0d5f2a"
+  },
+  {
+    "file": "04-wizard-small-4-seat-live.png",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 1161283,
+    "sha256": "9f05a8f958e997bb52cc5f21e0c0d750bfb050002ccb4794675b9b02e98a2e2d"
+  },
+  {
+    "file": "05-help-drawer-and-privacy-toggle.png",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 929844,
+    "sha256": "76532cdf736089c92cdea683c99a94f311f2d26ea2e33e7d058ab6740bf28096"
+  },
+  {
+    "file": "06-help-show-me-spotlight.png",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 153804,
+    "sha256": "421fa917f1f972780d3de153191f2f44be0cb030e774d63e97080a50c2d9fb03"
+  },
+  {
+    "file": "07-admin-fleet-settings.png",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 345817,
+    "sha256": "433f22f2df10f074b1c208ecb415989161037f09183707516dc75fe10b4aa3f7"
+  },
+  {
+    "file": "08-decision-card-and-medusa.png",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 1356849,
+    "sha256": "97888ab4dffb8e23e16f7fefa6a1142ee0fa41af471874172b6053d4aecb424c"
+  },
+  {
+    "file": "09-global-settings-engines.png",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 243994,
+    "sha256": "d6fb29eb47268cf8264641d2ee4edbab6bdb29ae3c5d59310b8a41d6f3f525a8"
+  }
+]

@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { Brand } from "./components/Brand";
+import { Gallery, Walkthrough } from "./components/Captures";
 import FleetTopologyDiagram from "./components/FleetTopologyDiagram";
 import { repo } from "./links";
 
@@ -108,9 +109,9 @@ export default function Home() {
             <span>Evidence-backed.</span>
           </h1>
           <p className="lede">
-            Run Claude Code, OpenAI Codex, Aider, Grok Build and Antigravity (with Gemini) side by
-            side on your Mac. TangleClaw is an open-source, local-first workspace for assigning
-            work, reviewing evidence and deciding what ships.
+            Run Claude Code, Codex, Grok Build, Antigravity (Gemini) and Aider on your Mac. Connect
+            remote OpenClaw sessions. TangleClaw is an open-source, local-first workspace for
+            assigning work, reviewing evidence and deciding what ships.
           </p>
           <div className="actions">
             <a href={repo} className="button primary">
@@ -125,7 +126,9 @@ export default function Home() {
             </Link>
           </div>
         </div>
+        <Gallery />
       </div>
+      <Walkthrough home />
       <section>
         <small>Why TangleClaw</small>
         <h2>From scattered terminals to one workspace</h2>
@@ -159,7 +162,8 @@ export default function Home() {
                 <div className="tags">
                   {[
                     "Claude Code",
-                    "OpenAI Codex",
+                    "Codex",
+                    "OpenClaw",
                     "Aider",
                     "Grok Build",
                     "Antigravity (Gemini)",

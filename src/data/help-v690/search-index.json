@@ -1,0 +1,1590 @@
+{
+  "schema": "tc.public-help-kb/v1",
+  "version": "6.9.0",
+  "sections": [
+    {
+      "citation": "help-settings#settings",
+      "pageId": "help-settings",
+      "pageTitle": "Settings",
+      "anchor": "settings",
+      "heading": "Settings",
+      "text": "Where TangleClaw's settings live, how to change them, and which ones need care. Every setting named here has an entry in `docs/settings-registry.json`, the single source of truth the in-product help searches; the [Configuration Reference](../configuration-reference.md) holds the long-form detail.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-settings#global-settings",
+      "pageId": "help-settings",
+      "pageTitle": "Settings",
+      "anchor": "global-settings",
+      "heading": "Global settings",
+      "text": "Global settings live in `config.json` under the TangleClaw home directory and apply to every project on the install. Each entry says how its setting is changed and names the routes that really return and save it. Most are read with `GET /api/config` and changed with `PATCH /api/config`, or from the dashboard's gear menu (Settings). `PATCH /api/config` answers 200 for a field it does not store, so a 200 alone does not mean a setting was saved: read it back. Most settings take effect at once. The listener settings (`serverPort`, `ttydPort`, `bindAllInterfaces`, `httpsEnabled`, `httpsCertPath`, `httpsKeyPath`, `ingressMode`) take effect after a restart, and the save that changes one answers `requiresRestart: true`. The few read once at start (`logLevel`, `updateCheckIntervalMs`, `modelStatusIntervalMs`) need a restart as well. What Caddy serves (`publicDomain` and the settings whose names begin with `caddy`) changes when the Caddyfile is generated again with `node scripts/ingress-cutover.js --to caddy`.\n\nThe registry classifies each setting by exposure: `ui` settings have a dashboard control, `api` settings are set through the routes only, `file` settings are set by hand in the file the entry names because no settings route saves them, and `internal` settings are written by TangleClaw itself and are listed for completeness, never as something to edit. Each setting also carries a risk level: `safe` (reversible from the same control), `sensitive` (changes who can reach TangleClaw or its machine, what runs or is spent on your behalf, or a credential) or `destructive` (can lose data or end work that cannot be resumed; no setting carries this today). An entry with no stored default says so, and its text says what happens while the setting is absent.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-settings#project-settings",
+      "pageId": "help-settings",
+      "pageTitle": "Settings",
+      "anchor": "project-settings",
+      "heading": "Project settings",
+      "text": "Project settings live in the project's own `.tangleclaw/project.json` and apply to that project's sessions. Most are changed with `PATCH /api/projects/:name`, or from Project Settings (the gear on a project card or the `#/settings` route in the Fleet Shell); `acceptFolderTrust` is the exception, which only the Operator may change (a project's own session is answered `403 OPERATOR_ONLY`). `GET /api/projects/:name` returns many of them, not all: an entry that does not name it can be read only in the file. Some settings, such as `testCommand`, are set only by hand in that file, and `PATCH` ignores them without saying so. A project's own session can read and write that file directly, so a project setting is never a security boundary against the project itself.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-settings#secrets-and-internal-values",
+      "pageId": "help-settings",
+      "pageTitle": "Settings",
+      "anchor": "secrets-and-internal-values",
+      "heading": "Secrets and internal values",
+      "text": "Four values are secrets. They are the delete password, the admin password hash, the service token and Admin-PM's own access token (`apiToken` inside `master`). The registry and the help never carry them, and `GET /api/config` leaves them out. Only the service token can be read back: Settings shows it to a signed-in operator on request. Internal settings such as `setupComplete` and `loginOptOutAt` are records TangleClaw writes about itself. If a value looks wrong, correct it through the flow that writes it rather than by hand.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-settings#https-and-remote-access",
+      "pageId": "help-settings",
+      "pageTitle": "Settings",
+      "anchor": "https-and-remote-access",
+      "heading": "HTTPS and remote access",
+      "text": "Two ingress modes exist. In `direct` mode TangleClaw serves its own port and, when `httpsEnabled` is on with a certificate and key path, its own HTTPS. In `caddy` mode Caddy fronts the server on `caddyHttpsPort` and owns TLS. Two locks can stand in front of the dashboard then. One is TangleClaw's own login, which is asked for while `authEnabled` is on. Switching it off takes effect only if TangleClaw can see in the Caddyfile that no site beyond `localhost` lets another machine in without a password; otherwise the login keeps asking. The other is a password that Caddy itself asks for, wherever its Caddyfile holds one. The cutover script writes one if `authEnabled` is on, a Caddy user and password are stored, and TangleClaw's login does not guard the door by itself yet, as before the first account exists. `scripts/gate-fallback.js` puts one in place when the login is broken. Switching `authEnabled` does not change the Caddyfile. Switch modes with `node scripts/ingress-cutover.js`, because a changed `ingressMode` alone moves neither the ports nor the Caddyfile. In `caddy` mode `publicDomain` adds an ACME site on 443 and `caddyTailnetHost` adds a gated site on the canonical tailnet name. Links TangleClaw builds for a remote operator use the configured public domain or tailnet host, never a request header. `bindAllInterfaces` opens the raw Node listener to every interface and is the deliberate opt-out from the secure default. It is ignored in `caddy` mode, which is the preferred way to reach the dashboard from elsewhere.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-settings#login-and-operator-proof",
+      "pageId": "help-settings",
+      "pageTitle": "Settings",
+      "anchor": "login-and-operator-proof",
+      "heading": "Login and operator proof",
+      "text": "`authEnabled` turns the login gate on. While it is off the install is open: the dashboard is recognised by its request shape, and every action that grants or widens authority over sessions (approving rules, granting coordinator or reviewer roles, minting a release lease) is refused until a signed-in operator asks for it. Turn the login on, sign in, and send the request again. `serviceTokenEnabled` adds a bearer-token gate to the machine-to-machine routes.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-settings#finding-a-setting",
+      "pageId": "help-settings",
+      "pageTitle": "Settings",
+      "anchor": "finding-a-setting",
+      "heading": "Finding a setting",
+      "text": "Search the knowledge base for the setting's name or what it does; every registry entry is its own addressable section, so a query such as \"change the default engine\" returns the setting, its default and its routes alongside the guide that explains it.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-engines#engines",
+      "pageId": "help-engines",
+      "pageTitle": "Engines",
+      "anchor": "engines",
+      "heading": "Engines",
+      "text": "An engine is the AI coding tool a session runs: Claude Code, Codex, Aider, Antigravity, Grok Build or OpenClaw, each described by an engine profile. This page covers the choices an operator makes; the [Engine Guide](../engine-guide.md) covers how profiles work and how to add one.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-engines#change-the-default-engine",
+      "pageId": "help-engines",
+      "pageTitle": "Engines",
+      "anchor": "change-the-default-engine",
+      "heading": "Change the default engine",
+      "text": "The global `defaultEngine` setting names the engine new projects start with and the engine Admin-PM follows when it pins none. Change the default engine from Settings in the dashboard, or with `PATCH /api/config` and a body of `{\"defaultEngine\": \"codex\"}`. The default is used only when that engine is installed; otherwise TangleClaw substitutes the first installed engine, by id, and logs the substitution. `PATCH /api/config` refuses an id that matches no engine profile; one written into the file by hand is kept, so that the typo is reported by name.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-engines#choosing-an-engine-per-project",
+      "pageId": "help-engines",
+      "pageTitle": "Engines",
+      "anchor": "choosing-an-engine-per-project",
+      "heading": "Choosing an engine per project",
+      "text": "A project records its `engine` when it is created or attached: the one chosen, or else the global default at that moment. It keeps that engine when the default changes later. Change it from Project Settings, or with `PATCH /api/projects/:name` and an engine id; `null` is answered with 200 and changes nothing. Changing a project's engine resets its `defaultLaunchMode` to `default` and clears its `model` and `effort`, unless the same save names new ones, because all three belong to the engine they were chosen for.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-engines#launch-modes",
+      "pageId": "help-engines",
+      "pageTitle": "Engines",
+      "anchor": "launch-modes",
+      "heading": "Launch modes",
+      "text": "Each engine profile declares launch modes (for example `default` and `bypassPermissions`). A project's `defaultLaunchMode` is the mode it launches in, and `showLaunchModePicker` decides whether the launcher asks first, on an engine with more than one mode, or goes straight to that mode. A mode such as `bypassPermissions` runs without asking for approval, so hiding the picker over it needs an explicit confirmation. The same mode key can mean different things on different engines, which is why a mode does not move with the project to another engine.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-engines#engine-detection",
+      "pageId": "help-engines",
+      "pageTitle": "Engines",
+      "anchor": "engine-detection",
+      "heading": "Engine detection",
+      "text": "TangleClaw detects installed engines through each profile's detection strategy and shows the result on the dashboard. A project configured for an engine that is not installed still registers; its launch refuses and says which engine is missing.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-engines#switching-an-engine-mid-sprint",
+      "pageId": "help-engines",
+      "pageTitle": "Engines",
+      "anchor": "switching-an-engine-mid-sprint",
+      "heading": "Switching an engine mid-sprint",
+      "text": "Every fleet role is engine-agnostic. To move a lane between engines, change the project's engine and relaunch; a coordinator lane uses a governed rotation so its continuity capsule carries over. See the Continuity page for the rotation.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-models-and-quota#models-and-quota",
+      "pageId": "help-models-and-quota",
+      "pageTitle": "Models and quota",
+      "anchor": "models-and-quota",
+      "heading": "Models and quota",
+      "text": "Which model a session runs, how much reasoning effort it uses, and how TangleClaw watches provider usage so a fleet does not run out of quota mid-sprint.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-models-and-quota#choosing-a-model",
+      "pageId": "help-models-and-quota",
+      "pageTitle": "Models and quota",
+      "anchor": "choosing-a-model",
+      "heading": "Choosing a model",
+      "text": "A launch can name a model and an effort for itself; without one the project's own `model` and `effort` apply. The global `defaultModel` and `defaultEffort` come last, and only for a session that runs the global default engine. Admin-PM can be pinned to its own through the `master` settings. `null` lets the engine choose. Model ids are the provider's own (for example `claude-fable-5-1`). TangleClaw refuses an id the engine does not offer: the settings routes answer 400, and a launch is refused before it starts where the engine's model list can be read by then.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-models-and-quota#usage-windows",
+      "pageId": "help-models-and-quota",
+      "pageTitle": "Models and quota",
+      "anchor": "usage-windows",
+      "heading": "Usage windows",
+      "text": "The Usage panel on the dashboard shows each provider's rolling usage windows, the weekly reset schedule, and the recommended model tier for Builder lanes given what is left. A coordinator reads the same numbers through `GET /api/usage/windows` to decide how many lanes to keep busy; `GET /api/usage/probe` returns the last answer of each engine's own usage command.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-models-and-quota#eval-audit-mode-and-its-cost",
+      "pageId": "help-models-and-quota",
+      "pageTitle": "Models and quota",
+      "anchor": "eval-audit-mode-and-its-cost",
+      "heading": "Eval audit mode and its cost",
+      "text": "A project's `evalAuditMode` turns on a session-quality judge that scores a sample of responses with a smaller judge model. Its sampling cadence, the judge model, a per-session cost cap and the retention window are all part of the setting, so the cost of auditing is visible before it is spent.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-models-and-quota#when-a-model-is-unavailable",
+      "pageId": "help-models-and-quota",
+      "pageTitle": "Models and quota",
+      "anchor": "when-a-model-is-unavailable",
+      "heading": "When a model is unavailable",
+      "text": "TangleClaw checks the providers' status pages (`modelStatusIntervalMs`) and shows a provider's trouble on the engine badge of a project card. A session whose model TangleClaw could not confirm says so on its page, with a button to check it again. What the engine itself reports, such as a rate limit, is in the session's terminal. The lane's workload report should move to blocked so a coordinator can reroute the work.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-fleets-and-roles#fleets-and-roles",
+      "pageId": "help-fleets-and-roles",
+      "pageTitle": "Fleets and roles",
+      "anchor": "fleets-and-roles",
+      "heading": "Fleets and roles",
+      "text": "How a set of projects becomes a fleet, who coordinates it, and which roles carry authority.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-fleets-and-roles#admin-pm",
+      "pageId": "help-fleets-and-roles",
+      "pageTitle": "Fleets and roles",
+      "anchor": "admin-pm",
+      "heading": "Admin-PM",
+      "text": "Admin-PM leads the Admin Fleet across all projects. In Admin Fleet Settings, choose its access level (`read-only`, `suggest` or `write`), an optional pinned engine, model and effort, its launch mode, its scope and whether it starts at boot. Choose `write` carefully. It gives a persistent agent write access across the fleet.\n\n**May set up projects and fleets** is off by default. Only the Operator can turn it on after reviewing the list of actions. It requires `write` access and an active API token. Save leaves the switch alone. The Operator can turn it off at any time, and lowering access below `write` turns it off automatically.\n\nThe switch grants API permission only. Stricter Hard rules can still prevent Admin-PM from using it. For example, the shipped “Read-only” rule limits changes to session lifecycle actions.\n\nWith this permission, Admin-PM can ask the API to do the following.\n\n- Create, import, archive and unregister projects without deleting files. Projects that Admin-PM creates start with folder trust enabled. Imported projects start with it disabled. Only the Operator can change that setting.\n- Change a project's engine, Medusa, Medusa wake, tags, default launch mode and launch-mode picker. Admin-PM can plan a folder move. The Operator runs it.\n- Create groups, change a group's name, description and shared folder, add or remove members, sync the shared folder and register shared documents.\n- Propose rules for the Operator to activate and open a new seat's first assignment.\n- Add seats to an existing fleet with a Fleet Coordinator. The seats answer to that coordinator and start in Bypass by default, without permission questions.\n\nVersion 2 added the ability to add seats. If the Operator approved an earlier list, the server refuses this action until the Operator turns the switch off and back on to consent to version 2.\n\nAdmin-PM must wait for a direct instruction from the Operator in the Operator's own window before archiving or unregistering a project or removing a group member. Discord and other sessions cannot give that instruction. The server checks the switch, access level, API token, authority generation and consent version. It cannot verify who gave the instruction.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-fleets-and-roles#fleet-coordinators",
+      "pageId": "help-fleets-and-roles",
+      "pageTitle": "Fleets and roles",
+      "anchor": "fleet-coordinators",
+      "heading": "Fleet coordinators",
+      "text": "A project with `fleetCoordinator` enabled, and an active `project-manager` coordinator role, may provision and govern its own sibling fleet. Only a signed-in operator grants it, through the Fleet Coordinator toggle in Project Settings or `POST /api/tc/fleet/coordinator`. Coordinator roles (`architect`, `project-manager`) are the operator's durable statements of who decides; a rotation may be prepared only under an active role.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-fleets-and-roles#reviewer-roles-and-release-leases",
+      "pageId": "help-fleets-and-roles",
+      "pageTitle": "Fleets and roles",
+      "anchor": "reviewer-roles-and-release-leases",
+      "heading": "Reviewer roles and release leases",
+      "text": "Release-qualification receipts are signed by three independent roles: PRR-A, PRR-B and the Architect. The Architect is an operator-granted coordinator role; the two PRR roles are operator grants in the release-lease registry, never inferred from a project's name. Grant both PRR roles before enabling the Release Lease policy; the Release Leases panel's policy card says whether that precondition is met.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-fleets-and-roles#workload-receipts-and-nudges",
+      "pageId": "help-fleets-and-roles",
+      "pageTitle": "Fleets and roles",
+      "anchor": "workload-receipts-and-nudges",
+      "heading": "Workload receipts and nudges",
+      "text": "Every lane reports its workload (`working`, `waiting-external`, `blocked`, `complete`) with a clearance; a coordinator reads the fleet's capacity from those receipts. A project's `workloadNudge` setting decides whether a lane whose report expired is nudged, and which coordinator is told after how long when the nudge goes unanswered. With no coordinator to tell, TangleClaw records that the operator is owed the news, and a notice goes out only while the Discord bridge is on.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-fleets-and-roles#utility-seats-and-tags",
+      "pageId": "help-fleets-and-roles",
+      "pageTitle": "Fleets and roles",
+      "anchor": "utility-seats-and-tags",
+      "heading": "Utility seats and tags",
+      "text": "Project `tags` filter the project list. The `admin-fleet-utility-seat` tag marks a utility seat that ordinary lists and wizards hide while the Admin Fleet pill keeps it reachable.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-fleets-and-roles#groups-and-shared-documents",
+      "pageId": "help-fleets-and-roles",
+      "pageTitle": "Fleets and roles",
+      "anchor": "groups-and-shared-documents",
+      "heading": "Groups and shared documents",
+      "text": "A project group links related projects and can inject shared documents into their engine configs at launch. Lock a shared document before editing its contents, attest the edit, and unlock it so other sessions can proceed.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-continuity#continuity",
+      "pageId": "help-continuity",
+      "pageTitle": "Continuity",
+      "anchor": "continuity",
+      "heading": "Continuity",
+      "text": "How a session's context survives a clear, a wrap, a relaunch or an engine change.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-continuity#launch-primes-and-handoffs",
+      "pageId": "help-continuity",
+      "pageTitle": "Continuity",
+      "anchor": "launch-primes-and-handoffs",
+      "heading": "Launch primes and handoffs",
+      "text": "A launch delivers a prime: the session's identity, the project's rules, the current state and the task. `silentPrime` delivers it silently rather than as typed input. The project's `launchSequence` settings decide where a paste-only engine's rules come from, how long a launch may stay unready, and who clears a held launch. The previous session's forward notes come from `.prawduct/.handoff-notes.md`, which only a clear consumes.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-continuity#wrapping-a-session",
+      "pageId": "help-continuity",
+      "pageTitle": "Continuity",
+      "anchor": "wrapping-a-session",
+      "heading": "Wrapping a session",
+      "text": "A wrap closes a session's train: it commits, runs the project's test and lint commands, updates the changelog and the optional indexes, and can open a pull request. `wrapSections` chooses which summary sections render and `wrapStepOverrides` adjusts individual steps. `wrapKeepSessionRunning` decides what happens to the session afterwards when the caller did not say.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-continuity#governed-refresh-and-rotation",
+      "pageId": "help-continuity",
+      "pageTitle": "Continuity",
+      "anchor": "governed-refresh-and-rotation",
+      "heading": "Governed refresh and rotation",
+      "text": "A coordinator session grows a long context. Its `lifecyclePolicy` sets how often it refreshes, the low-context threshold that makes a refresh due, and the longest deferral allowed. A governed rotation captures a continuity capsule, replaces the session, and resumes from the capsule, so the role survives the session.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-continuity#chunk-boundaries",
+      "pageId": "help-continuity",
+      "pageTitle": "Continuity",
+      "anchor": "chunk-boundaries",
+      "heading": "Chunk boundaries",
+      "text": "A chunk is complete only once a durable receipt records it: the exact commit, the verification evidence, a plan checkpoint, and the builder's own acknowledgment. A clear is taken only after that receipt exists; a compaction never advances the train.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-continuity#recovering-a-held-launch",
+      "pageId": "help-continuity",
+      "pageTitle": "Continuity",
+      "anchor": "recovering-a-held-launch",
+      "heading": "Recovering a held launch",
+      "text": "A launch that needs an operator's clearance appears in the Recovery panel. Clearing it names the exact launch binding the operator read, so a stale page can never clear the wrong launch.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-advisor-and-discord#advisor-and-discord",
+      "pageId": "help-advisor-and-discord",
+      "pageTitle": "Advisor and Discord",
+      "anchor": "advisor-and-discord",
+      "heading": "Advisor and Discord",
+      "text": "The two surfaces that reach an operator away from the desk: the Advisor's second opinion, and the Discord operator bridge.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-advisor-and-discord#the-advisor",
+      "pageId": "help-advisor-and-discord",
+      "pageTitle": "Advisor and Discord",
+      "anchor": "the-advisor",
+      "heading": "The Advisor",
+      "text": "The Advisor (Morpheus) is a second global role beside Admin-PM, the Admin Fleet's lead seat, always zero-privilege: tool-stripped at launch, with its own filesystem sandbox, never able to launch, kill or wrap a session. Ask it for a read of the fleet, never for an action.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-advisor-and-discord#the-discord-operator-bridge",
+      "pageId": "help-advisor-and-discord",
+      "pageTitle": "Advisor and Discord",
+      "anchor": "the-discord-operator-bridge",
+      "heading": "The Discord operator bridge",
+      "text": "The bridge is off by default. Enabling it lets the Discord helper deliver the operator's messages to Admin-PM and post typed server notices back: work blocked and unblocked, an operator-needed exchange, a waiting decision, an idle fleet, a silent lane, and the helper's own connection. A reply typed in Discord is conversation; it approves nothing.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-advisor-and-discord#waiting-on-you-decisions",
+      "pageId": "help-advisor-and-discord",
+      "pageTitle": "Advisor and Discord",
+      "anchor": "waiting-on-you-decisions",
+      "heading": "Waiting on YOU decisions",
+      "text": "A session blocked on a decision raises it as a durable request. The dashboard shows it under \"Waiting on: YOU\" and, with the bridge on, Discord receives a metadata-only notice, with a link to the dashboard when a remote address is configured. The project's `decisionAuthorityPolicy` records the class a decision falls back to when it names none; every class still answers through the signed-in operator, or through a server-verified release lease the operator minted.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-advisor-and-discord#switchboard-messages",
+      "pageId": "help-advisor-and-discord",
+      "pageTitle": "Advisor and Discord",
+      "anchor": "switchboard-messages",
+      "heading": "Switchboard messages",
+      "text": "Sessions coordinate through the Medusa switchboard. A project's `replyGuidance` is one line that replaces the standard text on how to reply. `suppressNonActionableWakes` keeps an idle session asleep while every unread message is only a shared-document notice; an ordinary message still wakes it, also one that needs no reply, unless a sender on the same TangleClaw server sent it with `--no-wake`. A message that needs a reply stays open until the initiator closes it.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-advisor-and-discord#notification-policy",
+      "pageId": "help-advisor-and-discord",
+      "pageTitle": "Advisor and Discord",
+      "anchor": "notification-policy",
+      "heading": "Notification policy",
+      "text": "Each bridge notice kind can be turned off globally or per project from the bridge settings; an opted-out project is never paged. The decision notice honours the same policy under the kind `decision-waiting`.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-troubleshooting#troubleshooting",
+      "pageId": "help-troubleshooting",
+      "pageTitle": "Troubleshooting",
+      "anchor": "troubleshooting",
+      "heading": "Troubleshooting",
+      "text": "The refusals and stalls an operator meets most, and what each one means.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-troubleshooting#password-prompts-and-refusals",
+      "pageId": "help-troubleshooting",
+      "pageTitle": "Troubleshooting",
+      "anchor": "password-prompts-and-refusals",
+      "heading": "Password prompts and refusals",
+      "text": "A destructive action asks for the delete password, when one is set. A `403 LOGIN_GATE_REQUIRED` means the install is open and the action grants authority, so it needs a signed-in operator: turn the login on, sign in, and send the request again. A `409 GATE_FALLBACK` means TangleClaw's login has stood down behind Caddy's password. Fix the login, then run `node scripts/gate-fallback.js --undo` at a terminal on the machine. In both cases nothing was changed.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-troubleshooting#port-conflicts",
+      "pageId": "help-troubleshooting",
+      "pageTitle": "Troubleshooting",
+      "anchor": "port-conflicts",
+      "heading": "Port conflicts",
+      "text": "Every port goes through PortHub. A `409 PORT_CONFLICT` names the project that holds the port; a `409 PORT_IN_USE` names a process listening without a lease. Pick another port in the same range, or add `adoptListener` when the listener is your own. TangleClaw asks the machine about the port at each request, so this works with the port scanner off; the scanner (`portScannerEnabled`) keeps the list of unleased listeners that `GET /api/ports` returns.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-troubleshooting#folder-trust-dialogs",
+      "pageId": "help-troubleshooting",
+      "pageTitle": "Troubleshooting",
+      "anchor": "folder-trust-dialogs",
+      "heading": "Folder trust dialogs",
+      "text": "An engine that asks whether to trust the project folder blocks the launch until answered. With `acceptFolderTrust` on, TangleClaw records the folder as trusted in the engine's own file before the launch, where it can, and answers the dialog with the engine profile's declared keys if it is positively observed in the pane all the same. With it off, the launch waits until someone answers the dialog in the session's terminal. Only the Operator decides this setting (a project's own session is refused with `403 OPERATOR_ONLY`), and the home folder, the disk root, the projects folder and every folder above one of them are never written as trusted, whatever the setting says.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-troubleshooting#a-session-that-will-not-wake",
+      "pageId": "help-troubleshooting",
+      "pageTitle": "Troubleshooting",
+      "anchor": "a-session-that-will-not-wake",
+      "heading": "A session that will not wake",
+      "text": "A session reads Ready but does not pick up a message when its pane is not at a prompt, when its composer holds an operator's draft, or when its engine thread cannot be identified. The peer route and `tc message status` report the exact reason; the wake monitor retries by itself once the pane is at rest.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-troubleshooting#the-dashboard-says-the-checkout-is-not-main",
+      "pageId": "help-troubleshooting",
+      "pageTitle": "Troubleshooting",
+      "anchor": "the-dashboard-says-the-checkout-is-not-main",
+      "heading": "The dashboard says the checkout is not main",
+      "text": "The live install serves whatever branch its checkout is on. The banner names the branch, the commits not pushed and whether origin was fetched; switch the checkout back to main and restart to clear it.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "help-troubleshooting#finding-the-setting-behind-a-behaviour",
+      "pageId": "help-troubleshooting",
+      "pageTitle": "Troubleshooting",
+      "anchor": "finding-the-setting-behind-a-behaviour",
+      "heading": "Finding the setting behind a behaviour",
+      "text": "Search the knowledge base for the behaviour; the settings registry is indexed beside the guides, so the answer names the setting, its default, its routes and the page that explains it.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#settings-registry-global-settings",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "settings-registry-global-settings",
+      "heading": "Settings registry: global settings",
+      "text": "Every global setting TangleClaw reads from its `config.json`, with its live default, how it is set, and where to read more. Each one says how it is changed: from the dashboard, with a route it names, or by hand in the file.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#server-port-serverport",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "server-port-serverport",
+      "heading": "Server port (`serverPort`)",
+      "text": "The port TangleClaw's own HTTP(S) listener binds. The installer pins TANGLECLAW_PORT=3102 via launchd, so the effective installed default is 3102. Changing it needs a restart.\n\n- Key: `serverPort` (global setting, type number)\n- Exposure: api\n- Risk: sensitive\n- Default: `3101`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Takes effect after a restart\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#terminal-ttyd-port-ttydport",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "terminal-ttyd-port-ttydport",
+      "heading": "Terminal (ttyd) port (`ttydPort`)",
+      "text": "The port the ttyd terminal emulator listens on, loopback only; in caddy ingress mode it is swapped for a Unix socket. Nothing addresses it directly.\n\n- Key: `ttydPort` (global setting, type number)\n- Exposure: api\n- Risk: sensitive\n- Default: `3100`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Takes effect after a restart\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#default-engine-defaultengine",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "default-engine-defaultengine",
+      "heading": "Default engine (`defaultEngine`)",
+      "text": "Preferred engine for new projects and for Admin-PM when it pins none. Used only when that engine is installed; otherwise the first installed engine is substituted and the substitution is logged. Change the default engine from Settings or with PATCH /api/config.\n\n- Key: `defaultEngine` (global setting, type string)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `\"claude\"`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-engines#change-the-default-engine",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#default-model-defaultmodel",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "default-model-defaultmodel",
+      "heading": "Default model (`defaultModel`)",
+      "text": "Model id a session launches with when neither its project nor the launch names one and it runs the global default engine; null lets the engine choose. An id the engine does not offer is refused.\n\n- Key: `defaultModel` (global setting, type string|null)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `null`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-models-and-quota#choosing-a-model",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#default-effort-defaulteffort",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "default-effort-defaulteffort",
+      "heading": "Default effort (`defaultEffort`)",
+      "text": "Reasoning effort a session launches with when neither its project nor the launch names one and it runs the global default engine, where that engine has the choice; null lets the engine choose.\n\n- Key: `defaultEffort` (global setting, type string|null)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `null`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-models-and-quota#choosing-a-model",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#admin-fleet-settings-master",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "admin-fleet-settings-master",
+      "heading": "Admin Fleet Settings (`master`)",
+      "text": "Admin Fleet Settings control Admin-PM's accessLevel (read-only, suggest, write), pinned engine/model/effort, launch mode and its engine, scope and startup. No settings route returns its API token (apiToken). Only the Operator can enable \"May set up projects and fleets\" (fleetProvisioningEnabled). It is off by default and requires write access and an active API token. Save leaves it alone. Lowering access turns it off. It grants API permission only. Stricter Hard rules can prevent use, including the shipped “Read-only” rule limiting changes to session lifecycle actions. New projects start with folder trust. Version 2 adds seats to an existing fleet with a Fleet Coordinator. They answer to that coordinator and start in Bypass by default, without permission questions. For earlier grants the Operator must turn the switch off and back on to consent to version 2 before adding seats. Admin-PM needs a direct instruction from the Operator in the Operator's own window before archiving or unregistering a project or removing a group member. Discord and other sessions cannot give it. The server checks the switch, access level, API token, authority generation and consent version. It cannot verify who gave the instruction.\n\n- Key: `master` (global setting, type object)\n- Exposure: ui (control in `public/api-helper.js`)\n- Risk: sensitive\n- Default: `{\"accessLevel\":\"read-only\",\"engine\":null,\"model\":null,\"effort\":null,\"launchMode\":\"default\",\"scope\":\"all\",\"autoStart\":false}`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-fleets-and-roles#admin-pm",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#projects-directory-projectsdir",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "projects-directory-projectsdir",
+      "heading": "Projects directory (`projectsDir`)",
+      "text": "Root directory for managed projects. Defaults outside ~/Documents, ~/Desktop and ~/Downloads, which macOS protects; an install that chose a directory keeps it.\n\n- Key: `projectsDir` (global setting, type string)\n- Exposure: ui (control in `public/setup.js`)\n- Risk: sensitive\n- Default: `\"~/Projects\"`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#delete-password-deletepassword",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "delete-password-deletepassword",
+      "heading": "Delete password (`deletePassword`)",
+      "text": "Password required for destructive operations (killing sessions, deleting projects). Stored as a scrypt hash; never returned by any API.\n\n- Key: `deletePassword` (global setting, type string|null)\n- Exposure: ui (control in `public/setup.js`)\n- Risk: sensitive\n- Secret: the value is never shown, returned or logged\n- Routes: `PATCH /api/config`, `POST /api/setup/complete`\n- Read more: help-troubleshooting#password-prompts-and-refusals",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#global-quick-commands-quickcommands",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "global-quick-commands-quickcommands",
+      "heading": "Global quick commands (`quickCommands`)",
+      "text": "The quick command buttons every session page offers, as {label, command} pairs.\n\n- Key: `quickCommands` (global setting, type array)\n- Exposure: api\n- Risk: safe\n- Default: `[{\"label\":\"git status\",\"command\":\"git status\"},{\"label\":\"git log\",\"command\":\"git log --oneline -5\"},{\"label\":\"ls\",\"command\":\"ls -la\"}]`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#theme-theme",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "theme-theme",
+      "heading": "Theme (`theme`)",
+      "text": "Dashboard theme: dark, light or high-contrast.\n\n- Key: `theme` (global setting, type string)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `\"dark\"`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#idle-chime-chimeenabled",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "idle-chime-chimeenabled",
+      "heading": "Idle chime (`chimeEnabled`)",
+      "text": "Play a chime when a session goes idle.\n\n- Key: `chimeEnabled` (global setting, type boolean)\n- Exposure: ui (control in `public/setup.js`)\n- Risk: safe\n- Default: `true`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#chime-muted-chimemuted",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "chime-muted-chimemuted",
+      "heading": "Chime muted (`chimeMuted`)",
+      "text": "Temporarily silence the idle chime without turning it off.\n\n- Key: `chimeMuted` (global setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `false`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#peek-mode-peekmode",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "peek-mode-peekmode",
+      "heading": "Peek mode (`peekMode`)",
+      "text": "How a session peek opens: drawer, modal or alert.\n\n- Key: `peekMode` (global setting, type string)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `\"drawer\"`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#ignored-port-lease-projects-ignoredleaseprojects",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "ignored-port-lease-projects-ignoredleaseprojects",
+      "heading": "Ignored port-lease projects (`ignoredLeaseProjects`)",
+      "text": "Project names the dashboard's port-lease import banner has been told to ignore (the \"Ignore\" / \"Not a project\" buttons).\n\n- Key: `ignoredLeaseProjects` (global setting, type array)\n- Exposure: ui (control in `public/landing.js`)\n- Risk: safe\n- Default: `[]`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#port-scanner-portscannerenabled",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "port-scanner-portscannerenabled",
+      "heading": "Port scanner (`portScannerEnabled`)",
+      "text": "Whether PortHub scans this machine for listeners that no lease records.\n\n- Key: `portScannerEnabled` (global setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `true`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-troubleshooting#port-conflicts",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#port-scanner-interval-portscannerintervalms",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "port-scanner-interval-portscannerintervalms",
+      "heading": "Port scanner interval (`portScannerIntervalMs`)",
+      "text": "How often the port scanner runs, in milliseconds.\n\n- Key: `portScannerIntervalMs` (global setting, type number)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `60000`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-troubleshooting#port-conflicts",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#disk-warning-threshold-diskwarningthresholdpercent",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "disk-warning-threshold-diskwarningthresholdpercent",
+      "heading": "Disk warning threshold (`diskWarningThresholdPercent`)",
+      "text": "Disk-usage percentage at which the dashboard header shows a warning.\n\n- Key: `diskWarningThresholdPercent` (global setting, type number)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `85`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#behind-origin-check-behindorigincheckenabled",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "behind-origin-check-behindorigincheckenabled",
+      "heading": "Behind-origin check (`behindOriginCheckEnabled`)",
+      "text": "Whether the dashboard fetches origin/main to say when the live checkout is behind. A network call to GitHub, at most every 15 minutes while a dashboard polls; TC_BEHIND_ORIGIN_DISABLED=1 disables it from outside the config.\n\n- Key: `behindOriginCheckEnabled` (global setting, type boolean)\n- Exposure: api\n- Risk: sensitive\n- Default: `true`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#setup-complete-setupcomplete",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "setup-complete-setupcomplete",
+      "heading": "Setup complete (`setupComplete`)",
+      "text": "Whether the first-run wizard finished.\n\n- Key: `setupComplete` (global setting, type boolean)\n- Exposure: internal — Written by the setup wizard itself (PATCH /api/config from public/setup.js) and set true automatically for installs that predate it; not an operator choice.\n- Risk: safe\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#https-on-the-servers-own-listener-httpsenabled",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "https-on-the-servers-own-listener-httpsenabled",
+      "heading": "HTTPS on the server's own listener (`httpsEnabled`)",
+      "text": "Serve HTTPS from TangleClaw itself (direct ingress). No effect in caddy mode, where Caddy terminates TLS.\n\n- Key: `httpsEnabled` (global setting, type boolean)\n- Exposure: ui (control in `public/setup.js`)\n- Risk: sensitive\n- Default: `true`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Takes effect after a restart\n- Read more: help-settings#https-and-remote-access",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#https-certificate-path-httpscertpath",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "https-certificate-path-httpscertpath",
+      "heading": "HTTPS certificate path (`httpsCertPath`)",
+      "text": "PEM certificate file for the server's own HTTPS listener.\n\n- Key: `httpsCertPath` (global setting, type string|null)\n- Exposure: ui (control in `public/setup.js`)\n- Risk: sensitive\n- Default: `null`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Takes effect after a restart\n- Read more: help-settings#https-and-remote-access",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#https-key-path-httpskeypath",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "https-key-path-httpskeypath",
+      "heading": "HTTPS key path (`httpsKeyPath`)",
+      "text": "PEM private-key file for the server's own HTTPS listener. A path, not the key itself.\n\n- Key: `httpsKeyPath` (global setting, type string|null)\n- Exposure: ui (control in `public/setup.js`)\n- Risk: sensitive\n- Default: `null`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Takes effect after a restart\n- Read more: help-settings#https-and-remote-access",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#ingress-mode-ingressmode",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "ingress-mode-ingressmode",
+      "heading": "Ingress mode (`ingressMode`)",
+      "text": "direct: TangleClaw serves its own port. caddy: Caddy fronts it, owns TLS and the operator's front door (caddyHttpsPort). Switch with node scripts/ingress-cutover.js --to caddy (or --to direct): a save alone moves neither the ports nor the Caddyfile.\n\n- Key: `ingressMode` (global setting, type string)\n- Exposure: api\n- Risk: sensitive\n- Default: `\"direct\"`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Takes effect after a restart\n- Read more: help-settings#https-and-remote-access",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#bind-all-interfaces-bindallinterfaces",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "bind-all-interfaces-bindallinterfaces",
+      "heading": "Bind all interfaces (`bindAllInterfaces`)",
+      "text": "Accept dashboard connections from every interface instead of loopback only. The deliberate opt-out from the secure default: the dashboard can open shells. null means never chosen on an install that predates the setting. Restart to apply. Ignored in caddy mode.\n\n- Key: `bindAllInterfaces` (global setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: sensitive\n- Default: `false`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Takes effect after a restart\n- Read more: help-settings#https-and-remote-access",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#public-domain-publicdomain",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "public-domain-publicdomain",
+      "heading": "Public domain (`publicDomain`)",
+      "text": "Public hostname for an ACME (Let's Encrypt) site on 443/80 in caddy mode. Also the first choice for links TangleClaw builds for a remote operator. Caddy takes it up when its Caddyfile is generated again: node scripts/ingress-cutover.js --to caddy.\n\n- Key: `publicDomain` (global setting, type string|null)\n- Exposure: api\n- Risk: sensitive\n- Default: `null`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#https-and-remote-access",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#caddy-https-port-caddyhttpsport",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "caddy-https-port-caddyhttpsport",
+      "heading": "Caddy HTTPS port (`caddyHttpsPort`)",
+      "text": "The port Caddy serves HTTPS on: the operator's front door in caddy mode. Caddy takes it up when its Caddyfile is generated again: node scripts/ingress-cutover.js --to caddy.\n\n- Key: `caddyHttpsPort` (global setting, type number)\n- Exposure: api\n- Risk: sensitive\n- Default: `8443`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#https-and-remote-access",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#caddy-http-port-caddyhttpport",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "caddy-http-port-caddyhttpport",
+      "heading": "Caddy HTTP port (`caddyHttpPort`)",
+      "text": "The port Caddy serves plain HTTP on; what a request there gets depends on caddyTailnetHost and caddyRemoteHttp. Caddy takes it up when its Caddyfile is generated again: node scripts/ingress-cutover.js --to caddy.\n\n- Key: `caddyHttpPort` (global setting, type number)\n- Exposure: api\n- Risk: sensitive\n- Default: `8080`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#https-and-remote-access",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#login-required-authenabled",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "login-required-authenabled",
+      "heading": "Login required (`authEnabled`)",
+      "text": "The master switch for TangleClaw's login gate (and Caddy's, in caddy mode). Off means an open install: operator actions that grant authority are refused until a login is on.\n\n- Key: `authEnabled` (global setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: sensitive\n- Default: `false`\n- Routes: `GET /api/config`, `POST /api/auth/add-login`\n- Read more: help-settings#login-and-operator-proof",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#admin-username-basicauthuser",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "admin-username-basicauthuser",
+      "heading": "Admin username (`basicAuthUser`)",
+      "text": "The admin account name behind the gate.\n\n- Key: `basicAuthUser` (global setting, type string|null)\n- Exposure: internal — Written together with the password hash by setup, by POST /api/auth/credential and by scripts/reset-admin.js, because Caddy's login pairs the two; never changed on its own.\n- Risk: sensitive\n- Routes: `GET /api/config`, `POST /api/auth/credential`\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#admin-password-hash-basicauthhash",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "admin-password-hash-basicauthhash",
+      "heading": "Admin password hash (`basicAuthHash`)",
+      "text": "bcrypt hash of the admin password.\n\n- Key: `basicAuthHash` (global setting, type string|null)\n- Exposure: internal — Never returned by any API and never logged; written by setup, by POST /api/auth/credential and by scripts/reset-admin.js.\n- Risk: sensitive\n- Secret: the value is never shown, returned or logged\n- Routes: `POST /api/auth/credential`\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#no-login-choice-time-loginoptoutat",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "no-login-choice-time-loginoptoutat",
+      "heading": "No-login choice time (`loginOptOutAt`)",
+      "text": "When the operator chose to finish setup without a login; cleared once a login is on.\n\n- Key: `loginOptOutAt` (global setting, type string|null)\n- Exposure: internal — Written by POST /api/setup/complete when setup is finished without a login; a record, not a setting.\n- Risk: sensitive\n- Routes: `GET /api/config`, `POST /api/setup/complete`\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#caddy-remote-http-site-caddyremotehttp",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "caddy-remote-http-site-caddyremotehttp",
+      "heading": "Caddy remote HTTP site (`caddyRemoteHttp`)",
+      "text": "Emit an additional gated plain-HTTP catch-all site in caddy mode, for hosts that cannot trust the local certificate. Caddy takes it up when its Caddyfile is generated again: node scripts/ingress-cutover.js --to caddy.\n\n- Key: `caddyRemoteHttp` (global setting, type boolean)\n- Exposure: file — set it by hand in `config.json`; no settings PATCH accepts it\n- Also written by: adopted from a live Caddyfile that already has it, when setup or the ingress cutover reads that file (lib/caddy.js)\n- Risk: sensitive\n- Default: `false`\n- Routes: `GET /api/config`\n- Read more: help-settings#https-and-remote-access",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#canonical-tailnet-host-caddytailnethost",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "canonical-tailnet-host-caddytailnethost",
+      "heading": "Canonical tailnet host (`caddyTailnetHost`)",
+      "text": "The tailnet FQDN Caddy serves an additional gated HTTPS site for; the name the certificate and served-Host allowlist carry, and the one TangleClaw builds remote links from. Caddy takes it up when its Caddyfile is generated again: node scripts/ingress-cutover.js --to caddy.\n\n- Key: `caddyTailnetHost` (global setting, type string|null)\n- Exposure: file — set it by hand in `config.json`; no settings PATCH accepts it\n- Also written by: adopted from a live Caddyfile that already has it, when setup or the ingress cutover reads that file (lib/caddy.js); POST /api/setup/generate-cert with reconcileTailnet, which moves it to the tailnet name this machine answers to now\n- Risk: sensitive\n- Default: `null`\n- Routes: `GET /api/config`\n- Read more: help-settings#https-and-remote-access",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#caddy-access-log-path-caddyaccesslogpath",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "caddy-access-log-path-caddyaccesslogpath",
+      "heading": "Caddy access log path (`caddyAccessLogPath`)",
+      "text": "Absolute path for an access log on every generated Caddy site that proxies to TangleClaw. Caddy takes it up when its Caddyfile is generated again: node scripts/ingress-cutover.js --to caddy.\n\n- Key: `caddyAccessLogPath` (global setting, type string|null)\n- Exposure: file — set it by hand in `config.json`; no settings PATCH accepts it\n- Also written by: adopted from a live Caddyfile that already has it, when setup or the ingress cutover reads that file (lib/caddy.js)\n- Risk: sensitive\n- Default: `null`\n- Routes: `GET /api/config`\n- Read more: help-settings#https-and-remote-access",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#service-token-gate-servicetokenenabled",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "service-token-gate-servicetokenenabled",
+      "heading": "Service-token gate (`serviceTokenEnabled`)",
+      "text": "Require a bearer service token on the machine-to-machine routes (ports, shared docs, group sync).\n\n- Key: `serviceTokenEnabled` (global setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: sensitive\n- Default: `false`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#login-and-operator-proof",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#service-token-servicetoken",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "service-token-servicetoken",
+      "heading": "Service token (`serviceToken`)",
+      "text": "The fleet service token itself.\n\n- Key: `serviceToken` (global setting, type string|null)\n- Exposure: internal — Minted and rotated by POST /api/service-token/rotate and read through GET /api/service-token by a verified caller; never a value an operator types into config.\n- Risk: sensitive\n- Secret: the value is never shown, returned or logged\n- Routes: `GET /api/service-token`, `POST /api/service-token/rotate`\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#strip-ai-co-author-trailers-stripaicoauthors",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "strip-ai-co-author-trailers-stripaicoauthors",
+      "heading": "Strip AI co-author trailers (`stripAiCoauthors`)",
+      "text": "Remove Co-Authored-By trailers that name an AI from every new commit, through a git commit-msg hook TangleClaw installs in each managed project and in the git template for new repositories. A commit-msg hook or git template folder of your own is left alone, and then trailers are not removed there. Turning it off removes the hook where TangleClaw put it.\n\n- Key: `stripAiCoauthors` (global setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `true`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#advertise-a-tailscale-hostname-tailscalemode",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "advertise-a-tailscale-hostname-tailscalemode",
+      "heading": "Advertise a Tailscale hostname (`tailscaleMode`)",
+      "text": "Whether TangleClaw resolves this machine's tailnet hostname and offers it as an address. It never changes who can connect or how TLS is terminated. Off while absent.\n\n- Key: `tailscaleMode` (global setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-settings#https-and-remote-access",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#advisor-settings-advisor",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "advisor-settings-advisor",
+      "heading": "Advisor settings (`advisor`)",
+      "text": "The Advisor's engine, model, reasoning effort and whether it starts by itself. While absent the Advisor uses an installed engine with that engine's own model and does not start by itself. A change applies at its next launch.\n\n- Key: `advisor` (global setting, type object)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: sensitive\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/config`, `GET /api/advisor/settings`, `POST /api/advisor/settings`\n- Read more: help-advisor-and-discord#the-advisor",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#wraps-switched-off-wrapdisabled",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "wraps-switched-off-wrapdisabled",
+      "heading": "Wraps switched off (`wrapDisabled`)",
+      "text": "An emergency switch: while true, starting any wrap is refused with WRAP_DISABLED. Wraps run while it is absent or false.\n\n- Key: `wrapDisabled` (global setting, type boolean)\n- Exposure: api\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-continuity#wrapping-a-session",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#switchboard-delivery-watchdog-medusawatchdog",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "switchboard-delivery-watchdog-medusawatchdog",
+      "heading": "Switchboard delivery watchdog (`medusaWatchdog`)",
+      "text": "When an undelivered switchboard message is sent again and when it escalates. A save merges over what is stored. The built-in limits apply while it is absent.\n\n- Key: `medusaWatchdog` (global setting, type object)\n- Exposure: api\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-advisor-and-discord#switchboard-messages",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#update-check-interval-updatecheckintervalms",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "update-check-interval-updatecheckintervalms",
+      "heading": "Update check interval (`updateCheckIntervalMs`)",
+      "text": "How often a running server looks for a new release, in milliseconds. While absent it is 30 minutes; a value under 60000, or one that is not a number, is ignored with a logged warning.\n\n- Key: `updateCheckIntervalMs` (global setting, type number)\n- Exposure: file — set it by hand in `config.json`; no settings PATCH accepts it\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/config`\n- Takes effect after a restart\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#provider-status-interval-modelstatusintervalms",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "provider-status-interval-modelstatusintervalms",
+      "heading": "Provider status interval (`modelStatusIntervalMs`)",
+      "text": "How often TangleClaw checks the model providers' status pages, in milliseconds. While absent it is 2 minutes.\n\n- Key: `modelStatusIntervalMs` (global setting, type number)\n- Exposure: file — set it by hand in `config.json`; no settings PATCH accepts it\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/config`\n- Takes effect after a restart\n- Read more: help-models-and-quota#when-a-model-is-unavailable",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#log-level-loglevel",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "log-level-loglevel",
+      "heading": "Log level (`logLevel`)",
+      "text": "The least serious message the server log keeps: debug, info, warn or error, and no other word. The TANGLECLAW_LOG_LEVEL environment variable wins over it, and info applies while it is absent.\n\n- Key: `logLevel` (global setting, type string)\n- Exposure: file — set it by hand in `config.json`; no settings PATCH accepts it\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/config`\n- Takes effect after a restart\n- Read more: help-settings#global-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#ci-result-recipients-checkwatch",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "ci-result-recipients-checkwatch",
+      "heading": "CI result recipients (`checkWatch`)",
+      "text": "Which projects' sessions are told when a watched pull request's checks pass or fail: coordinatorProject and architectProject, each a project name. Nobody is told while it is absent.\n\n- Key: `checkWatch` (global setting, type object)\n- Exposure: file — set it by hand in `config.json`; no settings PATCH accepts it\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/config`\n- Read more: help-fleets-and-roles#fleet-coordinators",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-global#service-token-for-local-programs-machineclientrequiresservicetoken",
+      "pageId": "settings-registry-global",
+      "pageTitle": "Settings registry: global settings",
+      "anchor": "service-token-for-local-programs-machineclientrequiresservicetoken",
+      "heading": "Service token for local programs (`machineClientRequiresServiceToken`)",
+      "text": "While true, a program on this machine needs a valid service token to pass the login gate, and serviceTokenEnabled has to be on. While absent, a local program that is not a browser passes without one.\n\n- Key: `machineClientRequiresServiceToken` (global setting, type boolean)\n- Exposure: file — set it by hand in `config.json`; no settings PATCH accepts it\n- Risk: sensitive\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/config`\n- Read more: help-settings#login-and-operator-proof",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#settings-registry-project-settings",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "settings-registry-project-settings",
+      "heading": "Settings registry: project settings",
+      "text": "Every per-project setting TangleClaw reads from the project's `.tangleclaw/project.json`, with its live default, how it is set, and where to read more. Each one says how it is changed: from the dashboard, with a route it names, or by hand in the file.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#engine-engine",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "engine-engine",
+      "heading": "Engine (`engine`)",
+      "text": "The engine this project launches with. It is recorded when the project is created or attached (the global default engine, when none is chosen) and does not follow a later change of that default. A save takes an engine id; null changes nothing.\n\n- Key: `engine` (project setting, type string|null)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `null`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-engines#choosing-an-engine-per-project",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#silent-prime-silentprime",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "silent-prime-silentprime",
+      "heading": "Silent prime (`silentPrime`)",
+      "text": "Deliver the session prime silently rather than as typed input.\n\n- Key: `silentPrime` (project setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `true`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-continuity#launch-primes-and-handoffs",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#maintain-featuresmd-featureindexenabled",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "maintain-featuresmd-featureindexenabled",
+      "heading": "Maintain FEATURES.md (`featureIndexEnabled`)",
+      "text": "Have the wrap keep FEATURES.md up to date.\n\n- Key: `featureIndexEnabled` (project setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `false`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#accept-folder-trust-acceptfoldertrust",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "accept-folder-trust-acceptfoldertrust",
+      "heading": "Accept folder trust (`acceptFolderTrust`)",
+      "text": "Whether TangleClaw accepts an engine's question whether this folder is trusted: it records the folder as trusted in the engine's own file before a launch, where it can, and answers the dialog with the engine profile's declared keys if it is positively observed. Off when nothing set it; a project created in TangleClaw starts with it on, and an attached repository keeps it off. Only the Operator may change it: PATCH from a project's own session answers 403 OPERATOR_ONLY, and the home folder, the disk root, the projects folder and every folder above one of them are never written as trusted.\n\n- Key: `acceptFolderTrust` (project setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: sensitive\n- Default: `false`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-troubleshooting#folder-trust-dialogs",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#maintain-project-mapmd-projectmapenabled",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "maintain-project-mapmd-projectmapenabled",
+      "heading": "Maintain PROJECT-MAP.md (`projectMapEnabled`)",
+      "text": "Have the wrap keep PROJECT-MAP.md up to date.\n\n- Key: `projectMapEnabled` (project setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `false`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#release-mode-releasemode",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "release-mode-releasemode",
+      "heading": "Release mode (`releaseMode`)",
+      "text": "Whether a wrap may cut a release: off (never), agent (when release readiness is ready), operator (only when the operator asks). While nobody has chosen (null) it follows versionBumpEnabled. A save takes one of the three words.\n\n- Key: `releaseMode` (project setting, type string|null)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: sensitive\n- Default: `null`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#version-bump-enabled-legacy-versionbumpenabled",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "version-bump-enabled-legacy-versionbumpenabled",
+      "heading": "Version bump enabled (legacy) (`versionBumpEnabled`)",
+      "text": "The switch releaseMode replaces, still read when releaseMode is unset: false means off. A settings save carrying either key writes both.\n\n- Key: `versionBumpEnabled` (project setting, type boolean)\n- Exposure: api\n- Risk: sensitive\n- Default: `true`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#version-file-path-versionfilepath",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "version-file-path-versionfilepath",
+      "heading": "Version file path (`versionFilePath`)",
+      "text": "Explicit version file relative to the project root; null probes version.json, then package.json, then pyproject.toml.\n\n- Key: `versionFilePath` (project setting, type string|null)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `null`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#wrap-opens-a-pr-wrapautoprenabled",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "wrap-opens-a-pr-wrapautoprenabled",
+      "heading": "Wrap opens a PR (`wrapAutoPrEnabled`)",
+      "text": "After an auto-branched wrap commit, push and open a PR back to the original branch.\n\n- Key: `wrapAutoPrEnabled` (project setting, type boolean)\n- Exposure: file — set it by hand in `.tangleclaw/project.json`; no settings PATCH accepts it\n- Risk: sensitive\n- Default: `true`\n- Routes: none returns or saves it\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#keep-the-session-after-a-wrap-wrapkeepsessionrunning",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "keep-the-session-after-a-wrap-wrapkeepsessionrunning",
+      "heading": "Keep the session after a wrap (`wrapKeepSessionRunning`)",
+      "text": "What a completed wrap does to the session when the caller did not say: true keeps it running, false ends it. While nobody has chosen (null) the wrap ends it. A save takes true or false only.\n\n- Key: `wrapKeepSessionRunning` (project setting, type boolean|null)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `null`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#wrap-summary-sections-wrapsections",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "wrap-summary-sections-wrapsections",
+      "heading": "Wrap summary sections (`wrapSections`)",
+      "text": "Which continuity wrap-summary sections render; null means all of them.\n\n- Key: `wrapSections` (project setting, type array|null)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `null`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-continuity#wrapping-a-session",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#wrap-step-overrides-wrapstepoverrides",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "wrap-step-overrides-wrapstepoverrides",
+      "heading": "Wrap step overrides (`wrapStepOverrides`)",
+      "text": "Per-step wrap overrides keyed by step id (enabled, blocker, prompt, coveragePaths). {} runs the full shipped pipeline.\n\n- Key: `wrapStepOverrides` (project setting, type object)\n- Exposure: api\n- Risk: safe\n- Default: `{}`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-continuity#wrapping-a-session",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#provenance-watermark-provenancewatermark",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "provenance-watermark-provenancewatermark",
+      "heading": "Provenance watermark (`provenanceWatermark`)",
+      "text": "An opt-in provenance comment at the top of the private files TangleClaw generates for the project.\n\n- Key: `provenanceWatermark` (project setting, type object|null)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `null`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#default-launch-mode-defaultlaunchmode",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "default-launch-mode-defaultlaunchmode",
+      "heading": "Default launch mode (`defaultLaunchMode`)",
+      "text": "The engine launch-mode key this project launches in by default; it belongs to the project's current engine and resets to default when the engine changes.\n\n- Key: `defaultLaunchMode` (project setting, type string)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: sensitive\n- Default: `\"default\"`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-engines#launch-modes",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#show-the-launch-mode-picker-showlaunchmodepicker",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "show-the-launch-mode-picker-showlaunchmodepicker",
+      "heading": "Show the launch-mode picker (`showLaunchModePicker`)",
+      "text": "Offer the launch-mode picker instead of launching directly in the default mode.\n\n- Key: `showLaunchModePicker` (project setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: sensitive\n- Default: `true`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-engines#launch-modes",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#orchestration-key-reference-orchestrationkeyref",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "orchestration-key-reference-orchestrationkeyref",
+      "heading": "Orchestration key reference (`orchestrationKeyRef`)",
+      "text": "Where this project's own key for its orchestration profile is kept, as file:<path> or env:<NAME>, never the key itself. null uses the profile's.\n\n- Key: `orchestrationKeyRef` (project setting, type string|null)\n- Exposure: file — set it by hand in `.tangleclaw/project.json`; no settings PATCH accepts it\n- Risk: sensitive\n- Default: `null`\n- Routes: none returns or saves it\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#project-rules-rules",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "project-rules-rules",
+      "heading": "Project rules (`rules`)",
+      "text": "Core enforcement rules (always on) and opt-in extension rules, rendered into the engine's project instructions.\n\n- Key: `rules` (project setting, type object)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `{\"core\":{\"changelogPerChange\":true,\"jsdocAllFunctions\":true,\"unitTestRequirements\":true,\"sessionWrapProtocol\":true,\"porthubRegistration\":true},\"extensions\":{...`\n- Routes: `PATCH /api/projects/:name`\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#ports-block-ports",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "ports-block-ports",
+      "heading": "Ports block (`ports`)",
+      "text": "An empty block every project file carries. Nothing reads it: the ports a project holds are leases in PortHub (GET /api/ports).\n\n- Key: `ports` (project setting, type object)\n- Exposure: file — set it by hand in `.tangleclaw/project.json`; no settings PATCH accepts it\n- Risk: safe\n- Default: `{}`\n- Routes: none returns or saves it\n- Read more: help-troubleshooting#port-conflicts",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#project-quick-commands-quickcommands",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "project-quick-commands-quickcommands",
+      "heading": "Project quick commands (`quickCommands`)",
+      "text": "Quick command buttons for this project, as {label, command} pairs. They are saved, but no page shows them yet: session pages show the global ones.\n\n- Key: `quickCommands` (project setting, type array)\n- Exposure: api\n- Risk: safe\n- Default: `[]`\n- Routes: `PATCH /api/projects/:name`\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#tags-tags",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "tags-tags",
+      "heading": "Tags (`tags`)",
+      "text": "Free-form tags for filtering the project list; the admin-fleet-utility-seat tag hides a utility seat from ordinary lists.\n\n- Key: `tags` (project setting, type array)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `[]`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-fleets-and-roles#utility-seats-and-tags",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#eval-audit-mode-evalauditmode",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "eval-audit-mode-evalauditmode",
+      "heading": "Eval audit mode (`evalAuditMode`)",
+      "text": "The session-quality judge: whether it runs, which judge model, sampling cadence, cost cap per session and retention. A save takes enabled only; the rest is changed by hand in .tangleclaw/project.json.\n\n- Key: `evalAuditMode` (project setting, type object)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: sensitive\n- Default: `{\"enabled\":false,\"judgeModel\":\"claude-haiku-4-5\",\"gateCascade\":true,\"sampling\":{\"enabled\":true,\"routineInterval\":3,\"alwaysScoreFirst\":5,\"alwaysScoreLast\":3,\"...`\n- Routes: `PATCH /api/projects/:name`\n- Read more: help-models-and-quota#eval-audit-mode-and-its-cost",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#test-command-testcommand",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "test-command-testcommand",
+      "heading": "Test command (`testCommand`)",
+      "text": "The command a wrap runs as the project's test suite; null skips the step.\n\n- Key: `testCommand` (project setting, type string|null)\n- Exposure: file — set it by hand in `.tangleclaw/project.json`; no settings PATCH accepts it\n- Risk: sensitive\n- Default: `null`\n- Routes: none returns or saves it\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#lint-command-lintcommand",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "lint-command-lintcommand",
+      "heading": "Lint command (`lintCommand`)",
+      "text": "The command a wrap runs as the project's linter; null skips the step.\n\n- Key: `lintCommand` (project setting, type string|null)\n- Exposure: file — set it by hand in `.tangleclaw/project.json`; no settings PATCH accepts it\n- Risk: sensitive\n- Default: `null`\n- Routes: none returns or saves it\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#launch-sequence-launchsequence",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "launch-sequence-launchsequence",
+      "heading": "Launch sequence (`launchSequence`)",
+      "text": "Per-project launch settings: where a paste-only engine's rules come from (pasteRules), how long a launch may stay unready (unreadyWindowMinutes), and who clears a held launch (recoveryMode).\n\n- Key: `launchSequence` (project setting, type object)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `{\"pasteRules\":\"pull\",\"unreadyWindowMinutes\":10,\"recoveryMode\":\"operator\"}`\n- Routes: `PATCH /api/projects/:name`\n- Read more: help-continuity#launch-primes-and-handoffs",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#release-prepare-command-releasepreparecommand",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "release-prepare-command-releasepreparecommand",
+      "heading": "Release prepare command (`releasePrepareCommand`)",
+      "text": "A command the wrap runs when it cuts a release, for files the release needs besides the version file and CHANGELOG.md.\n\n- Key: `releasePrepareCommand` (project setting, type string|null)\n- Exposure: file — set it by hand in `.tangleclaw/project.json`; no settings PATCH accepts it\n- Risk: sensitive\n- Default: `null`\n- Routes: none returns or saves it\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#workload-nudge-workloadnudge",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "workload-nudge-workloadnudge",
+      "heading": "Workload nudge (`workloadNudge`)",
+      "text": "Whether a session whose workload report expired is nudged, with what text, and which coordinator is told after how many minutes when the nudge goes unanswered. With no coordinator to tell, TangleClaw records that the operator is owed the news, and a notice goes out only while the Discord bridge is on.\n\n- Key: `workloadNudge` (project setting, type object|null)\n- Exposure: api\n- Risk: safe\n- Default: `null`\n- Routes: `PATCH /api/projects/:name`\n- Read more: help-fleets-and-roles#workload-receipts-and-nudges",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#lifecycle-policy-lifecyclepolicy",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "lifecycle-policy-lifecyclepolicy",
+      "heading": "Lifecycle policy (`lifecyclePolicy`)",
+      "text": "A coordinator's governed-refresh cadence: role refresh interval, the low-context threshold, and the longest deferral allowed.\n\n- Key: `lifecyclePolicy` (project setting, type object|null)\n- Exposure: file — set it by hand in `.tangleclaw/project.json`; no settings PATCH accepts it\n- Risk: safe\n- Default: `null`\n- Routes: none returns or saves it\n- Read more: help-continuity#governed-refresh-and-rotation",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#reply-guidance-replyguidance",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "reply-guidance-replyguidance",
+      "heading": "Reply guidance (`replyGuidance`)",
+      "text": "One line that replaces the standard text on how to reply, in the project's switchboard instructions and wake messages. null keeps the standard text.\n\n- Key: `replyGuidance` (project setting, type string|null)\n- Exposure: file — set it by hand in `.tangleclaw/project.json`; no settings PATCH accepts it\n- Risk: safe\n- Default: `null`\n- Routes: none returns or saves it\n- Read more: help-advisor-and-discord#switchboard-messages",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#suppress-non-actionable-wakes-suppressnonactionablewakes",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "suppress-non-actionable-wakes-suppressnonactionablewakes",
+      "heading": "Suppress non-actionable wakes (`suppressNonActionableWakes`)",
+      "text": "Do not wake an idle session while every unread switchboard message is only a shared-document notice. An ordinary message still wakes it, also one that needs no reply, unless a sender on the same TangleClaw server sent it with --no-wake.\n\n- Key: `suppressNonActionableWakes` (project setting, type boolean)\n- Exposure: file — set it by hand in `.tangleclaw/project.json`; no settings PATCH accepts it\n- Risk: safe\n- Default: `false`\n- Routes: none returns or saves it\n- Read more: help-advisor-and-discord#switchboard-messages",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#decision-authority-policy-decisionauthoritypolicy",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "decision-authority-policy-decisionauthoritypolicy",
+      "heading": "Decision authority policy (`decisionAuthorityPolicy`)",
+      "text": "The authority class a decision request falls back to when it names none (human, architect, pm, role-based, autonomous-within-lease). Every class still answers through the Operator or a server-verified release lease.\n\n- Key: `decisionAuthorityPolicy` (project setting, type string|null)\n- Exposure: api\n- Risk: sensitive\n- Default: `null`\n- Routes: `PATCH /api/projects/:name`\n- Read more: help-advisor-and-discord#waiting-on-you-decisions",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#fleet-coordinator-decider-fleetcoordinator",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "fleet-coordinator-decider-fleetcoordinator",
+      "heading": "Fleet Coordinator / Decider (`fleetCoordinator`)",
+      "text": "Whether this project may provision and govern its own sibling fleet. Granted by a signed-in Operator through POST /api/tc/fleet/coordinator, never by the project.\n\n- Key: `fleetCoordinator` (project setting, type boolean)\n- Exposure: ui (control in `public/fleet-coordinator-ui.js`)\n- Risk: sensitive\n- Default: `false`\n- Routes: `GET /api/tc/fleet/coordinator`, `POST /api/tc/fleet/coordinator`\n- Read more: help-fleets-and-roles#fleet-coordinators",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#model-model",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "model-model",
+      "heading": "Model (`model`)",
+      "text": "The model id this project launches with. It is cleared when the engine changes. While absent, or null, the global default model applies if the project runs the global default engine; otherwise the engine chooses.\n\n- Key: `model` (project setting, type string|null)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-models-and-quota#choosing-a-model",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#reasoning-effort-effort",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "reasoning-effort-effort",
+      "heading": "Reasoning effort (`effort`)",
+      "text": "The reasoning effort this project launches with, for an engine that has the choice. It is cleared when the engine changes. While absent, or null, the global default effort applies if the project runs the global default engine; otherwise the engine chooses.\n\n- Key: `effort` (project setting, type string|null)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-models-and-quota#choosing-a-model",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#join-the-switchboard-medusaenabled",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "join-the-switchboard-medusaenabled",
+      "heading": "Join the switchboard (`medusaEnabled`)",
+      "text": "Whether this project's sessions join the Medusa switchboard when they start. Off while absent.\n\n- Key: `medusaEnabled` (project setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-advisor-and-discord#switchboard-messages",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#wake-on-messages-medusawake",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "wake-on-messages-medusawake",
+      "heading": "Wake on messages (`medusaWake`)",
+      "text": "Whether an idle session is woken when a switchboard message arrives. Off while absent.\n\n- Key: `medusaWake` (project setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-troubleshooting#a-session-that-will-not-wake",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#allow-sub-agents-subagentparallelizationenabled",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "allow-sub-agents-subagentparallelizationenabled",
+      "heading": "Allow sub-agents (`subagentParallelizationEnabled`)",
+      "text": "Whether a session of this project may split its work among sub-agents, on an engine that has them. That spends their turns as well. Not allowed while absent.\n\n- Key: `subagentParallelizationEnabled` (project setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: sensitive\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#active-plan-activeplan",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "active-plan-activeplan",
+      "heading": "Active plan (`activePlan`)",
+      "text": "The plan file a wrap updates, as a file name in the project's plans directory. The wrap clears it once that plan is done or gone. While absent, or null, the wrap looks for the plan itself and asks when it finds more than one.\n\n- Key: `activePlan` (project setting, type string|null)\n- Exposure: ui (control in `public/session.js`)\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `PATCH /api/projects/:name`\n- Read more: help-continuity#wrapping-a-session",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#wrap-merge-method-wrapmergemethod",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "wrap-merge-method-wrapmergemethod",
+      "heading": "Wrap merge method (`wrapMergeMethod`)",
+      "text": "How a wrap's own pull request is merged: squash, merge or rebase. While absent the project's Prawduct merge strategy applies, then squash.\n\n- Key: `wrapMergeMethod` (project setting, type string)\n- Exposure: file — set it by hand in `.tangleclaw/project.json`; no settings PATCH accepts it\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: none returns or saves it\n- Read more: help-continuity#wrapping-a-session",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#announce-new-sessions-startupannounceenabled",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "announce-new-sessions-startupannounceenabled",
+      "heading": "Announce new sessions (`startupAnnounceEnabled`)",
+      "text": "Whether a session that starts is announced to the project's other live sessions over the switchboard. While absent it is announced only when the TANGLECLAW_STARTUP_ANNOUNCE_ENABLED environment variable is on.\n\n- Key: `startupAnnounceEnabled` (project setting, type boolean)\n- Exposure: file — set it by hand in `.tangleclaw/project.json`; no settings PATCH accepts it\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: none returns or saves it\n- Read more: help-advisor-and-discord#switchboard-messages",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#repository-footprint-repofootprint",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "repository-footprint-repofootprint",
+      "heading": "Repository footprint (`repoFootprint`)",
+      "text": "hands-off: TangleClaw never creates or changes a file git tracks in this project; its guide goes into an untracked file and a wrap only records. While absent, or with any other word, TangleClaw maintains its files as usual.\n\n- Key: `repoFootprint` (project setting, type string)\n- Exposure: file — set it by hand in `.tangleclaw/project.json`; no settings PATCH accepts it\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: none returns or saves it\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    }
+  ]
+}
