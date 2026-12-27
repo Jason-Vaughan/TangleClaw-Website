@@ -3,9 +3,7 @@
 ## Wordmark Logo
 The dashboard wordmark is not live text or a loaded font—it is a raster image.
 
-- **Original Source File**: `/Users/jasonvaughan/Documents/Projects/TangleClaw-Builder1/public/logo-text.png`
-- **Size**: 1668 x 292 RGBA
-- **Usage**: Loaded in `TangleClaw-Builder1/public/index.html:37` and displayed at 16px high by `TangleClaw-Builder1/public/style.css:123`
+- **Wordmark asset** — `public/logo-text.png` (1668 × 292 RGBA)
 
 ### Notes on Typography
 The repository does not record the original font or contain an editable source. Visually, it resembles **Eurostile Bold Extended** or a close square-geometric derivative, but this cannot be proven from the asset history.
