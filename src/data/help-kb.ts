@@ -77,6 +77,7 @@ export const help: PublicHelpKbBundle = {
       summary: "Install on your Mac and check your first session.",
       body: [
         "Check the Quick Start prerequisites, including Git. Follow the install guide, open the local dashboard and choose an installed engine for your project.",
+        "Local options include Claude Code, OpenAI Codex, Aider, Grok Build and Antigravity (the successor to Gemini CLI).",
         "Run this command in a launched pane to see which project you’re working in and what the session can do.",
       ],
       cliExample: "tc whoami",

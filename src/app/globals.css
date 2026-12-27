@@ -115,7 +115,6 @@ small,
 .version,
 .meta,
 .tags,
-.chrome,
 .count {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
@@ -183,17 +182,11 @@ svg {
 .inlineLink,
 .version,
 .tag,
-.chrome,
-.privacy,
 .meta,
 .iconBtn,
-.reel,
 .credit,
 .search,
-.filters,
-.receipt,
-.seatHead,
-.operator {
+.filters {
   display: flex;
   align-items: center;
 }
@@ -412,155 +405,10 @@ footer {
 .hero .actions {
   justify-content: center;
 }
-.bridge {
-  margin-top: 48px;
-  overflow: hidden;
-  border: 1px solid #334a39;
-  border-radius: 16px;
-  background: var(--panel);
-  box-shadow: 0 0 80px rgba(24, 77, 9, 0.22);
-}
-.chrome {
-  padding: 14px 22px;
-  gap: 18px;
-  font-size: 12px;
-  background: var(--raised);
-  border-bottom: var(--line);
-}
-.dots {
-  letter-spacing: 2px;
-  color: #598164;
-}
-.privacy,
-.host {
-  font-size: 11px;
-  text-transform: uppercase;
-  gap: 6px;
-  color: var(--lime);
-}
-.privacy {
-  margin-left: auto;
-}
-.host {
-  color: var(--soft);
-}
-.bridgeStage {
-  position: relative;
-  display: grid;
-  grid-template-columns: 23% 1fr;
-  aspect-ratio: 16/9;
-}
-.rail {
-  border-right: var(--line);
-  padding: 26px 14px;
-}
-.rail button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 12px;
-  border-radius: 7px;
-  color: var(--soft);
-  font-size: 14px;
-  font-weight: 500;
-  text-align: left;
-}
-.rail button[aria-pressed="true"],
 .filters button[aria-pressed="true"] {
   color: var(--lime);
   background: rgb(24 77 9 / 40%);
   border-color: var(--tc-emerald);
-}
-.rail button:hover {
-  color: var(--ink);
-}
-.consolePane {
-  min-width: 0;
-  padding: 32px 4% 105px;
-  background: linear-gradient(130deg, #0e1710, var(--black));
-}
-.operator {
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 104px;
-}
-.operator h3 {
-  font-size: 1.65rem;
-  margin: 6px 0;
-}
-.operator p {
-  font-size: 14px;
-}
-.operator i,
-.seat i {
-  background: var(--lime);
-  width: 6px;
-  height: 6px;
-  border-radius: 100%;
-  display: inline-block;
-  margin-right: 6px;
-  box-shadow: 0 0 10px #9cf73277;
-}
-.seatHead,
-.receipt {
-  gap: 10px;
-  font: 12px var(--mono);
-  color: var(--soft);
-  margin: 26px 0 12px;
-}
-.seatHead span,
-.receipt a {
-  margin-left: auto;
-}
-.receipt a {
-  display: flex;
-  align-items: center;
-  color: var(--lime);
-}
-.seat {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  align-items: center;
-  border-top: var(--line);
-  padding: 15px 0;
-  gap: 14px;
-  font-size: 14px;
-}
-.seat svg {
-  width: 90%;
-  height: 22px;
-  fill: var(--tc-emerald);
-}
-.seat span:nth-child(2),
-.seat span:last-child {
-  color: var(--soft);
-}
-.seat span:last-child {
-  text-align: right;
-  font: 12px var(--mono);
-}
-.reel {
-  position: absolute;
-  bottom: 5%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgb(7 10 8 / 94%);
-  padding: 14px 22px;
-  border-radius: 60px;
-  border: 1px solid #436048;
-  font-weight: 600;
-  font-size: 0.9rem;
-  white-space: nowrap;
-  gap: 12px;
-  box-shadow: 0 6px 32px #0005;
-}
-.reel svg {
-  color: var(--lime);
-}
-.reel span {
-  font: 12px var(--mono);
-  color: var(--soft);
 }
 .pair,
 .trio,
@@ -911,7 +759,12 @@ tbody tr:last-child th {
 }
 td .command {
   margin: 0;
-  min-width: 290px;
+  min-width: 335px;
+}
+td .command code {
+  white-space: nowrap;
+  overflow-x: auto;
+  min-width: 0;
 }
 td .tag {
   white-space: nowrap;
@@ -941,13 +794,6 @@ td .tag {
   }
   .top nav a {
     padding-block: 12px;
-  }
-  .bridgeStage {
-    aspect-ratio: auto;
-    grid-template-columns: 210px 1fr;
-  }
-  .rail button {
-    font-size: 13px;
   }
   .panel {
     padding: 22px;
@@ -997,37 +843,6 @@ td .tag {
   .bento article:nth-child(n + 3):nth-child(-n + 5) {
     grid-column: auto;
   }
-  .bridgeStage {
-    display: block;
-  }
-  .rail {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    border-bottom: var(--line);
-    border-right: 0;
-    padding: 10px;
-  }
-  .rail button {
-    width: auto;
-    padding: 8px;
-    gap: 6px;
-  }
-  .consolePane {
-    padding-top: 14px;
-    padding-bottom: 84px;
-  }
-  .host {
-    display: none;
-  }
-  .seat {
-    font-size: 0.8125rem;
-    gap: 6px;
-    grid-template-columns: 1fr 1.25fr 1fr;
-  }
-  .seat svg {
-    display: none;
-  }
   .foot {
     grid-template-columns: 1fr 1fr;
   }
@@ -1069,6 +884,8 @@ td .tag {
   }
   td .command {
     min-width: 0;
+    padding-inline: 8px 2px;
+    gap: 4px;
   }
   td .tag::before {
     content: "Show me · ";
@@ -1113,48 +930,6 @@ td .tag {
   .bar {
     gap: 7px;
   }
-  .chrome {
-    gap: 6px;
-    font-size: 10px;
-    padding: 12px 9px;
-    flex-wrap: wrap;
-  }
-  .privacy {
-    font-size: 9px;
-  }
-  .dots {
-    display: none;
-  }
-  .operator {
-    flex-wrap: wrap;
-    min-height: 0;
-  }
-  .operator h3 {
-    font-size: 1.25rem;
-  }
-  .seat span:last-child,
-  .receipt {
-    font-size: 10px;
-  }
-  .seat {
-    font-size: 12px;
-  }
-  .seatHead {
-    margin-top: 18px;
-  }
-  .reel {
-    bottom: 18px;
-    flex-wrap: wrap;
-    width: 94%;
-    font-size: 13px;
-    justify-content: center;
-    gap: 6px;
-    padding: 10px 12px;
-    border-radius: 14px;
-  }
-  .reel span {
-    font-size: 11px;
-  }
   .credit {
     flex-direction: column;
     align-items: start;
@@ -1187,8 +962,15 @@ td .tag {
     font-size: 0.85rem;
     padding-inline: 10px;
   }
-  .bridge {
-    margin-top: 28px;
+}
+@media (max-width: 370px) {
+  td .command {
+    margin-inline: -10px;
+    gap: 0;
+    padding-left: 6px;
+  }
+  td .command code {
+    font-size: 0.75rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -25,7 +25,7 @@ export const packs = [
       "Observer",
       "Release lead",
     ],
-    engines: ["Claude Code", "Codex", "Grok", "Gemini", "Antigravity"],
+    engines: ["Claude Code", "Codex", "Aider", "Grok Build", "Antigravity (Gemini)"],
     summary:
       "Split a release into parallel changes. Two reviewers check the exact commits before integration and QA.",
   },
@@ -43,7 +43,7 @@ export const packs = [
       "Visual QC",
       "Observer",
     ],
-    engines: ["Antigravity", "Codex", "Claude Code", "Gemini"],
+    engines: ["Antigravity (Gemini)", "Codex", "Claude Code"],
     summary:
       "Take a brief from art direction through production. Check staging before animation and review the finished cut for design and technical issues.",
   },
@@ -58,7 +58,7 @@ export const packs = [
       "Synthesis Writer",
       "Independent Critic",
     ],
-    engines: ["Claude Code", "Gemini", "Grok", "Codex"],
+    engines: ["Claude Code", "Antigravity (Gemini)", "Grok Build", "Codex"],
     summary:
       "Separate source collection from fact checking. Have an independent critic challenge the findings before the final report.",
   },

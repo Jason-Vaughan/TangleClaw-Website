@@ -13,7 +13,6 @@ import {
   X,
 } from "lucide-react";
 import { Brand } from "./components/Brand";
-import CommandBridgeShowcase from "./components/CommandBridgeShowcase";
 import FleetTopologyDiagram from "./components/FleetTopologyDiagram";
 import { repo } from "./links";
 
@@ -23,7 +22,7 @@ const pillars = [
   [
     Cpu,
     "Multi-engine orchestration",
-    "Pick a model and effort level for each project. Watch sessions across five engines without switching dashboards.",
+    "Choose an engine per project. Follow Aider edits and Codex reviews from the same dashboard.",
   ],
   [
     Layers,
@@ -76,7 +75,7 @@ const plans = [
 const comparisons = [
   [
     "Before",
-    "12 terminal tabs",
+    "Scattered terminal tabs",
     [
       "The next session starts without the last decision.",
       "You copy instructions and logs between terminals.",
@@ -86,7 +85,7 @@ const comparisons = [
   ],
   [
     "After",
-    "One governed Command Bridge",
+    "One shared workspace",
     [
       "Start from a recorded handoff and workload receipt.",
       "Route work through the Medusa Switchboard.",
@@ -109,9 +108,9 @@ export default function Home() {
             <span>Evidence-backed.</span>
           </h1>
           <p className="lede">
-            Run Claude Code, OpenAI Codex, Grok, Gemini and Antigravity side by side on your Mac.
-            TangleClaw is an open-source, local-first workspace for assigning work, reviewing
-            evidence and deciding what ships.
+            Run Claude Code, OpenAI Codex, Aider, Grok Build and Antigravity (with Gemini) side by
+            side on your Mac. TangleClaw is an open-source, local-first workspace for assigning
+            work, reviewing evidence and deciding what ships.
           </p>
           <div className="actions">
             <a href={repo} className="button primary">
@@ -126,7 +125,6 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <CommandBridgeShowcase />
       </div>
       <section>
         <small>Why TangleClaw</small>
@@ -159,7 +157,13 @@ export default function Home() {
               <p>{body}</p>
               {i === 0 && (
                 <div className="tags">
-                  {["Claude Code", "Codex", "Grok", "Gemini", "Antigravity"].map((n) => (
+                  {[
+                    "Claude Code",
+                    "OpenAI Codex",
+                    "Aider",
+                    "Grok Build",
+                    "Antigravity (Gemini)",
+                  ].map((n) => (
                     <span key={n}>{n}</span>
                   ))}
                 </div>

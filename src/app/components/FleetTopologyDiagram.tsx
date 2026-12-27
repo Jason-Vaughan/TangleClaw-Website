@@ -1,6 +1,6 @@
 const roles = [
   ["Architect", "Design & specs", "Claude / Gemini"],
-  ["Parallel builders", "Implementation", "Codex / Claude"],
+  ["Parallel builders", "Implementation", "Codex / Aider"],
   ["Reviewers", "Code & diff review", "Codex / Grok"],
   ["QA / Verifier", "Evidence checks", "Gemini / Claude"],
   ["Observer", "Health & drift", "Antigravity"],
@@ -17,7 +17,7 @@ export default function FleetTopologyDiagram() {
       <svg
         viewBox="0 0 960 410"
         role="img"
-        aria-label="The human operator has final approval. Admin-PM and the Fleet PM coordinate five roles via the Medusa Switchboard."
+        aria-label="The human operator has final approval. Admin-PM and the Fleet PM coordinate five roles via the Medusa Switchboard. Builders can use Codex or Aider."
       >
         <path d="M480 40V276" stroke="var(--tc-emerald)" strokeWidth="2" />
         {tiers.map(([role, label, color], i) => (
