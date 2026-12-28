@@ -1,14 +1,21 @@
 "use client";
-import { useState } from "react";
+import Image from "next/image";
+import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Expand, Search, X } from "lucide-react";
 import { atlas } from "@/data/atlas";
 import SettingsExplorer from "./SettingsExplorer";
 import { matches } from "../components/Explorer";
+import tour from "../components/FleetTour.module.css";
 import styles from "./Atlas.module.css";
+
+const groups = ["All", "Global", "Workspace", "Utilities"];
 
 export default function Atlas({ initial }: { initial: number }) {
   const [filter, setFilter] = useState("All");
   const [query, setQuery] = useState("");
   const [number, select] = useState(initial);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [zoom, setZoom] = useState(false);
   const results = atlas.filter(
     (p) =>
       (filter === "All" || p.group === filter) &&
@@ -17,117 +24,173 @@ export default function Atlas({ initial }: { initial: number }) {
         p.title,
         p.group,
         p.note,
-        ...p.screen.hotspots.map((t) => t.label),
+        ...p.screen.hotspots.flatMap((t) => [t.label, t.registryKey ?? ""]),
         ...p.settings.flatMap((s) => [s.title, s.key, s.scope, s.exposure]),
       ),
   );
-  const panel = results.find((p) => p.number === number) ?? results[0];
+  const index = Math.max(
+    0,
+    results.findIndex((p) => p.number === number),
+  );
+  const panel = results[index];
+  const first = panel?.screen.hotspots.findIndex((t) =>
+    matches(query, t.label, t.registryKey ?? "", t.entry?.title ?? ""),
+  );
+  function step(by: number) {
+    select(results[(index + by + results.length) % results.length].number);
+  }
   return (
     <section id="atlas" className={styles.atlas}>
-      <small>v6.9.0 · {atlas.length} screens</small>
-      <h2>Visual Settings &amp; Menus Atlas</h2>
-      <p>
-        Hover over a control or its label to preview Help. Select it to inspect the full screenshot
-        and pin its details. Related keys can include controls on other screens and file or API
-        settings.
-      </p>
-      <div className="tools">
-        <div className="search">
-          <input
-            type="search"
-            placeholder="Find a screen or setting key"
-            aria-label="Find a screen or setting key"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </div>
-        <div className="filters" role="group" aria-label="Filter settings screens">
-          {["All", "Global", "Workspace", "Utilities"].map((group) => (
-            <button key={group} aria-pressed={filter === group} onClick={() => setFilter(group)}>
+      <div className={styles.heading}>
+        <h2>Visual Settings &amp; Menus Atlas</h2>
+        <small>v6.9.0 · {atlas.length} menus</small>
+      </div>
+      <div className={styles.bar}>
+        <div className={styles.groups} role="group" aria-label="Filter settings screens">
+          {groups.map((group) => (
+            <button
+              key={group}
+              aria-pressed={filter === group}
+              onClick={() => {
+                setFilter(group);
+                select(-1);
+              }}
+            >
               {group}
+              {group !== "All" && <span> · {atlas.filter((p) => p.group === group).length}</span>}
             </button>
           ))}
         </div>
-      </div>
-      <p role="status" className="count">
-        {results.length} matching {results.length === 1 ? "screen" : "screens"}
-      </p>
-      {panel ? (
-        <div className={styles.grid}>
-          <div
-            role="tablist"
-            aria-label="Settings screens"
-            aria-orientation="vertical"
-            className={styles.list}
+        <div className={styles.picker}>
+          <button aria-label="Previous menu" disabled={results.length < 2} onClick={() => step(-1)}>
+            <ChevronLeft size={18} />
+          </button>
+          <select
+            aria-label="Switch menu"
+            disabled={!panel}
+            value={panel?.number ?? ""}
+            onChange={(e) => select(Number(e.target.value))}
           >
-            {results.map((p, i) => (
-              <button
-                key={p.number}
-                id={"screen-" + p.number}
-                role="tab"
-                aria-selected={p === panel}
-                tabIndex={p === panel ? 0 : -1}
-                aria-controls="atlas-panel"
-                onClick={() => select(p.number)}
-                onKeyDown={(e) => {
-                  const next = (
-                    {
-                      ArrowDown: i + 1,
-                      ArrowUp: i - 1,
-                      Home: 0,
-                      End: results.length - 1,
-                    } as Record<string, number>
-                  )[e.key];
-                  if (next === undefined) return;
-                  e.preventDefault();
-                  const chosen = results[(next + results.length) % results.length];
-                  select(chosen.number);
-                  document.getElementById("screen-" + chosen.number)?.focus();
-                }}
-              >
+            {!panel && <option value="">No matching menus</option>}
+            {results.map((p) => (
+              <option key={p.number} value={p.number}>
                 {p.title}
-                <span className={styles.badge}>
-                  {p.screen.hotspots.length} interactive controls
-                </span>
-              </button>
+              </option>
             ))}
-          </div>
-          <article
-            className="panel"
-            role="tabpanel"
-            tabIndex={0}
-            aria-labelledby={"screen-" + panel.number}
-            id="atlas-panel"
-          >
-            <small>{panel.group}</small>
-            <h3>{panel.title}</h3>
-            <p>{panel.note}</p>
-            <SettingsExplorer key={panel.number} screen={panel.screen} />
-            <h4>Related registry keys</h4>
-            {panel.settings.map((s) => (
-              <a key={s.citation} className={styles.key} href={"/docs/" + s.citation}>
-                <code>{s.key} ↗</code>
-                <span>
-                  {s.scope} · {s.exposure}
-                </span>
-                <strong>{s.title}</strong>
-              </a>
-            ))}
-            <a className="inlineLink" href={"/docs/" + panel.guide}>
-              Read the related guide →
-            </a>
-          </article>
+          </select>
+          <button aria-label="Next menu" disabled={results.length < 2} onClick={() => step(1)}>
+            <ChevronRight size={18} />
+          </button>
         </div>
-      ) : (
+        <label className={styles.search}>
+          <Search size={16} />
+          <input
+            type="search"
+            placeholder="Find a setting"
+            aria-label="Find a menu or setting key"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              select(-1);
+            }}
+          />
+        </label>
         <button
-          className="button"
+          className={styles.zoom}
+          aria-haspopup="dialog"
+          disabled={!panel}
           onClick={() => {
-            setFilter("All");
-            setQuery("");
+            setZoom(true);
+            dialog.current?.showModal();
           }}
         >
-          Clear atlas filters
+          <Expand size={15} /> Raw Zoom <span>(2880×1800)</span>
         </button>
+      </div>
+      {panel ? (
+        <>
+          <div className={styles.caption}>
+            <strong role="status">
+              {panel.group} / {panel.title} · {panel.screen.hotspots.length} controls
+            </strong>
+            <span>Hover to preview · Select to pin</span>
+          </div>
+          <SettingsExplorer
+            key={panel.number + ":" + first}
+            screen={panel.screen}
+            initial={Math.max(0, first)}
+          />
+          <div className={styles.footer}>
+            <p>{panel.note}</p>
+            <a className="inlineLink" href={"/docs/" + panel.guide}>
+              Related guide →
+            </a>
+          </div>
+          {panel.settings.length > 0 && (
+            <details className={styles.related}>
+              <summary>Related registry keys ({panel.settings.length})</summary>
+              <p>Includes related settings on other screens and in files or APIs.</p>
+              {panel.settings.map((s) => (
+                <a key={s.citation} href={"/docs/" + s.citation}>
+                  <code>
+                    {s.scope}.{s.key} ↗
+                  </code>{" "}
+                  {s.title}
+                </a>
+              ))}
+            </details>
+          )}
+          <dialog
+            ref={dialog}
+            className={tour.tour}
+            aria-label="Raw Zoom"
+            onClose={() => setZoom(false)}
+          >
+            <header>
+              <strong>{panel.title}</strong>
+              <button
+                className="iconBtn"
+                aria-label="Close raw zoom"
+                onClick={() => dialog.current?.close()}
+              >
+                <X />
+              </button>
+            </header>
+            {zoom && (
+              <div className={tour.raw}>
+                <div
+                  className={tour.viewport}
+                  role="region"
+                  aria-label="Original screenshot"
+                  tabIndex={0}
+                >
+                  <div className={tour.canvas}>
+                    <Image
+                      src={panel.screen.src}
+                      width={2880}
+                      height={1800}
+                      alt={panel.title}
+                      unoptimized
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+          </dialog>
+        </>
+      ) : (
+        <div role="status">
+          No matching menus.{" "}
+          <button
+            className="inlineLink"
+            onClick={() => {
+              setFilter("All");
+              setQuery("");
+            }}
+          >
+            Clear atlas filters
+          </button>
+        </div>
       )}
     </section>
   );
