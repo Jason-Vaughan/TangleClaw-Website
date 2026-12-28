@@ -1,0 +1,146 @@
+[
+  {
+    "file": "11-global-settings-general.png",
+    "section": "global-settings",
+    "label": "General & Server",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 143619,
+    "sha256": "2056abb1d754fb1e32209ab87d65fedf75df9a4a65a334243decaa1b91b1fc9c"
+  },
+  {
+    "file": "12-global-settings-storage.png",
+    "section": "global-settings",
+    "label": "Storage & System Health",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 103282,
+    "sha256": "193277ad78dd160e6bc8e8d315c904420f221609b9e69c1fef990b383c9ef518"
+  },
+  {
+    "file": "13-global-settings-security.png",
+    "section": "global-settings",
+    "label": "Security & Auth",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 287304,
+    "sha256": "65edc3f2829e64215c316f8cac9323733875edcee9c099fec5852580fc13d857"
+  },
+  {
+    "file": "14-global-settings-backups.png",
+    "section": "global-settings",
+    "label": "Backups & Maintenance",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 153718,
+    "sha256": "e8fea81d2c1ab3932a36bfce273f22d3ee3813e72c8dbe6b98db86ca8e153a8c"
+  },
+  {
+    "file": "15-global-settings-bridge.png",
+    "section": "global-settings",
+    "label": "Bridge & Notifications",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 270678,
+    "sha256": "2c3859b6149544160e2be39f4632ce54ec95701ffb8c959a2388814a12b70c93"
+  },
+  {
+    "file": "16-workspace-settings-engine.png",
+    "section": "workspace-settings",
+    "label": "Engine & Launch",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 320056,
+    "sha256": "8d052841661bc82d3a6a2d975157183b1dca1332fb15aa55a92d9484c6d1b765"
+  },
+  {
+    "file": "17-workspace-settings-fleet.png",
+    "section": "workspace-settings",
+    "label": "Fleet & Authority",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 148557,
+    "sha256": "bfc512c7828821653b0d5a2a66d09a9ac6fbeb1b146f6b841883f3bc5cba60f1"
+  },
+  {
+    "file": "18-workspace-settings-rules.png",
+    "section": "workspace-settings",
+    "label": "Rules & Wrap",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 362780,
+    "sha256": "4ab485e30a99b2b8bb05aedaebcad7e1589e2920e2d7fab3ee4e32bec7ef4e89"
+  },
+  {
+    "file": "19-workspace-settings-advanced.png",
+    "section": "workspace-settings",
+    "label": "Advanced",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 361048,
+    "sha256": "8c65022dc8a1ad018eb0cc5170b34f44c152d7ea90b5d24fc2fc4502fbf8a253"
+  },
+  {
+    "file": "20-panel-ports-and-leases.png",
+    "section": "header-panels",
+    "label": "PortHub Ports & Leases",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 984243,
+    "sha256": "84d9c695f318f7bf4a23ce32bf26ef933fcaffeeee480e85169d72b6cb09b11e"
+  },
+  {
+    "file": "21-panel-groups.png",
+    "section": "header-panels",
+    "label": "Fleet & Project Groups",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 760456,
+    "sha256": "be8883a15ea363cfc78408ac783bc4b37135ae6de92fe2d449c2b3e19fe14ff6"
+  },
+  {
+    "file": "22-panel-rules.png",
+    "section": "header-panels",
+    "label": "Global Rules",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 1197534,
+    "sha256": "c18b345dfebc60c97ddd5bc0ac415b15cc6044d6a39226a66cd3c0b21eca72f4"
+  },
+  {
+    "file": "23-panel-usage-quotas.png",
+    "section": "header-panels",
+    "label": "Usage & Quotas",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 731223,
+    "sha256": "97dfe79514c465679a7df0fb6b22da87f5f9345155bc073187e7de680859b1a2"
+  },
+  {
+    "file": "24-panel-audit-log.png",
+    "section": "header-panels",
+    "label": "Audit Overview",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 754915,
+    "sha256": "5a10eee4004b65b5b32cf8f598da849d40cc06fa8efe1e10bf3589fdf8165099"
+  },
+  {
+    "file": "25-panel-fleet-recovery.png",
+    "section": "header-panels",
+    "label": "Fleet Recovery",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 727868,
+    "sha256": "2e554bf4ee13890a63b871a4411faaa1e1512484fa9b9db54101798b06453f29"
+  },
+  {
+    "file": "26-v6-settings-platform.png",
+    "section": "v6-settings-routes",
+    "label": "Platform (Medusa v2, Providers & Sandboxing)",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 1124525,
+    "sha256": "143da1ba5d6209b0da07ffe79590da8dc5501e8c391c5eb01ce163dff51788a0"
+  }
+]

@@ -24,7 +24,7 @@ export function Brand({ hero = false }: { hero?: boolean }) {
   return hero ? (
     <div className="brand heroBrand">{mark}</div>
   ) : (
-    <Link className="brand" href="/" aria-label="TangleClaw home">
+    <Link className="brand" prefetch={false} href="/" aria-label="TangleClaw home">
       {mark}
     </Link>
   );

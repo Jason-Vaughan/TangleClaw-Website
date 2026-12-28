@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Check, X, Boxes, BookOpen, Lightbulb, Compass } from "lucide-react";
 import { Brand } from "./components/Brand";
-import { Gallery, Capture } from "./components/Captures";
+import FleetTour from "./components/FleetTour";
+import { Gallery } from "./components/Captures";
 import FleetTopologyDiagram from "./components/FleetTopologyDiagram";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -75,12 +76,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <figure>
-          <Capture number={10} />
-          <figcaption>
-            Fleet View · v6.9.0 <span>Click to enlarge</span>
-          </figcaption>
-        </figure>
+        <FleetTour />
       </div>
       <section>
         <small>Why TangleClaw</small>
@@ -104,7 +100,12 @@ export default function Home() {
       </section>
       <nav aria-label="Explore TangleClaw" className="portals">
         {portals.map(([Icon, title, copy, href]) => (
-          <Link href={href} key={href} className="panel">
+          <Link
+            prefetch={href === "/docs" ? false : null}
+            href={href}
+            key={href}
+            className="panel"
+          >
             <Icon className="accent" />
             <h2>{title} →</h2>
             <p>{copy}</p>

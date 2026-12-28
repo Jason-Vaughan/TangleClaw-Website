@@ -70,7 +70,18 @@ export default function Setup() {
         </ol>
       </section>
       <Walkthrough />
-      <section className="walk">
+      <section className="panel walk">
+        <small>Visual reference</small>
+        <h2>Visual Settings &amp; Menus Atlas</h2>
+        <p>
+          Compare global defaults and workspace overrides, locate utility panels and look up the
+          setting keys behind each screen.
+        </p>
+        <Link prefetch={false} href="/docs#atlas" className="button">
+          Open the atlas →
+        </Link>
+      </section>
+      <section className="walk" id="governance">
         <small>First five minutes</small>
         <h2>Governance tour</h2>
         <ol className="trio">
@@ -86,7 +97,7 @@ export default function Setup() {
           <Link href="/marketplace/small-4-seat" className="button primary">
             Inspect the starter →
           </Link>
-          <Link className="button" href="/docs">
+          <Link className="button" prefetch={false} href="/docs">
             Browse Help →
           </Link>
         </div>

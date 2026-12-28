@@ -48,6 +48,7 @@ export default function SiteHeader() {
           {pages.map(([name, href]) => (
             <Link
               key={href}
+              prefetch={href === "/docs" || href === "/" ? false : null}
               href={href}
               aria-current={
                 route === href ? "page" : route.startsWith(href + "/") ? "location" : undefined

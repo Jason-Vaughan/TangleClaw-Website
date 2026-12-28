@@ -1,0 +1,78 @@
+.atlas {
+  margin-top: 72px;
+}
+.atlas h2 {
+  margin-bottom: 12px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 255px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.list {
+  display: grid;
+  gap: 5px;
+  padding: 4px;
+  max-height: 75dvh;
+  overflow-y: auto;
+}
+.list button {
+  padding: 10px 14px;
+  text-align: left;
+  color: var(--soft);
+  border: var(--line);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.list button:hover {
+  color: var(--ink);
+}
+.list button[aria-selected="true"] {
+  border-color: var(--tc-emerald);
+  background: var(--tc-jungle);
+  color: var(--lime);
+}
+.atlas article h3 {
+  margin: 10px 0;
+}
+.atlas article p {
+  margin-bottom: 18px;
+}
+.atlas h4 {
+  margin-block: 18px 10px;
+  font-weight: 600;
+}
+.key {
+  display: flex;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 10px 0;
+  border-top: var(--line);
+}
+.key code {
+  color: var(--lime);
+  min-width: 0;
+}
+.key span {
+  margin-left: auto;
+  color: var(--soft);
+  font-size: 0.8rem;
+}
+.key strong {
+  width: 100%;
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+.key:hover code {
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list {
+    max-height: 165px;
+  }
+}

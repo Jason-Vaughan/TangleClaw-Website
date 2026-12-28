@@ -1160,7 +1160,17 @@ body:has(.lightbox[open]) {
 .firstLook figure {
   min-width: 0;
 }
+.screenLink {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  color: var(--soft);
+  text-decoration: underline;
+}
 .firstLook figcaption {
+  align-items: center;
+  gap: 10px;
   display: flex;
   justify-content: space-between;
   color: var(--soft);

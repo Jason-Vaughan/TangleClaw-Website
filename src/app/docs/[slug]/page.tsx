@@ -36,7 +36,7 @@ export default async function Guide({ params }: Props) {
   if (blocks.length !== entries.length) throw Error("Mismatched Help index for " + slug);
   return (
     <article className="wrap collection manual">
-      <Link className="inlineLink" href="/docs">
+      <Link className="inlineLink" prefetch={false} href="/docs">
         ← All documentation
       </Link>
       <p className="sync">1:1 Synced with In-App Help · TangleClaw v6.9.0</p>

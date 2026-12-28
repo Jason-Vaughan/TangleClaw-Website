@@ -13,6 +13,9 @@ export default function Docs() {
         seven guides and two registries, including 86 settings. Browse CLI examples below.
       </p>
       <div className="actions">
+        <a className="button primary" href="#atlas">
+          Settings atlas ↓
+        </a>
         <a className="inlineLink" href={quickStart}>
           Quick Start ↗
         </a>

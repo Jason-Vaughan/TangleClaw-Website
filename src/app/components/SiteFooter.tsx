@@ -14,7 +14,11 @@ export default function SiteFooter() {
           <nav aria-label="Product">
             <strong>Product</strong>
             {pages.map(([name, href]) => (
-              <Link key={href} href={href}>
+              <Link
+                key={href}
+                prefetch={href === "/docs" || href === "/" ? false : null}
+                href={href}
+              >
                 {name}
               </Link>
             ))}

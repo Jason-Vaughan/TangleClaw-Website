@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { Expand, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
+import menus from "../../../public/screenshots/v6.9.0/settings-atlas/manifest.json";
 import manifest from "../../../public/screenshots/v6.9.0/manifest.json";
 
 const names = [
@@ -18,12 +19,22 @@ const names = [
   "Fleet View · Acme",
 ];
 
-export function Capture({ number, thumbnail = false }: { number: number; thumbnail?: boolean }) {
+export function Capture({
+  number,
+  thumbnail = false,
+  title,
+}: {
+  number: number;
+  thumbnail?: boolean;
+  title?: string;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [zoom, setZoom] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  const name = names[number - 1];
-  const src = "/screenshots/v6.9.0/" + manifest[number - 1].file;
+  const name = title ?? names[number - 1];
+  const file =
+    number <= 10 ? manifest[number - 1].file : "settings-atlas/" + menus[number - 11].file;
+  const src = "/screenshots/v6.9.0/" + file;
   const dimensions = { width: 2880, height: 1800 };
   return (
     <>
@@ -40,7 +51,6 @@ export function Capture({ number, thumbnail = false }: { number: number; thumbna
           {...dimensions}
           alt={name}
           src={src}
-          priority={number === 10}
           sizes={thumbnail ? "(max-width:800px) 95vw, 360px" : "(max-width:1152px) 95vw, 1104px"}
         />
         <span>
@@ -77,7 +87,7 @@ export function Capture({ number, thumbnail = false }: { number: number; thumbna
 }
 
 export function Gallery({ docs = false }: { docs?: boolean }) {
-  const items = docs ? [5, 6, 7, 9] : [10, 8, 7, 5, 6, 9];
+  const items = docs ? [5, 6, 7, 9] : [1, 8, 7, 5, 6, 9];
   const [selected, setSelected] = useState(items[0]);
   const id = useId();
   return (

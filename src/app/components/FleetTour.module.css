@@ -1,0 +1,138 @@
+.launch {
+  color: var(--lime);
+  min-height: 32px;
+  text-align: right;
+}
+.tour {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  background: var(--black);
+  color: var(--ink);
+  padding: 0;
+  border: 0;
+  overscroll-behavior: contain;
+}
+:global(body):has(.tour[open]) {
+  overflow: hidden;
+}
+.tour header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 60px;
+  padding: 0 16px;
+  background: var(--panel);
+  border-bottom: var(--line);
+}
+.tour header strong {
+  margin-right: auto;
+}
+.tour button[aria-pressed="true"]:not(.hotspot) {
+  color: var(--lime);
+  background: var(--tc-jungle);
+  border-color: var(--tc-emerald);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  align-items: center;
+  padding: 20px;
+  gap: 20px;
+  min-height: calc(100dvh - 60px);
+}
+.canvas {
+  position: relative;
+  width: min(100%, calc((100dvh - 100px) * 1.6));
+  margin: auto;
+  box-shadow: 0 0 0 1px var(--tc-border);
+  border-radius: 4px;
+}
+.canvas img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.raw .viewport {
+  height: calc(100dvh - 60px);
+  overflow: auto;
+}
+.raw .canvas {
+  width: 2880px;
+}
+.hotspot {
+  position: absolute;
+  border: 1px solid #9cf73299;
+  background: #9cf73206;
+  box-shadow: inset 0 0 6px #9cf73233;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.hotspot[data-lit="true"],
+.hotspot:focus-visible {
+  background: #9cf7321c;
+  border-color: var(--lime);
+  box-shadow:
+    0 0 10px #9cf73280,
+    inset 0 0 0 1px var(--lime);
+  z-index: 1;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.choices button {
+  background: var(--panel);
+  color: var(--ink);
+  border: var(--line);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  min-height: 42px;
+}
+.choices button:hover {
+  border-color: var(--lime);
+}
+.sidebar h2 {
+  font-size: 1.35rem;
+  margin: 12px 0;
+}
+.sidebar section {
+  padding: 20px;
+}
+.sidebar small {
+  letter-spacing: 0.05em;
+}
+@media (max-width: 900px), (max-height: 530px) {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    gap: 12px;
+  }
+  .canvas {
+    width: min(100%, 780px);
+  }
+  .tour header {
+    padding: 0 8px;
+    font-size: 0.875rem;
+    gap: 5px;
+  }
+  .choices button {
+    font-size: 0.8rem;
+    min-height: 36px;
+  }
+  .sidebar section {
+    padding: 15px;
+  }
+  .sidebar p {
+    font-size: 0.9rem;
+  }
+}
