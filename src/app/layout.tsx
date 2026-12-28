@@ -7,18 +7,45 @@ import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import "./globals.css";
 
+const siteTitle = "TangleClaw | Multi-engine AI fleet orchestration";
+const siteDescription =
+  "Run AI coding agents side by side on your Mac. Explore TangleClaw v6.9.0, its switchboard, project controls and portable Fleet Packs.";
+const ogImage = {
+  url: "/og/tangleclaw-og-v1.png",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "TangleClaw v6.9.0 — Human-directed, agent-executed multi-engine AI fleets",
+};
+
 export const viewport: Viewport = { themeColor: "#070A08" };
 export const metadata: Metadata = {
   metadataBase: new URL("https://tangleclaw.com"),
   title: {
-    default: "TangleClaw | Multi-engine AI fleet orchestration",
+    default: siteTitle,
     template: "%s | TangleClaw",
   },
-  description:
-    "Run AI coding agents side by side on your Mac. Explore TangleClaw v6.9.0, its switchboard, project controls and portable Fleet Packs.",
+  description: siteDescription,
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
+    type: "website",
+    url: "https://tangleclaw.com",
     siteName: "TangleClaw",
-    images: [{ url: "/tangleclaw-logo-real.png", alt: "TangleClaw emblem" }],
+    title: siteTitle,
+    description: siteDescription,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: [ogImage.url],
   },
 };
 
