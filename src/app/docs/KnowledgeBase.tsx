@@ -1,12 +1,11 @@
 "use client";
-import { useState } from "react";
+import { atlasHref } from "@/data/atlas-links";
 import Atlas from "./Atlas";
 import { atlas } from "@/data/atlas";
 import { Command, Explorer, matches } from "../components/Explorer";
 import { cliVerbs, pages, sections } from "@/data/help-kb";
 
 export default function KnowledgeBase() {
-  const [target, setTarget] = useState({ number: atlas[0].number, revision: 0 });
   return (
     <>
       <Explorer
@@ -87,13 +86,7 @@ export default function KnowledgeBase() {
                                       <a
                                         key={p.number}
                                         className="screenLink"
-                                        href="#atlas"
-                                        onClick={() =>
-                                          setTarget({
-                                            number: p.number,
-                                            revision: target.revision + 1,
-                                          })
-                                        }
+                                        href={atlasHref(p.number)}
                                       >
                                         {p.title} ↓
                                       </a>
@@ -137,7 +130,7 @@ export default function KnowledgeBase() {
           };
         }}
       </Explorer>
-      <Atlas key={target.revision} initial={target.number} />
+      <Atlas />
     </>
   );
 }

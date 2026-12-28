@@ -214,6 +214,68 @@
           "optionsExplained": "Review the edited values, then choose Save at the bottom. Cancel closes the form without applying pending edits.",
           "watchOut": "Check changes to access and permissions before saving."
         }
+      ],
+      "navRegions": [
+        {
+          "target": 11,
+          "label": "General & Server",
+          "bounds": {
+            "x": 1.458333,
+            "y": 8.555556,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 12,
+          "label": "Storage & System Health",
+          "bounds": {
+            "x": 1.458333,
+            "y": 12.777778,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 9,
+          "label": "Engines & Quotas",
+          "bounds": {
+            "x": 1.458333,
+            "y": 17,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 13,
+          "label": "Security & Auth",
+          "bounds": {
+            "x": 1.458333,
+            "y": 21.222222,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 14,
+          "label": "Backups & Maintenance",
+          "bounds": {
+            "x": 1.458333,
+            "y": 25.444444,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 15,
+          "label": "Bridge & Notifications",
+          "bounds": {
+            "x": 1.458333,
+            "y": 29.666667,
+            "w": 14.930556,
+            "h": 4
+          }
+        }
       ]
     },
     {
@@ -385,6 +447,68 @@
           "optionsExplained": "Review the edited values, then choose Save at the bottom. Cancel closes the form without applying pending edits.",
           "watchOut": "Check changes to access and permissions before saving."
         }
+      ],
+      "navRegions": [
+        {
+          "target": 11,
+          "label": "General & Server",
+          "bounds": {
+            "x": 1.458333,
+            "y": 8.555556,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 12,
+          "label": "Storage & System Health",
+          "bounds": {
+            "x": 1.458333,
+            "y": 12.777778,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 9,
+          "label": "Engines & Quotas",
+          "bounds": {
+            "x": 1.458333,
+            "y": 17,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 13,
+          "label": "Security & Auth",
+          "bounds": {
+            "x": 1.458333,
+            "y": 21.222222,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 14,
+          "label": "Backups & Maintenance",
+          "bounds": {
+            "x": 1.458333,
+            "y": 25.444444,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 15,
+          "label": "Bridge & Notifications",
+          "bounds": {
+            "x": 1.458333,
+            "y": 29.666667,
+            "w": 14.930556,
+            "h": 4
+          }
+        }
       ]
     },
     {
@@ -468,6 +592,68 @@
           "whenToChange": "Use it when you want to keep changes you made in Storage & System Health.",
           "optionsExplained": "Review the edited values, then choose Save at the bottom. Cancel closes the form without applying pending edits.",
           "watchOut": "Check changes to access and permissions before saving."
+        }
+      ],
+      "navRegions": [
+        {
+          "target": 11,
+          "label": "General & Server",
+          "bounds": {
+            "x": 1.458333,
+            "y": 8.555556,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 12,
+          "label": "Storage & System Health",
+          "bounds": {
+            "x": 1.458333,
+            "y": 12.777778,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 9,
+          "label": "Engines & Quotas",
+          "bounds": {
+            "x": 1.458333,
+            "y": 17,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 13,
+          "label": "Security & Auth",
+          "bounds": {
+            "x": 1.458333,
+            "y": 21.222222,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 14,
+          "label": "Backups & Maintenance",
+          "bounds": {
+            "x": 1.458333,
+            "y": 25.444444,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 15,
+          "label": "Bridge & Notifications",
+          "bounds": {
+            "x": 1.458333,
+            "y": 29.666667,
+            "w": 14.930556,
+            "h": 4
+          }
         }
       ]
     },
@@ -666,6 +852,68 @@
           "optionsExplained": "Review the edited values, then choose Save at the bottom. Cancel closes the form without applying pending edits.",
           "watchOut": "Check changes to access and permissions before saving."
         }
+      ],
+      "navRegions": [
+        {
+          "target": 11,
+          "label": "General & Server",
+          "bounds": {
+            "x": 1.458333,
+            "y": 8.555556,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 12,
+          "label": "Storage & System Health",
+          "bounds": {
+            "x": 1.458333,
+            "y": 12.777778,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 9,
+          "label": "Engines & Quotas",
+          "bounds": {
+            "x": 1.458333,
+            "y": 17,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 13,
+          "label": "Security & Auth",
+          "bounds": {
+            "x": 1.458333,
+            "y": 21.222222,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 14,
+          "label": "Backups & Maintenance",
+          "bounds": {
+            "x": 1.458333,
+            "y": 25.444444,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 15,
+          "label": "Bridge & Notifications",
+          "bounds": {
+            "x": 1.458333,
+            "y": 29.666667,
+            "w": 14.930556,
+            "h": 4
+          }
+        }
       ]
     },
     {
@@ -766,6 +1014,68 @@
           "whenToChange": "Use it when you want to keep changes you made in Backups & Maintenance.",
           "optionsExplained": "Review the edited values, then choose Save at the bottom. Cancel closes the form without applying pending edits.",
           "watchOut": "Check changes to access and permissions before saving."
+        }
+      ],
+      "navRegions": [
+        {
+          "target": 11,
+          "label": "General & Server",
+          "bounds": {
+            "x": 1.458333,
+            "y": 8.555556,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 12,
+          "label": "Storage & System Health",
+          "bounds": {
+            "x": 1.458333,
+            "y": 12.777778,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 9,
+          "label": "Engines & Quotas",
+          "bounds": {
+            "x": 1.458333,
+            "y": 17,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 13,
+          "label": "Security & Auth",
+          "bounds": {
+            "x": 1.458333,
+            "y": 21.222222,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 14,
+          "label": "Backups & Maintenance",
+          "bounds": {
+            "x": 1.458333,
+            "y": 25.444444,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 15,
+          "label": "Bridge & Notifications",
+          "bounds": {
+            "x": 1.458333,
+            "y": 29.666667,
+            "w": 14.930556,
+            "h": 4
+          }
         }
       ]
     },
@@ -961,6 +1271,68 @@
           "whenToChange": "Use it when you want to keep changes you made in Bridge & Notifications.",
           "optionsExplained": "Review the edited values, then choose Save at the bottom. Cancel closes the form without applying pending edits.",
           "watchOut": "Check changes to access and permissions before saving."
+        }
+      ],
+      "navRegions": [
+        {
+          "target": 11,
+          "label": "General & Server",
+          "bounds": {
+            "x": 1.458333,
+            "y": 8.555556,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 12,
+          "label": "Storage & System Health",
+          "bounds": {
+            "x": 1.458333,
+            "y": 12.777778,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 9,
+          "label": "Engines & Quotas",
+          "bounds": {
+            "x": 1.458333,
+            "y": 17,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 13,
+          "label": "Security & Auth",
+          "bounds": {
+            "x": 1.458333,
+            "y": 21.222222,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 14,
+          "label": "Backups & Maintenance",
+          "bounds": {
+            "x": 1.458333,
+            "y": 25.444444,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 15,
+          "label": "Bridge & Notifications",
+          "bounds": {
+            "x": 1.458333,
+            "y": 29.666667,
+            "w": 14.930556,
+            "h": 4
+          }
         }
       ]
     },
@@ -1173,6 +1545,48 @@
           "optionsExplained": "In this example, confirm Acme-PM is the intended project and choose Save Properties. Cancel discards edits you have yet to save.",
           "watchOut": "Review any new permissions before saving."
         }
+      ],
+      "navRegions": [
+        {
+          "target": 16,
+          "label": "Engine & Launch",
+          "bounds": {
+            "x": 1.458333,
+            "y": 5.888889,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 17,
+          "label": "Fleet & Authority",
+          "bounds": {
+            "x": 1.458333,
+            "y": 10.111111,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 18,
+          "label": "Rules & Wrap",
+          "bounds": {
+            "x": 1.458333,
+            "y": 14.333333,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 19,
+          "label": "Advanced",
+          "bounds": {
+            "x": 1.458333,
+            "y": 18.555556,
+            "w": 14.930556,
+            "h": 4
+          }
+        }
       ]
     },
     {
@@ -1291,6 +1705,48 @@
           "whenToChange": "Use it after checking your choices in Fleet & Authority.",
           "optionsExplained": "In this example, confirm Acme-PM is the intended project and choose Save Properties. Cancel discards edits you have yet to save.",
           "watchOut": "Review any new permissions before saving."
+        }
+      ],
+      "navRegions": [
+        {
+          "target": 16,
+          "label": "Engine & Launch",
+          "bounds": {
+            "x": 1.458333,
+            "y": 5.888889,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 17,
+          "label": "Fleet & Authority",
+          "bounds": {
+            "x": 1.458333,
+            "y": 10.111111,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 18,
+          "label": "Rules & Wrap",
+          "bounds": {
+            "x": 1.458333,
+            "y": 14.333333,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 19,
+          "label": "Advanced",
+          "bounds": {
+            "x": 1.458333,
+            "y": 18.555556,
+            "w": 14.930556,
+            "h": 4
+          }
         }
       ]
     },
@@ -1449,6 +1905,48 @@
           "whenToChange": "Use it after checking your choices in Rules & Wrap.",
           "optionsExplained": "In this example, confirm Acme-PM is the intended project and choose Save Properties. Cancel discards edits you have yet to save.",
           "watchOut": "Review any new permissions before saving."
+        }
+      ],
+      "navRegions": [
+        {
+          "target": 16,
+          "label": "Engine & Launch",
+          "bounds": {
+            "x": 1.458333,
+            "y": 5.888889,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 17,
+          "label": "Fleet & Authority",
+          "bounds": {
+            "x": 1.458333,
+            "y": 10.111111,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 18,
+          "label": "Rules & Wrap",
+          "bounds": {
+            "x": 1.458333,
+            "y": 14.333333,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 19,
+          "label": "Advanced",
+          "bounds": {
+            "x": 1.458333,
+            "y": 18.555556,
+            "w": 14.930556,
+            "h": 4
+          }
         }
       ]
     },
@@ -1658,6 +2156,48 @@
           "optionsExplained": "In this example, confirm Acme-PM is the intended project and choose Save Properties. Cancel discards edits you have yet to save.",
           "watchOut": "Review any new permissions before saving."
         }
+      ],
+      "navRegions": [
+        {
+          "target": 16,
+          "label": "Engine & Launch",
+          "bounds": {
+            "x": 1.458333,
+            "y": 5.888889,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 17,
+          "label": "Fleet & Authority",
+          "bounds": {
+            "x": 1.458333,
+            "y": 10.111111,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 18,
+          "label": "Rules & Wrap",
+          "bounds": {
+            "x": 1.458333,
+            "y": 14.333333,
+            "w": 14.930556,
+            "h": 4
+          }
+        },
+        {
+          "target": 19,
+          "label": "Advanced",
+          "bounds": {
+            "x": 1.458333,
+            "y": 18.555556,
+            "w": 14.930556,
+            "h": 4
+          }
+        }
       ]
     },
     {
@@ -1815,6 +2355,88 @@
           "whenToChange": "Use it for a new project when an existing one will not do.",
           "optionsExplained": "Choose + New, then check the project folder and the assistant program you want to use before launching."
         }
+      ],
+      "navRegions": [
+        {
+          "target": 20,
+          "label": "Ports",
+          "bounds": {
+            "x": 15.416667,
+            "y": 4.111111,
+            "w": 4.305556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 23,
+          "label": "Usage",
+          "bounds": {
+            "x": 19.930556,
+            "y": 4.111111,
+            "w": 3.472222,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 21,
+          "label": "Groups",
+          "bounds": {
+            "x": 23.611111,
+            "y": 4.111111,
+            "w": 5,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 24,
+          "label": "Audit",
+          "bounds": {
+            "x": 35.138889,
+            "y": 4.111111,
+            "w": 4.305556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 25,
+          "label": "Recovery",
+          "bounds": {
+            "x": 39.652778,
+            "y": 4.111111,
+            "w": 4.513889,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 20,
+          "label": "Leases",
+          "bounds": {
+            "x": 44.375,
+            "y": 4.111111,
+            "w": 3.680556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 22,
+          "label": "Global Rules",
+          "bounds": {
+            "x": 48.263889,
+            "y": 4.111111,
+            "w": 5.625,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 11,
+          "label": "Global Settings",
+          "bounds": {
+            "x": 55.972222,
+            "y": 4.111111,
+            "w": 1.666667,
+            "h": 2.666667
+          }
+        }
       ]
     },
     {
@@ -1950,6 +2572,88 @@
           "plainEnglish": "The New button starts project setup from the dashboard. It lets you begin a separate piece of work.",
           "whenToChange": "Use it for a new project when an existing one will not do.",
           "optionsExplained": "Choose + New, then check the project folder and the assistant program you want to use before launching."
+        }
+      ],
+      "navRegions": [
+        {
+          "target": 20,
+          "label": "Ports",
+          "bounds": {
+            "x": 15.416667,
+            "y": 4.111111,
+            "w": 4.305556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 23,
+          "label": "Usage",
+          "bounds": {
+            "x": 19.930556,
+            "y": 4.111111,
+            "w": 3.472222,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 21,
+          "label": "Groups",
+          "bounds": {
+            "x": 23.611111,
+            "y": 4.111111,
+            "w": 5,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 24,
+          "label": "Audit",
+          "bounds": {
+            "x": 35.138889,
+            "y": 4.111111,
+            "w": 4.305556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 25,
+          "label": "Recovery",
+          "bounds": {
+            "x": 39.652778,
+            "y": 4.111111,
+            "w": 4.513889,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 20,
+          "label": "Leases",
+          "bounds": {
+            "x": 44.375,
+            "y": 4.111111,
+            "w": 3.680556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 22,
+          "label": "Global Rules",
+          "bounds": {
+            "x": 48.263889,
+            "y": 4.111111,
+            "w": 5.625,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 11,
+          "label": "Global Settings",
+          "bounds": {
+            "x": 55.972222,
+            "y": 4.111111,
+            "w": 1.666667,
+            "h": 2.666667
+          }
         }
       ]
     },
@@ -2125,6 +2829,88 @@
           "whenToChange": "Use it for a new project when an existing one will not do.",
           "optionsExplained": "Choose + New, then check the project folder and the assistant program you want to use before launching."
         }
+      ],
+      "navRegions": [
+        {
+          "target": 20,
+          "label": "Ports",
+          "bounds": {
+            "x": 15.416667,
+            "y": 4.111111,
+            "w": 4.305556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 23,
+          "label": "Usage",
+          "bounds": {
+            "x": 19.930556,
+            "y": 4.111111,
+            "w": 3.472222,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 21,
+          "label": "Groups",
+          "bounds": {
+            "x": 23.611111,
+            "y": 4.111111,
+            "w": 5,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 24,
+          "label": "Audit",
+          "bounds": {
+            "x": 35.138889,
+            "y": 4.111111,
+            "w": 4.305556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 25,
+          "label": "Recovery",
+          "bounds": {
+            "x": 39.652778,
+            "y": 4.111111,
+            "w": 4.513889,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 20,
+          "label": "Leases",
+          "bounds": {
+            "x": 44.375,
+            "y": 4.111111,
+            "w": 3.680556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 22,
+          "label": "Global Rules",
+          "bounds": {
+            "x": 48.263889,
+            "y": 4.111111,
+            "w": 5.625,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 11,
+          "label": "Global Settings",
+          "bounds": {
+            "x": 55.972222,
+            "y": 4.111111,
+            "w": 1.666667,
+            "h": 2.666667
+          }
+        }
       ]
     },
     {
@@ -2243,6 +3029,88 @@
           "plainEnglish": "The New button starts project setup from the dashboard. It lets you begin a separate piece of work.",
           "whenToChange": "Use it for a new project when an existing one will not do.",
           "optionsExplained": "Choose + New, then check the project folder and the assistant program you want to use before launching."
+        }
+      ],
+      "navRegions": [
+        {
+          "target": 20,
+          "label": "Ports",
+          "bounds": {
+            "x": 15.416667,
+            "y": 4.111111,
+            "w": 4.305556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 23,
+          "label": "Usage",
+          "bounds": {
+            "x": 19.930556,
+            "y": 4.111111,
+            "w": 3.472222,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 21,
+          "label": "Groups",
+          "bounds": {
+            "x": 23.611111,
+            "y": 4.111111,
+            "w": 5,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 24,
+          "label": "Audit",
+          "bounds": {
+            "x": 35.138889,
+            "y": 4.111111,
+            "w": 4.305556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 25,
+          "label": "Recovery",
+          "bounds": {
+            "x": 39.652778,
+            "y": 4.111111,
+            "w": 4.513889,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 20,
+          "label": "Leases",
+          "bounds": {
+            "x": 44.375,
+            "y": 4.111111,
+            "w": 3.680556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 22,
+          "label": "Global Rules",
+          "bounds": {
+            "x": 48.263889,
+            "y": 4.111111,
+            "w": 5.625,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 11,
+          "label": "Global Settings",
+          "bounds": {
+            "x": 55.972222,
+            "y": 4.111111,
+            "w": 1.666667,
+            "h": 2.666667
+          }
         }
       ]
     },
@@ -2381,6 +3249,88 @@
           "whenToChange": "Use it for a new project when an existing one will not do.",
           "optionsExplained": "Choose + New, then check the project folder and the assistant program you want to use before launching."
         }
+      ],
+      "navRegions": [
+        {
+          "target": 20,
+          "label": "Ports",
+          "bounds": {
+            "x": 15.416667,
+            "y": 4.111111,
+            "w": 4.305556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 23,
+          "label": "Usage",
+          "bounds": {
+            "x": 19.930556,
+            "y": 4.111111,
+            "w": 3.472222,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 21,
+          "label": "Groups",
+          "bounds": {
+            "x": 23.611111,
+            "y": 4.111111,
+            "w": 5,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 24,
+          "label": "Audit",
+          "bounds": {
+            "x": 35.138889,
+            "y": 4.111111,
+            "w": 4.305556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 25,
+          "label": "Recovery",
+          "bounds": {
+            "x": 39.652778,
+            "y": 4.111111,
+            "w": 4.513889,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 20,
+          "label": "Leases",
+          "bounds": {
+            "x": 44.375,
+            "y": 4.111111,
+            "w": 3.680556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 22,
+          "label": "Global Rules",
+          "bounds": {
+            "x": 48.263889,
+            "y": 4.111111,
+            "w": 5.625,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 11,
+          "label": "Global Settings",
+          "bounds": {
+            "x": 55.972222,
+            "y": 4.111111,
+            "w": 1.666667,
+            "h": 2.666667
+          }
+        }
       ]
     },
     {
@@ -2498,6 +3448,88 @@
           "plainEnglish": "The New button starts project setup from the dashboard. It lets you begin a separate piece of work.",
           "whenToChange": "Use it for a new project when an existing one will not do.",
           "optionsExplained": "Choose + New, then check the project folder and the assistant program you want to use before launching."
+        }
+      ],
+      "navRegions": [
+        {
+          "target": 20,
+          "label": "Ports",
+          "bounds": {
+            "x": 15.416667,
+            "y": 4.111111,
+            "w": 4.305556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 23,
+          "label": "Usage",
+          "bounds": {
+            "x": 19.930556,
+            "y": 4.111111,
+            "w": 3.472222,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 21,
+          "label": "Groups",
+          "bounds": {
+            "x": 23.611111,
+            "y": 4.111111,
+            "w": 5,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 24,
+          "label": "Audit",
+          "bounds": {
+            "x": 35.138889,
+            "y": 4.111111,
+            "w": 4.305556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 25,
+          "label": "Recovery",
+          "bounds": {
+            "x": 39.652778,
+            "y": 4.111111,
+            "w": 4.513889,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 20,
+          "label": "Leases",
+          "bounds": {
+            "x": 44.375,
+            "y": 4.111111,
+            "w": 3.680556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 22,
+          "label": "Global Rules",
+          "bounds": {
+            "x": 48.263889,
+            "y": 4.111111,
+            "w": 5.625,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 11,
+          "label": "Global Settings",
+          "bounds": {
+            "x": 55.972222,
+            "y": 4.111111,
+            "w": 1.666667,
+            "h": 2.666667
+          }
         }
       ]
     },
@@ -2676,6 +3708,88 @@
           "whenToChange": "Check it when planning which tool to use for a long task.",
           "optionsExplained": "Read the Claude and Codex figures separately. A zero is the amount shown for that tool this week.",
           "watchOut": "Verify current limits and reset times with the provider before relying on the totals."
+        }
+      ],
+      "navRegions": [
+        {
+          "target": 20,
+          "label": "Ports",
+          "bounds": {
+            "x": 56.458333,
+            "y": 0.777778,
+            "w": 4.305556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 23,
+          "label": "Usage",
+          "bounds": {
+            "x": 60.972222,
+            "y": 0.777778,
+            "w": 3.472222,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 21,
+          "label": "Groups",
+          "bounds": {
+            "x": 64.652778,
+            "y": 0.777778,
+            "w": 5.069444,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 24,
+          "label": "Audit",
+          "bounds": {
+            "x": 76.25,
+            "y": 0.777778,
+            "w": 4.236111,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 25,
+          "label": "Recovery",
+          "bounds": {
+            "x": 80.694444,
+            "y": 0.777778,
+            "w": 4.513889,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 20,
+          "label": "Leases",
+          "bounds": {
+            "x": 85.416667,
+            "y": 0.777778,
+            "w": 3.680556,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 22,
+          "label": "Global Rules",
+          "bounds": {
+            "x": 89.305556,
+            "y": 0.777778,
+            "w": 5.625,
+            "h": 2.666667
+          }
+        },
+        {
+          "target": 11,
+          "label": "Global Settings",
+          "bounds": {
+            "x": 97.083333,
+            "y": 0.777778,
+            "w": 1.666667,
+            "h": 2.666667
+          }
         }
       ]
     }

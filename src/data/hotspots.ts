@@ -39,8 +39,29 @@ function bind(target: Target) {
   return { ...target, entry };
 }
 
+function navigation(screen: (typeof spec.screens)[number]) {
+  const occupied = screen.hotspots.map((t) => t.bounds);
+  for (const { target, bounds, label } of screen.navRegions) {
+    const { x, y, w, h } = bounds;
+    if (
+      !spec.screens.some((s) => s.id === target) ||
+      x < 0 ||
+      y < 0 ||
+      w <= 0 ||
+      h <= 0 ||
+      x + w > 100 ||
+      y + h > 100 ||
+      occupied.some((b) => x < b.x + b.w && x + w > b.x && y < b.y + b.h && y + h > b.y)
+    )
+      throw Error("Invalid navigation on screen " + screen.id + " for " + label);
+    occupied.push(bounds);
+  }
+  return screen.navRegions;
+}
+
 export const screens = spec.screens.map((s) => ({
   ...s,
+  navRegions: navigation(s),
   src: spec.imageBase + s.image,
   hotspots: s.hotspots.map(bind),
 }));

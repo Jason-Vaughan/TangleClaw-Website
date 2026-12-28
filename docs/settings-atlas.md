@@ -14,3 +14,9 @@ Recheck alignment whenever a PNG changes. Preserve the original coordinate syste
 ## Plain-language card fields
 
 The v1 file also includes additive display fields. Use `shortSummary` for collapsed rows, then `plainEnglish`, `whenToChange` and `optionsExplained` for expanded cards. Show `watchOut` only when provided. Examples describe the release screenshots. Read actual technical defaults from the matching registry entry. Clients using earlier v1 exports can fall back to the registry summary or operational description and safety note.
+
+## Navigation inside a capture
+
+Each screen may include a `navRegions` array. Each item has a `label`, a numeric `target` matching a screen ID and percentage `bounds` in the same coordinate system as the help controls. Selecting one changes the displayed screen. It never changes an application setting. Keep these regions separate from `hotspots` so older clients can continue to display the same help.
+
+To link to a screen, use its PNG filename without the folder or extension, for example `/docs?screen=12-global-settings-storage#atlas`. The four window buttons open screens 11, 16, 20 and 26. The menu picker provides a larger alternative to the pictured tabs.

@@ -97,7 +97,15 @@ function HelpCard({ target }: { target: Hotspot }) {
   );
 }
 
-export default function SettingsExplorer({ screen, initial }: { screen: Screen; initial: number }) {
+export default function SettingsExplorer({
+  screen,
+  initial,
+  onNavigate,
+}: {
+  screen: Screen;
+  initial: number;
+  onNavigate: (id: number, keyboard: boolean) => void;
+}) {
   const [selected, pin] = useState(initial);
   const [preview, hover] = useState<{ index: number; region: boolean } | null>(null);
   const active = preview?.index ?? selected;
@@ -166,6 +174,18 @@ export default function SettingsExplorer({ screen, initial }: { screen: Screen; 
           loading="eager"
           unoptimized
         />
+        {screen.navRegions.map(({ label, target, bounds: b }) => (
+          <button
+            key={label}
+            className={css.nav}
+            data-nav={target}
+            aria-label={"Switch tab: " + label}
+            aria-current={target === screen.id ? "page" : undefined}
+            title={"Switch tab: " + label}
+            onClick={(e) => onNavigate(target, e.detail === 0)}
+            style={{ left: b.x + "%", top: b.y + "%", width: b.w + "%", height: b.h + "%" }}
+          />
+        ))}
         {screen.hotspots.map(({ bounds: b, label, id }, i) => (
           <button
             key={id}

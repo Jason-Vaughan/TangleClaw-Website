@@ -137,3 +137,32 @@
     font-size: 0.9rem;
   }
 }
+.destination {
+  position: absolute;
+  z-index: 2;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.destination:hover,
+.destination:focus-visible {
+  background: #9cf73222;
+  box-shadow:
+    inset 0 0 0 1px var(--lime),
+    0 0 6px #9cf73266;
+}
+.shortcuts {
+  margin: 0 0 14px;
+}
+.shortcuts summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
+.shortcuts a {
+  display: block;
+  padding: 9px 5px;
+  border-bottom: var(--line);
+  font-size: 14px;
+}
+.shortcuts a:hover {
+  color: var(--lime);
+}

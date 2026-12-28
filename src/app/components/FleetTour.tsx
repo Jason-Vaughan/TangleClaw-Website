@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Expand, X } from "lucide-react";
 import { useRef, useState } from "react";
 import manifest from "../../../public/screenshots/v6.9.0/manifest.json";
+import { atlasHref } from "@/data/atlas-links";
 import styles from "./FleetTour.module.css";
 
 // Bounds in the original 2880 × 1800 capture, before responsive scaling.
@@ -66,6 +67,34 @@ const zones = [
   },
 ] as const;
 
+// Fleet View uses a different header from the classic dashboard.
+// Links without a captured panel name the related public resource explicitly.
+const destinations: [string, string, number, number, number, number][] = [
+  ["Classic View · Top-Bar Panels", atlasHref(20), 1236, 14, 170, 48],
+  ["Admin Fleet · Governance tour", "/setup#governance", 1412, 14, 208, 48],
+  ["Ports", atlasHref(20), 1626, 14, 124, 48],
+  ["Usage", atlasHref(23), 1756, 14, 100, 48],
+  ["Groups", atlasHref(21), 1862, 14, 146, 48],
+  ["OpenClaw · Platform Settings", atlasHref(26), 2014, 14, 176, 48],
+  ["Audit", atlasHref(24), 2196, 14, 122, 48],
+  ["Recovery", atlasHref(25), 2324, 14, 130, 48],
+  ["Leases", atlasHref(20), 2460, 14, 106, 48],
+  ["Global Rules", atlasHref(22), 2572, 14, 162, 48],
+  ["Help · Documentation", "/docs", 2738, 14, 54, 48],
+  ["Global Settings", atlasHref(11), 2796, 14, 48, 48],
+  ["Under the Hood · Platform Settings", atlasHref(26), 1714, 72, 278, 88],
+  ["Engine · Engine & Launch", atlasHref(16), 2424, 72, 198, 88],
+  ["Edit Session · Workspace Settings", atlasHref(16), 2638, 72, 210, 88],
+  ["Chat · Medusa messaging", atlasHref(26), 552, 170, 168, 88],
+  ["Sprint & Cars · Sprint reports", "/reports/", 728, 170, 288, 88],
+  ["Charter · Related team rules", atlasHref(18), 1024, 170, 204, 88],
+  ["Roadmap", "/roadmap/", 1236, 170, 236, 88],
+  ["Reports", "/reports/", 1480, 170, 212, 88],
+  ["Kaizen · Related quality checks", atlasHref(24), 1700, 170, 188, 88],
+  ["Docs", "/docs", 1896, 170, 174, 88],
+  ["Wizard · First fleet", "/setup#first-fleet", 2078, 170, 194, 88],
+  ["Help · Settings atlas", atlasHref(11), 2280, 170, 176, 88],
+];
 const src = "/screenshots/v6.9.0/" + manifest[9].file;
 export default function FleetTour() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -174,6 +203,21 @@ export default function FleetTour() {
                       />
                     )),
                   )}
+                {destinations.map(([label, href, x, y, w, h]) => (
+                  <a
+                    className={styles.destination}
+                    key={x + "-" + y}
+                    href={href}
+                    title={label}
+                    aria-label={"Open " + label}
+                    style={{
+                      left: x / 28.8 + "%",
+                      top: y / 18 + "%",
+                      width: w / 28.8 + "%",
+                      height: h / 18 + "%",
+                    }}
+                  />
+                ))}
               </div>
             </div>
             {!raw && (
@@ -192,6 +236,14 @@ export default function FleetTour() {
                     </button>
                   ))}
                 </div>
+                <details className={styles.shortcuts}>
+                  <summary>Open a Fleet View destination</summary>
+                  {destinations.map(([label, href, x, y]) => (
+                    <a key={x + "-" + y} href={href}>
+                      {label} →
+                    </a>
+                  ))}
+                </details>
                 <section id="tour-details" aria-live="polite" className="panel">
                   <small>
                     0{selected + 1} / 0{zones.length} · {active.label}
