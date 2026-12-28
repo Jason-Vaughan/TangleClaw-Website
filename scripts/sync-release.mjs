@@ -118,15 +118,15 @@ function validateScreenshotsSource(screenshotsDirAbs) {
 }
 
 /**
- * Update static JSON imports in source files when switching screenshot directories to a new tag.
- * @param {string} oldTag - Previous release tag (e.g. v6.9.0).
- * @param {string} newTag - New release tag (e.g. v6.9.1).
+ * Update static JSON imports in source files when switching screenshot directories to a new path.
+ * @param {string} oldBase - Previous screenshots base path (e.g. /screenshots/v6.9.0).
+ * @param {string} newBase - New screenshots base path (e.g. /screenshots/v6.9.1).
  * @param {boolean} dryRun - When true, report planned updates without writing files.
  */
-function updateScreenshotImports(oldTag, newTag, dryRun) {
-  if (oldTag === newTag) return;
-  const fromSeg = `/screenshots/${oldTag}/`;
-  const toSeg = `/screenshots/${newTag}/`;
+function updateScreenshotImports(oldBase, newBase, dryRun) {
+  if (oldBase === newBase) return;
+  const fromSeg = `${oldBase.replace(/\/+$/, "")}/`;
+  const toSeg = `${newBase.replace(/\/+$/, "")}/`;
   for (const rel of SCREENSHOT_IMPORT_FILES) {
     const full = join(ROOT, rel);
     const before = readFileSync(full, "utf8");
@@ -208,7 +208,7 @@ function main() {
     }
     if (opts.screenshotsDir) {
       console.log(`[dry-run] Would sync screenshots from ${opts.screenshotsDir} -> public${nextScreenshotsBase}`);
-      updateScreenshotImports(current.tag, tag, true);
+      updateScreenshotImports(current.screenshotsBase, nextScreenshotsBase, true);
     }
     console.log("[dry-run] Running parity check against current working tree...");
     runParityCheck();
@@ -229,7 +229,7 @@ function main() {
     mkdirSync(destShots, { recursive: true });
     cpSync(opts.screenshotsDir, destShots, { recursive: true });
     console.log(`Synced screenshots -> public${nextScreenshotsBase}`);
-    updateScreenshotImports(current.tag, tag, false);
+    updateScreenshotImports(current.screenshotsBase, nextScreenshotsBase, false);
   }
 
   writeFileSync(RELEASE_PATH, `${JSON.stringify(nextRelease, null, 2)}\n`, "utf8");

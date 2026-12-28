@@ -1,6 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Brand, pages } from "./Brand";
-import { repo } from "../links";
+import { repo, visualWorksUrl } from "../links";
 
 export default function SiteFooter() {
   return (
@@ -32,7 +33,29 @@ export default function SiteFooter() {
           </nav>
         </div>
         <div className="credit">
-          <span>Brought to you by Visual Works, LLC</span>
+          <span className="credit-line">
+            Brought to you by{" "}
+            <a
+              className="credit-link"
+              href={visualWorksUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Image
+                src="/visual-works-ribbon.png"
+                alt=""
+                aria-hidden="true"
+                width={45}
+                height={14}
+                unoptimized
+                className="vw-mark"
+              />
+              <span>Visual Works, LLC</span>
+              <span aria-hidden="true" className="credit-ext">
+                ↗
+              </span>
+            </a>
+          </span>
           <span>© 2026 TangleClaw</span>
         </div>
       </div>

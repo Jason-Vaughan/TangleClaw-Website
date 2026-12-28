@@ -308,13 +308,15 @@ function checkScreenshotsAndPngs(release, errors) {
     );
   }
 
-  // Verify PNG metadata chunk hygiene across all screenshots, OG cards, and Apple Touch Icon.
+  // Verify PNG metadata chunk hygiene across all screenshots, OG cards, Apple Touch Icon, and brand marks.
   const pngFiles = [
     ...walkFiles(join(ROOT, "public", "screenshots")).filter((f) => f.endsWith(".png")),
     ...walkFiles(join(ROOT, "public", "og")).filter((f) => f.endsWith(".png")),
   ];
-  const appleIcon = join(ROOT, "public", "apple-touch-icon.png");
-  if (existsSync(appleIcon)) pngFiles.push(appleIcon);
+  for (const extraRel of ["apple-touch-icon.png", "visual-works-ribbon.png"]) {
+    const extraPath = join(ROOT, "public", extraRel);
+    if (existsSync(extraPath)) pngFiles.push(extraPath);
+  }
 
   for (const pngPath of pngFiles) {
     const rel = relative(ROOT, pngPath);
