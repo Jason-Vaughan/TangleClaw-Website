@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { quickStart, source } from "../links";
 import { Gallery } from "../components/Captures";
 import KnowledgeBase from "./KnowledgeBase";
@@ -17,6 +18,12 @@ export default function Docs() {
         <a className="button primary" href="#atlas">
           Settings atlas ↓
         </a>
+        <Link className="button" href="/agents">
+          AI Agent Guide →
+        </Link>
+        <Link className="inlineLink" href="/setup#walkthroughs">
+          Task Walkthroughs →
+        </Link>
         <a className="inlineLink" href={quickStart}>
           Quick Start ↗
         </a>

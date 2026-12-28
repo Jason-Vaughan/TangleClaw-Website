@@ -35,5 +35,6 @@ export const pages = [
   ["Setup", "/setup"],
   ["Marketplace", "/marketplace"],
   ["Docs", "/docs"],
+  ["Agents", "/agents"],
   ["Tips", "/tips"],
 ];

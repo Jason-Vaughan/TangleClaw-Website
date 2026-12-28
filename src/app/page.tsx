@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check, X, Boxes, BookOpen, Lightbulb, Compass } from "lucide-react";
 import { Brand } from "./components/Brand";
+import AtlasSpotlight from "./components/AtlasSpotlight";
 import FleetTour from "./components/FleetTour";
 import FleetTopologyDiagram from "./components/FleetTopologyDiagram";
 import release from "@/data/release.json";
@@ -98,6 +99,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <AtlasSpotlight />
       <nav aria-label="Explore TangleClaw" className="portals">
         {portals.map(([Icon, title, copy, href]) => (
           <Link
@@ -112,6 +114,19 @@ export default function Home() {
           </Link>
         ))}
       </nav>
+      <aside className="agentBanner" aria-label="Using TangleClaw as an AI Agent">
+        <div>
+          <small>FOR AI AGENTS &amp; DEVELOPERS</small>
+          <h2>Using TangleClaw as an AI Agent</h2>
+          <p>
+            Attest launch context, report workload receipts, coordinate via Medusa, reserve ports
+            and wrap cleanly with the <code>tc</code> CLI.
+          </p>
+        </div>
+        <Link href="/agents" className="button">
+          Read the Agent Guide <ArrowRight size={15} aria-hidden="true" />
+        </Link>
+      </aside>
       <section id="architecture">
         <small>Architecture</small>
         <h2>How a governed fleet coordinates</h2>

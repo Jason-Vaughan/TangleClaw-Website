@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Capture, Walkthrough } from "../components/Captures";
 import { quickStart } from "../links";
 import release from "@/data/release.json";
+import TaskWalkthroughs from "./TaskWalkthroughs";
 export const metadata = {
   title: "Getting Started & Setup Guide",
   alternates: { canonical: "/setup" },
@@ -71,6 +72,7 @@ export default function Setup() {
         </ol>
       </section>
       <Walkthrough />
+      <TaskWalkthroughs />
       <section className="panel walk">
         <small>Visual reference</small>
         <h2>Visual Settings &amp; Menus Atlas</h2>
