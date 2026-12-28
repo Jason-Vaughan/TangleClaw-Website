@@ -12,6 +12,7 @@ export const packs = [
   },
   {
     id: "software-factory-10-role",
+    capabilities: "Parallel builds, independent code reviews, QA and release coordination.",
     name: "Software Factory",
     category: "Engineering",
     roles: [
@@ -32,6 +33,7 @@ export const packs = [
   },
   {
     id: "ai-design-agency",
+    capabilities: "Creative direction, animation, editing and visual quality checks.",
     name: "AI Design Agency",
     category: "Creative Studio",
     roles: [
@@ -50,6 +52,7 @@ export const packs = [
   },
   {
     id: "research-cell",
+    capabilities: "Source discovery, independent verification, synthesis and critique.",
     name: "Research Cell",
     category: "Research",
     roles: [

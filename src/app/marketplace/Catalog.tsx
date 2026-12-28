@@ -1,5 +1,6 @@
 "use client";
-import { Boxes, ChevronDown, FlaskConical, GitBranch, PenTool } from "lucide-react";
+import Link from "next/link";
+import { Boxes, FlaskConical, GitBranch, PenTool } from "lucide-react";
 import { packs } from "@/data/fleet-packs";
 import { Explorer, matches } from "../components/Explorer";
 
@@ -33,7 +34,7 @@ export default function Catalog() {
               {items.map((pack) => {
                 const Icon = icons[packs.indexOf(pack)];
                 return (
-                  <article className="panel pack" key={pack.id}>
+                  <Link href={"/marketplace/" + pack.id} className="panel pack" key={pack.id}>
                     <div className="meta">
                       <Icon size={26} className="accent" />
                       <span className={pack.builtIn ? "tag accent" : "tag gold"}>
@@ -50,20 +51,10 @@ export default function Catalog() {
                         <span key={e}>{e}</span>
                       ))}
                     </div>
-                    {pack.builtIn ? (
-                      <a className="inlineLink" href="#small-4-seat">
-                        Inspect this template ↑
-                      </a>
-                    ) : (
-                      <details>
-                        <summary>
-                          Preview roles <ChevronDown />
-                        </summary>
-                        <p>{pack.roles.join(" · ")}</p>
-                        <p>This TangleStore concept is not yet available for download.</p>
-                      </details>
-                    )}
-                  </article>
+                    <span className="inlineLink">
+                      {pack.builtIn ? "Inspect template" : "Explore preview"} →
+                    </span>
+                  </Link>
                 );
               })}
             </div>

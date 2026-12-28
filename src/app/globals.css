@@ -411,23 +411,13 @@ footer {
   border-color: var(--tc-emerald);
 }
 .pair,
-.trio,
-.bento {
+.trio {
   display: grid;
   gap: 20px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .trio {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.bento {
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-}
-.bento article {
-  grid-column: span 6;
-}
-.bento article:nth-child(n + 3):nth-child(-n + 5) {
-  grid-column: span 4;
 }
 .panel {
   background: var(--panel);
@@ -598,8 +588,7 @@ footer {
   font-size: 1.45rem;
   margin: 22px 0 10px;
 }
-.pack p,
-.guide p {
+.pack p {
   margin-top: 14px;
 }
 .tip,
@@ -612,7 +601,7 @@ footer {
 .pack > p {
   flex: 1;
 }
-.cards details:not(.guide) {
+.cards details {
   margin-top: 22px;
   padding-top: 16px;
   border-top: var(--line);
@@ -635,25 +624,6 @@ details[open] summary svg {
 }
 details[open] summary {
   margin-bottom: 16px;
-}
-.guide summary {
-  align-items: flex-start;
-}
-.guide strong,
-.guide summary span span {
-  display: block;
-  margin-top: 6px;
-}
-.guide strong {
-  font-size: 1.125rem;
-}
-.guide summary span span {
-  color: var(--soft);
-  font-weight: 400;
-}
-.guide p {
-  white-space: pre-line;
-  overflow-wrap: anywhere;
 }
 pre,
 .command {
@@ -710,16 +680,6 @@ code {
 .tip li::marker {
   color: var(--lime);
   font: 12px var(--mono);
-}
-.submit {
-  margin-top: 42px;
-  border-left: 3px solid var(--lime);
-}
-.submit h2 {
-  margin: 0 0 8px;
-}
-.submit p {
-  max-width: 690px;
 }
 .kb {
   display: grid;
@@ -835,13 +795,8 @@ td .tag {
     gap: 68px;
   }
   .pair,
-  .bento,
   .trio {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .bento article,
-  .bento article:nth-child(n + 3):nth-child(-n + 5) {
-    grid-column: auto;
   }
   .foot {
     grid-template-columns: 1fr 1fr;
@@ -957,10 +912,6 @@ td .tag {
   }
   .notice strong {
     display: block;
-  }
-  .submit .button {
-    font-size: 0.85rem;
-    padding-inline: 10px;
   }
 }
 @media (max-width: 370px) {
@@ -1194,5 +1145,131 @@ body:has(.lightbox[open]) {
   }
   .walk .trio {
     gap: 32px;
+  }
+}
+
+.firstLook,
+.portals {
+  display: grid;
+  gap: 20px;
+}
+.firstLook {
+  align-items: center;
+  gap: 42px;
+}
+.firstLook figure {
+  min-width: 0;
+}
+.firstLook figcaption {
+  display: flex;
+  justify-content: space-between;
+  color: var(--soft);
+  font: 12px var(--mono);
+  margin-top: 12px;
+}
+.portals {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.portals h2,
+.notice h2 {
+  font-size: 1.25rem;
+  margin: 16px 0 8px;
+}
+.portals .panel {
+  padding: 22px;
+}
+.portals a:hover,
+.pack:hover {
+  border-color: var(--tc-emerald);
+}
+.landing {
+  gap: 76px;
+}
+.landing .gallery {
+  margin: 0 auto;
+  width: min(100%, 880px);
+}
+.walk .pair,
+.walk .trio {
+  margin-top: 22px;
+}
+.walk li {
+  min-width: 0;
+}
+.sync {
+  display: block;
+  color: var(--lime);
+  font: 600 0.85rem/1.6 var(--mono);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.registry {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.registry summary {
+  border-block: var(--line);
+  padding-block: 16px;
+}
+.registry table {
+  table-layout: fixed;
+}
+.registry th:first-child {
+  width: 52%;
+}
+.inspector .caption {
+  margin: 16px 0;
+}
+@media (min-width: 960px) {
+  .firstLook {
+    grid-template-columns: 4fr 5fr;
+  }
+  .firstLook .hero {
+    text-align: left;
+  }
+  .firstLook .heroBrand,
+  .firstLook .version {
+    margin-inline: 0;
+  }
+  .firstLook .heroBrand img:first-child {
+    width: 64px;
+  }
+  .firstLook .wordmark {
+    height: 28px;
+  }
+  .firstLook h1 {
+    font-size: clamp(2.4rem, 4vw, 3.1rem);
+  }
+  .firstLook .actions {
+    justify-content: flex-start;
+  }
+  .firstLook .lede {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 950px) {
+  .portals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .registry th:first-child {
+    width: auto;
+  }
+}
+@media (max-width: 520px) {
+  .portals {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .portals .panel {
+    padding: 18px;
+  }
+  .portals svg {
+    float: right;
+  }
+  .portals h2 {
+    margin-top: 0;
+  }
+  .landing {
+    gap: 56px;
   }
 }

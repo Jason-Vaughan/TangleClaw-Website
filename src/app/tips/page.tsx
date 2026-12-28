@@ -1,10 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
+import Markdown from "react-markdown";
+import { loadTips } from "@/data/tips";
 import TipList from "./TipList";
 import { website } from "../links";
 
 export const metadata = { title: "Power-User Tips & Tricks", alternates: { canonical: "/tips" } };
-
 export default function Tips() {
+  const tips = loadTips().map((t) => ({ ...t, content: <Markdown>{t.body}</Markdown> }));
   return (
     <div className="wrap collection">
       <small>Field notes · v6.9.0</small>
@@ -12,23 +14,16 @@ export default function Tips() {
       <p className="lede">
         Short walkthroughs for running a fleet, sharing a demo and handing off a project.
       </p>
-      <TipList />
-      <aside className="panel submit">
-        <h2>Share a power-user tip</h2>
-        <p>
-          Fork the website and add your steps to src/data/tips.ts. Open a pull request or share your
-          workflow in an issue. Remove private details first. An operator reviews every submission
-          before publication.
-        </p>
-        <div className="actions">
-          <a className="button primary" href={website + "/compare"}>
-            Propose a tip by pull request <ArrowUpRight />
-          </a>
-          <a className="ghost" href={website + "/issues/new?title=%5Bdocs%5D%20Power-user%20tip"}>
-            Open an issue <ArrowUpRight />
-          </a>
-        </div>
-      </aside>
+      <div className="actions">
+        <a
+          className="button primary"
+          href={website + "/issues/new?template=tip-submission.yml&title=%5BTip%5D%20"}
+        >
+          Share a Tip <ArrowUpRight />
+        </a>
+        <p>Submissions are public GitHub issues. Remove private details before posting.</p>
+      </div>
+      <TipList tips={tips} />
     </div>
   );
 }

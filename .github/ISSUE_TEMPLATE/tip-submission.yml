@@ -1,0 +1,26 @@
+name: Share a Tip
+description: Suggest a workflow for the TangleClaw tips library.
+title: "[Tip] "
+labels: ["tip-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: This submission is public. Remove private paths, hostnames, account details and credentials.
+  - type: input
+    id: outcome
+    attributes:
+      label: What does your tip help someone do?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and expected result
+      description: Include prerequisites, numbered steps and how to verify the outcome.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: TangleClaw version tested
+      placeholder: v6.9.0

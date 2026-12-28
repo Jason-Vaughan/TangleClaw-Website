@@ -61,5 +61,12 @@
     "height": 1800,
     "bytes": 243994,
     "sha256": "d6fb29eb47268cf8264641d2ee4edbab6bdb29ae3c5d59310b8a41d6f3f525a8"
+  },
+  {
+    "file": "10-fleet-view-acme-focused.png",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 1329951,
+    "sha256": "603a39be38e43aa2450b7c6ab07e688a4ea529d787647eff0feaac8283487166"
   }
 ]

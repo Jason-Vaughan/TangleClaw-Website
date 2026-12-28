@@ -39,6 +39,7 @@ export default async function Guide({ params }: Props) {
       <Link className="inlineLink" href="/docs">
         ← All documentation
       </Link>
+      <p className="sync">1:1 Synced with In-App Help · TangleClaw v6.9.0</p>
       {blocks.map((block, i) => {
         const entry = entries[i];
         if (!block.startsWith((i ? "## " : "# ") + entry.heading))

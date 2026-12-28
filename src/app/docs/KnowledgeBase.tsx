@@ -24,6 +24,7 @@ export default function KnowledgeBase() {
               "setting" in s && s.setting ? JSON.stringify(s.setting) : "",
             ),
         );
+        const settings = sections.filter((s) => s.setting && (!search || results.includes(s)));
         const verbs = cliVerbs.filter(
           (v) => show("CLI Verbs") && matches(q, v.usage, v.summary, v.verb),
         );
@@ -51,6 +52,40 @@ export default function KnowledgeBase() {
                     ))}
                   </div>
                 </section>
+              )}
+              {show("Settings Registry") && settings.length > 0 && (
+                <details className="registry">
+                  <summary>
+                    Settings table · {settings.length} entries <span aria-hidden="true">⌄</span>
+                  </summary>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Setting</th>
+                        <th>Scope</th>
+                        <th>Exposure</th>
+                        <th>Risk</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {settings.map(
+                        ({ citation, setting }) =>
+                          setting && (
+                            <tr key={citation}>
+                              <th scope="row">
+                                <a className="accent" href={"/docs/" + citation}>
+                                  {setting.title} · <code>{setting.key}</code>
+                                </a>
+                              </th>
+                              <td>{setting.scope}</td>
+                              <td>{setting.exposure}</td>
+                              <td>{setting.riskLevel}</td>
+                            </tr>
+                          ),
+                      )}
+                    </tbody>
+                  </table>
+                </details>
               )}
               {verbs.length > 0 && (
                 <section>

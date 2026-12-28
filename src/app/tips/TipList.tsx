@@ -1,32 +1,21 @@
 "use client";
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
-import { tips } from "@/data/tips";
+import type { loadTips } from "@/data/tips";
 import { Command, Explorer, matches } from "../components/Explorer";
 
-const related: Record<string, string> = {
-  "privacy-mode": "help-settings",
-  "workload-receipts": "help-continuity",
-  "multi-engine": "help-engines",
-  "portable-fleet": "help-fleets-and-roles",
-};
-export default function TipList() {
+type Tip = ReturnType<typeof loadTips>[number] & { content: React.ReactNode };
+export default function TipList({ tips }: { tips: Tip[] }) {
   return (
     <Explorer
-      filters={[
-        "Privacy & Demos",
-        "Continuity",
-        "Multi-Engine",
-        "Fleet Packs",
-        "CLI",
-        "Governance",
-      ]}
+      filters={Array.from(new Set(tips.flatMap((t) => [t.category, ...t.tags])))}
       placeholder="Search tips, topics or commands"
     >
       {(q, filter) => {
         const items = tips.filter(
           (t) =>
             (filter === "All" || [t.category, ...t.tags].includes(filter)) &&
-            matches(q, t.title, t.category, t.summary, ...t.tags, ...t.steps, t.snippet ?? ""),
+            matches(q, t.title, t.category, t.summary, ...t.tags, t.body, t.snippet ?? ""),
         );
         return {
           count: items.length,
@@ -46,19 +35,23 @@ export default function TipList() {
                     <summary>
                       Read tip <ChevronDown />
                     </summary>
-                    <ol>
-                      {t.steps.map((step) => (
-                        <li key={step}>{step}</li>
-                      ))}
-                    </ol>
+                    {t.content}
                     {t.snippet && <Command text={t.snippet} />}
-                    <a className="inlineLink" href={"/docs/" + related[t.slug]}>
+                    <Link
+                      prefetch={false}
+                      className="inlineLink"
+                      href={t.guide ? "/docs/" + t.guide : "/docs"}
+                    >
                       Read the guide →
-                    </a>
+                    </Link>
                     {t.slug === "portable-fleet" && (
-                      <a className="inlineLink" href="/marketplace#small-4-seat">
+                      <Link
+                        prefetch={false}
+                        className="inlineLink"
+                        href="/marketplace/small-4-seat"
+                      >
                         Inspect the starter →
-                      </a>
+                      </Link>
                     )}
                   </details>
                 </article>

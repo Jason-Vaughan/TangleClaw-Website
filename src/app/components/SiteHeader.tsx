@@ -46,15 +46,16 @@ export default function SiteHeader() {
         </div>
         <nav id="navigation" aria-label="Primary" data-open={open} onClick={() => setOpen(false)}>
           {pages.map(([name, href]) => (
-            <Link key={href} href={href} aria-current={route === href ? "page" : undefined}>
+            <Link
+              key={href}
+              href={href}
+              aria-current={
+                route === href ? "page" : route.startsWith(href + "/") ? "location" : undefined
+              }
+            >
               {name}
             </Link>
           ))}
-          <a href="/roadmap/">Roadmap</a>
-          <a href="/reports/">Reports</a>
-          <a className="mobile" href={repo}>
-            GitHub ↗
-          </a>
         </nav>
       </div>
     </header>

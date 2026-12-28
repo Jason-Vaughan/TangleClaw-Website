@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
+
 import { Expand, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import manifest from "../../../public/screenshots/v6.9.0/manifest.json";
@@ -15,6 +15,7 @@ const names = [
   "Admin Fleet Settings",
   "Decision card & Medusa Switchboard",
   "Global Settings · Engines & Quotas",
+  "Fleet View · Acme",
 ];
 
 export function Capture({ number, thumbnail = false }: { number: number; thumbnail?: boolean }) {
@@ -39,7 +40,7 @@ export function Capture({ number, thumbnail = false }: { number: number; thumbna
           {...dimensions}
           alt={name}
           src={src}
-          priority={number === 1}
+          priority={number === 10}
           sizes={thumbnail ? "(max-width:800px) 95vw, 360px" : "(max-width:1152px) 95vw, 1104px"}
         />
         <span>
@@ -76,7 +77,7 @@ export function Capture({ number, thumbnail = false }: { number: number; thumbna
 }
 
 export function Gallery({ docs = false }: { docs?: boolean }) {
-  const items = docs ? [5, 6, 7, 9] : [1, 8, 7, 5, 6, 9];
+  const items = docs ? [5, 6, 7, 9] : [10, 8, 7, 5, 6, 9];
   const [selected, setSelected] = useState(items[0]);
   const id = useId();
   return (
@@ -131,9 +132,9 @@ const steps = [
     "In Fleet & Workspace Overview, confirm the PM is online. Start the Architect, Builder and Integrator as needed.",
   ],
 ];
-export function Walkthrough({ home = false }: { home?: boolean }) {
+export function Walkthrough() {
   return (
-    <section className="walk">
+    <section className="walk" id="first-fleet">
       <small>Guided Setup Wizard</small>
       <h2>Create your first small-4-seat fleet</h2>
       <ol className="trio">
@@ -147,11 +148,6 @@ export function Walkthrough({ home = false }: { home?: boolean }) {
           </li>
         ))}
       </ol>
-      {home && (
-        <Link className="button" href="/marketplace#small-4-seat">
-          Inspect the included template →
-        </Link>
-      )}
     </section>
   );
 }

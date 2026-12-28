@@ -31,8 +31,8 @@ export function Brand({ hero = false }: { hero?: boolean }) {
 }
 
 export const pages = [
-  ["Overview", "/"],
-  ["Architecture", "/#architecture"],
+  ["Home", "/"],
+  ["Setup", "/setup"],
   ["Marketplace", "/marketplace"],
   ["Docs", "/docs"],
   ["Tips", "/tips"],
