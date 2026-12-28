@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight, Check, X, Boxes, BookOpen, Lightbulb, Compass } from "lucide-react";
 import { Brand } from "./components/Brand";
 import FleetTour from "./components/FleetTour";
-import { Gallery } from "./components/Captures";
 import FleetTopologyDiagram from "./components/FleetTopologyDiagram";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -112,7 +111,6 @@ export default function Home() {
           </Link>
         ))}
       </nav>
-      <Gallery />
       <section id="architecture">
         <small>Architecture</small>
         <h2>How a governed fleet coordinates</h2>
