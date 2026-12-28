@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Markdown from "react-markdown";
 import { loadTips } from "@/data/tips";
@@ -22,6 +23,9 @@ export default function Tips() {
         >
           Share a Tip <ArrowUpRight />
         </a>
+        <Link className="inlineLink" href="/setup#walkthroughs">
+          New to fleets? Follow the step-by-step walkthroughs →
+        </Link>
         <p>Submissions are public GitHub issues. Remove private details before posting.</p>
       </div>
       <TipList tips={tips} />
