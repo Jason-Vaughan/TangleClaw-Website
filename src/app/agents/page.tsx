@@ -178,7 +178,7 @@ export default function AgentsPage() {
               <div className={css.stageBody}>
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
-                <div className={css.cmdBlock}>
+                <div className={css.cmdBlock} tabIndex={0}>
                   <code>{s.cmd}</code>
                 </div>
                 <div className={css.stageFooter}>

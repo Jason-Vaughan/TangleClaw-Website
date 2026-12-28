@@ -17,13 +17,32 @@ export default function CopyCard({ title, content }: CopyCardProps) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(content);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(content);
+        ok = true;
+      }
     } catch {
-      setCopied(false);
+      ok = false;
     }
+    if (!ok) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = content;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch {
+        ok = false;
+      }
+    }
+    setCopied(ok);
+    if (ok) setTimeout(() => setCopied(false), 2200);
   }
 
   return (

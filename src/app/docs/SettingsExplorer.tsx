@@ -30,8 +30,14 @@ function computeLensTransform(b: { x: number; y: number; w: number; h: number })
   const scale = Math.min(2.8, Math.max(1.45, Math.min(100 / winW, 90 / winH)));
   const visW = 100 / scale;
   const visH = 90 / scale;
-  const leftPct = clamp(b.x + b.w / 2 - visW / 2, 0, Math.max(0, 100 - visW));
-  const topPct = clamp(b.y + b.h / 2 - visH / 2, 0, Math.max(0, 100 - visH));
+  const leftPct =
+    b.w + 6 > visW
+      ? clamp(b.x - 3, 0, Math.max(0, 100 - visW))
+      : clamp(b.x + b.w / 2 - visW / 2, 0, Math.max(0, 100 - visW));
+  const topPct =
+    b.h + 6 > visH
+      ? clamp(b.y - 3, 0, Math.max(0, 100 - visH))
+      : clamp(b.y + b.h / 2 - visH / 2, 0, Math.max(0, 100 - visH));
   return { scale, leftPct, topPct };
 }
 
@@ -52,15 +58,15 @@ function HelpCard({ target }: { target: Hotspot }) {
   return (
     <div data-help={target.id} className={css.help}>
       <div className={css.block}>
-        <h4>What it does</h4>
+        <h3>What it does</h3>
         <p>{target.plainEnglish}</p>
       </div>
       <div className={css.block}>
-        <h4>When to use it</h4>
+        <h3>When to use it</h3>
         <p>{target.whenToChange}</p>
       </div>
       <div className={css.block}>
-        <h4>{entry ? "Options & defaults" : "Example"}</h4>
+        <h3>{entry ? "Options & defaults" : "Example"}</h3>
         <p>{target.optionsExplained}</p>
       </div>
       {entry && (

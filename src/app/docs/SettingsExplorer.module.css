@@ -111,7 +111,8 @@
 .block {
   margin-bottom: 10px;
 }
-.block h4 {
+.block h3 {
+  font-size: 14px;
   font-weight: 600;
   margin-bottom: 2px;
 }

@@ -180,7 +180,7 @@ export default function TaskWalkthroughs() {
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
                 {step.command && (
-                  <div className={css.cmd}>
+                  <div className={css.cmd} tabIndex={0}>
                     <code>{step.command}</code>
                   </div>
                 )}
