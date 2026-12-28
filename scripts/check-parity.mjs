@@ -18,7 +18,7 @@ import { extname, join, relative, resolve } from "node:path";
 const ROOT = resolve(import.meta.dirname, "..");
 const FORBIDDEN_PNG_CHUNKS = new Set(["eXIf", "tEXt", "iTXt", "zTXt", "tIME"]);
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-const TEXT_EXTENSIONS = new Set([".json", ".md", ".ts", ".tsx", ".js", ".mjs", ".txt", ".yml", ".yaml", ".svg"]);
+const TEXT_EXTENSIONS = new Set([".json", ".md", ".ts", ".tsx", ".js", ".mjs", ".css", ".txt", ".yml", ".yaml", ".svg"]);
 
 /** @type {Array<{ name: string; regex: RegExp }>} */
 const PRIVACY_PATTERNS = [
@@ -308,10 +308,11 @@ function checkScreenshotsAndPngs(release, errors) {
     );
   }
 
-  // Verify PNG metadata chunk hygiene across all screenshots, OG cards, Apple Touch Icon, and brand marks.
+  // Verify PNG metadata chunk hygiene across all screenshots, OG cards, brand assets, Apple Touch Icon, and brand marks.
   const pngFiles = [
     ...walkFiles(join(ROOT, "public", "screenshots")).filter((f) => f.endsWith(".png")),
     ...walkFiles(join(ROOT, "public", "og")).filter((f) => f.endsWith(".png")),
+    ...walkFiles(join(ROOT, "public", "brand")).filter((f) => f.endsWith(".png")),
   ];
   for (const extraRel of ["apple-touch-icon.png", "visual-works-ribbon.png"]) {
     const extraPath = join(ROOT, "public", extraRel);
@@ -450,12 +451,71 @@ function checkHotspots(release, sectionByCitation, errors) {
 }
 
 /**
- * Scan committed text files in public/, src/data/, and content/ for privacy or retired-label leaks.
+ * Validate committed public Brand Guidelines v1.0 artifacts (PDF, tokens, and Markdown guide).
+ * @param {string[]} errors - Mutable list of parity failure messages.
+ * @returns {number} Count of verified brand kit artifacts.
+ */
+function checkBrandKit(errors) {
+  const requiredFiles = [
+    "public/brand/TangleClaw_Brand_Guidelines_v1.0.pdf",
+    "public/brand/tokens.css",
+    "public/brand/tokens.json",
+    "docs/BRAND_GUIDELINES.md",
+  ];
+  let verified = 0;
+
+  for (const rel of requiredFiles) {
+    const full = join(ROOT, rel);
+    if (!existsSync(full)) {
+      errors.push(`Brand kit missing required file: ${rel}`);
+      continue;
+    }
+    const stat = statSync(full);
+    if (stat.size === 0) {
+      errors.push(`Brand kit file is empty: ${rel}`);
+      continue;
+    }
+    if (rel.endsWith(".pdf")) {
+      const head = readFileSync(full).subarray(0, 5).toString("ascii");
+      if (head !== "%PDF-") {
+        errors.push(`Brand kit PDF has invalid header: ${rel}`);
+      }
+      if (stat.size > 4 * 1024 * 1024) {
+        errors.push(`Brand kit PDF exceeds 4 MB budget (${stat.size} bytes): ${rel}`);
+      }
+    } else if (rel.endsWith("tokens.css")) {
+      const cssText = readFileSync(full, "utf8");
+      if (!cssText.includes(":root") || !cssText.includes('[data-theme="light"]')) {
+        errors.push(`Brand kit ${rel} missing required dark/light theme selectors`);
+      }
+    } else if (rel.endsWith("tokens.json")) {
+      try {
+        const parsed = JSON.parse(readFileSync(full, "utf8"));
+        if (!parsed?.themes?.dark || !parsed?.themes?.light) {
+          errors.push(`Brand kit ${rel} missing themes.dark or themes.light`);
+        }
+      } catch (err) {
+        errors.push(`Brand kit ${rel} invalid JSON: ${err.message}`);
+      }
+    }
+    verified += 1;
+  }
+
+  return verified;
+}
+
+/**
+ * Scan committed text files in public/, src/data/, content/, and docs/ for privacy or retired-label leaks.
  * @param {string[]} errors - Mutable list of parity failure messages.
  * @returns {number} Number of text files scanned.
  */
 function checkPrivacyLeaks(errors) {
-  const dirs = [join(ROOT, "public"), join(ROOT, "src", "data"), join(ROOT, "content")];
+  const dirs = [
+    join(ROOT, "public"),
+    join(ROOT, "src", "data"),
+    join(ROOT, "content"),
+    join(ROOT, "docs"),
+  ];
   let scanned = 0;
   for (const dir of dirs) {
     for (const filePath of walkFiles(dir)) {
@@ -490,6 +550,7 @@ function main() {
   const kb = checkHelpKb(release, errors);
   const media = checkScreenshotsAndPngs(release, errors);
   const hs = checkHotspots(release, kb.sectionByCitation, errors);
+  const brandCount = checkBrandKit(errors);
   const privacyScanned = checkPrivacyLeaks(errors);
 
   if (errors.length > 0) {
@@ -504,7 +565,7 @@ function main() {
     `Parity check PASSED (${release.tag} @ ${release.commit}): ` +
       `${kb.pageCount} help pages, ${media.screenshotCount} manifest screenshots (${media.pngCheckedCount} PNGs metadata-clean), ` +
       `${hs.screenCount} atlas screens, ${hs.hotspotCount} hotspots, ${hs.navRegionCount} navRegions, ` +
-      `${hs.registryKeyCount} registry keys, ${privacyScanned} files privacy-clean.`,
+      `${hs.registryKeyCount} registry keys, ${brandCount} brand kit artifacts, ${privacyScanned} files privacy-clean.`,
   );
 }
 

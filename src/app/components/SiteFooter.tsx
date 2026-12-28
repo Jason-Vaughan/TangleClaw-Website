@@ -28,6 +28,7 @@ export default function SiteFooter() {
             <strong>Project</strong>
             <a href="/roadmap/">Roadmap</a>
             <a href="/reports/">Reports</a>
+            <Link href="/brand">Brand</Link>
             <a href={repo}>GitHub</a>
             <a href={repo + "/blob/main/LICENSE"}>License</a>
           </nav>
