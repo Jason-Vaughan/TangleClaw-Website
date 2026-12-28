@@ -25,7 +25,12 @@
           "docHref": "/docs/settings-registry-global#default-engine-defaultengine",
           "scope": "global",
           "registryKey": "defaultEngine",
-          "safety": "Check that the engine is installed."
+          "safety": "Check that the engine is installed.",
+          "shortSummary": "Pick a starting tool for new projects.",
+          "plainEnglish": "An engine is the program that runs your assistant. New projects start with this choice unless you pick another tool.",
+          "whenToChange": "Choose the tool you use most often when creating projects.",
+          "optionsExplained": "Claude Code is the starting choice. If it is missing, TangleClaw uses the first installed engine and records the switch. That substitute is called a fallback engine.",
+          "watchOut": "Existing projects keep their own choice."
         },
         {
           "id": "9-2",
@@ -38,7 +43,12 @@
           },
           "docHref": "/docs/settings-registry-global#default-model-defaultmodel",
           "scope": "global",
-          "registryKey": "defaultModel"
+          "registryKey": "defaultModel",
+          "shortSummary": "Choose which model answers by default.",
+          "plainEnglish": "A model is the part of the assistant that produces answers. This choice applies when the project uses your default engine and neither the project nor the launch specifies a model.",
+          "whenToChange": "Choose a model here to give new work a consistent starting point.",
+          "optionsExplained": "Leave “engine default” to let the program decide. Pick a listed model to request it by name.",
+          "watchOut": "The engine can refuse a model it does not offer."
         },
         {
           "id": "9-3",
@@ -51,7 +61,11 @@
           },
           "docHref": "/docs/settings-registry-global#default-effort-defaulteffort",
           "scope": "global",
-          "registryKey": "defaultEffort"
+          "registryKey": "defaultEffort",
+          "shortSummary": "Set how much reasoning to request.",
+          "plainEnglish": "This asks the model how much effort to spend working through a problem. It applies to your default engine when no project or launch choice takes priority.",
+          "whenToChange": "Use this when you want a common starting preference across projects.",
+          "optionsExplained": "“Model default” leaves the choice to the model. Pick a listed level only if the engine supports it."
         },
         {
           "id": "9-4",
@@ -65,7 +79,12 @@
           "docHref": "/docs/help-fleets-and-roles#admin-pm",
           "scope": "Operator",
           "description": "Open the separate controls for Admin-PM scope, engine and launch defaults.",
-          "safety": "Only the operator can grant fleet provisioning."
+          "safety": "Only the operator can grant fleet provisioning.",
+          "shortSummary": "Review the manager’s permissions.",
+          "plainEnglish": "The Admin Fleet is the team that helps manage your projects. Its manager, Admin-PM, has separate limits on what it can see and change.",
+          "whenToChange": "Open this before asking the manager to work across projects.",
+          "optionsExplained": "Read-only allows inspection, Suggest lets it propose work and Write allows changes within its rules.",
+          "watchOut": "Only the operator can grant permission to set up projects and fleets."
         },
         {
           "id": "9-5",
@@ -78,7 +97,11 @@
           },
           "docHref": "/docs/settings-registry-global#advisor-settings-advisor",
           "scope": "global",
-          "registryKey": "advisor"
+          "registryKey": "advisor",
+          "shortSummary": "Choose the adviser’s model.",
+          "plainEnglish": "The Advisor is a separate assistant that offers advice. This field chooses the model that writes its answers.",
+          "whenToChange": "Change it when you want advice from a specific available model.",
+          "optionsExplained": "Leave “engine default” to use the program’s own choice. Select a listed model and save for the next Advisor launch."
         },
         {
           "id": "9-6",
@@ -91,7 +114,11 @@
           },
           "docHref": "/docs/settings-registry-global#advisor-settings-advisor",
           "scope": "global",
-          "registryKey": "advisor"
+          "registryKey": "advisor",
+          "shortSummary": "Set the adviser’s reasoning effort.",
+          "plainEnglish": "This controls how much reasoning the Advisor requests for its answers. The project manager has its own settings.",
+          "whenToChange": "Use this when the Advisor needs a different level of effort from other sessions.",
+          "optionsExplained": "“Model default” lets the model decide. Save a supported level to request it next time."
         },
         {
           "id": "9-7",
@@ -105,7 +132,12 @@
           "docHref": "/docs/help-advisor-and-discord#the-advisor",
           "scope": "Operator",
           "description": "Save the Advisor model and effort for its next launch.",
-          "safety": "The Advisor is a separate role from Admin-PM."
+          "safety": "The Advisor is a separate role from Admin-PM.",
+          "shortSummary": "Keep the adviser’s next launch choices.",
+          "plainEnglish": "This Save button belongs to the Advisor section. It stores the selected model and reasoning effort for the next launch.",
+          "whenToChange": "Use it after reviewing both choices together.",
+          "optionsExplained": "For example, select a model and keep its usual effort, then press Save in this section.",
+          "watchOut": "Saving these choices does not start the Advisor."
         },
         {
           "id": "9-8",
@@ -119,7 +151,12 @@
           "docHref": "/docs/help-advisor-and-discord#the-advisor",
           "scope": "Operator",
           "description": "Check whether an advisory channel is configured.",
-          "safety": "Keep channel identifiers private."
+          "safety": "Keep channel identifiers private.",
+          "shortSummary": "Check where advice can appear.",
+          "plainEnglish": "This area shows whether the Advisor has a Discord channel for advice. The channel number identifies the conversation.",
+          "whenToChange": "Check here if you expected advice in Discord but see none.",
+          "optionsExplained": "“Advisory surface off” means the channel feature is off. Look for the channel number when reviewing the destination.",
+          "watchOut": "Keep channel numbers private."
         },
         {
           "id": "9-9",
@@ -133,7 +170,11 @@
           "docHref": "/docs/help-settings#finding-a-setting",
           "scope": "Dashboard",
           "description": "Find a control in Global Settings by name.",
-          "safety": "Searching does not change a setting."
+          "safety": "Searching does not change a setting.",
+          "shortSummary": "Find a setting by name.",
+          "plainEnglish": "This search helps you locate a control across Global Settings. Typing here leaves the settings themselves alone.",
+          "whenToChange": "Use it when you know a setting’s name but cannot remember the menu.",
+          "optionsExplained": "For example, search for “engine” to find that control in Engines & Quotas."
         },
         {
           "id": "9-10",
@@ -147,7 +188,12 @@
           "docHref": "/docs/help-settings#global-settings",
           "scope": "Operator",
           "description": "Close this settings form without saving pending edits.",
-          "safety": "Separate actions already applied are not undone."
+          "safety": "Separate actions already applied are not undone.",
+          "shortSummary": "Leave without saving edits.",
+          "plainEnglish": "Cancel closes the current settings form. It discards changes you have yet to save in that form.",
+          "whenToChange": "Use it if you were just exploring or picked the wrong value.",
+          "optionsExplained": "For example, after reviewing Engines & Quotas, choose Cancel to leave your unsaved changes behind.",
+          "watchOut": "Separate actions you already applied stay in effect."
         },
         {
           "id": "9-11",
@@ -161,7 +207,12 @@
           "docHref": "/docs/help-settings#global-settings",
           "scope": "Operator",
           "description": "Submit pending changes for this installation.",
-          "safety": "Check the scope and any permission changes before saving."
+          "safety": "Check the scope and any permission changes before saving.",
+          "shortSummary": "Apply shared settings.",
+          "plainEnglish": "Save submits pending edits in Global Settings. These preferences belong to this installation and can affect several projects.",
+          "whenToChange": "Use it when you want to keep changes you made in Engines & Quotas.",
+          "optionsExplained": "Review the edited values, then choose Save at the bottom. Cancel closes the form without applying pending edits.",
+          "watchOut": "Check changes to access and permissions before saving."
         }
       ]
     },
@@ -183,7 +234,11 @@
           "docHref": "/docs/settings-registry-global#theme-theme",
           "scope": "global",
           "registryKey": "theme",
-          "uiHint": "dark · light · high-contrast"
+          "uiHint": "dark · light · high-contrast",
+          "shortSummary": "Choose the dashboard’s colors.",
+          "plainEnglish": "The theme changes the colors of the dashboard. It applies across projects on this installation.",
+          "whenToChange": "Try a different theme if text is hard to read in your usual lighting.",
+          "optionsExplained": "Dark uses a dark background and is the default. Light uses a bright background. High contrast makes text and controls stand out more."
         },
         {
           "id": "11-2",
@@ -197,7 +252,11 @@
           "docHref": "/docs/settings-registry-global#peek-mode-peekmode",
           "scope": "global",
           "registryKey": "peekMode",
-          "uiHint": "drawer · modal · alert"
+          "uiHint": "drawer · modal · alert",
+          "shortSummary": "Choose how a quick view opens.",
+          "plainEnglish": "A peek lets you take a quick look at a session. This setting controls where that view appears.",
+          "whenToChange": "Use the drawer to keep the rest of the dashboard in sight.",
+          "optionsExplained": "Drawer opens a side panel by default. Modal opens a window over the page. Alert shows a pop-up message."
         },
         {
           "id": "11-3",
@@ -210,7 +269,11 @@
           },
           "docHref": "/docs/settings-registry-global#chime-muted-chimemuted",
           "scope": "global",
-          "registryKey": "chimeMuted"
+          "registryKey": "chimeMuted",
+          "shortSummary": "Quiet the sound when work pauses.",
+          "plainEnglish": "The chime tells you when a session goes idle. Muting it temporarily silences that sound across projects.",
+          "whenToChange": "Turn this on before sharing your screen or recording a demo.",
+          "optionsExplained": "Mute starts off. Turn it on for quiet, then turn it off to hear enabled chimes again."
         },
         {
           "id": "11-4",
@@ -224,7 +287,12 @@
           "docHref": "/docs/settings-registry-global#projects-directory-projectsdir",
           "scope": "global",
           "registryKey": "projectsDir",
-          "safety": "Avoid sharing personal folder paths."
+          "safety": "Avoid sharing personal folder paths.",
+          "shortSummary": "Choose a home for project folders.",
+          "plainEnglish": "This is the main folder TangleClaw uses for managed projects. An existing installation keeps the folder you already chose.",
+          "whenToChange": "Review it before setting up projects on a new computer.",
+          "optionsExplained": "The usual location is ~/Projects, the Projects folder inside your home folder. On a Mac this avoids extra protections on Documents, Desktop and Downloads.",
+          "watchOut": "Hide personal folder names when sharing screenshots."
         },
         {
           "id": "11-5",
@@ -237,7 +305,11 @@
           },
           "docHref": "/docs/settings-registry-global#port-scanner-portscannerenabled",
           "scope": "global",
-          "registryKey": "portScannerEnabled"
+          "registryKey": "portScannerEnabled",
+          "shortSummary": "Find busy network ports.",
+          "plainEnglish": "A port is a numbered connection point on your computer. The scanner finds programs using ports without a reservation in PortHub, the port list.",
+          "whenToChange": "Keep this on if several projects run local services and might need the same number.",
+          "optionsExplained": "On by default, it checks for unreserved ports in use. Off stops these checks."
         },
         {
           "id": "11-6",
@@ -251,7 +323,11 @@
           "docHref": "/docs/settings-registry-global#port-scanner-interval-portscannerintervalms",
           "scope": "global",
           "registryKey": "portScannerIntervalMs",
-          "uiHint": "10–600 seconds in the form. Stored in milliseconds."
+          "uiHint": "10–600 seconds in the form. Stored in milliseconds.",
+          "shortSummary": "Set how often to check ports.",
+          "plainEnglish": "The scanner checks which numbered connections are already in use. This interval sets the wait between checks when scanning is on.",
+          "whenToChange": "Shorten the wait if you frequently start and stop local services.",
+          "optionsExplained": "Enter 10 to 600 seconds. The usual 60 seconds is one minute, stored as 60,000 milliseconds."
         },
         {
           "id": "11-7",
@@ -265,7 +341,11 @@
           "docHref": "/docs/help-settings#finding-a-setting",
           "scope": "Dashboard",
           "description": "Find a control in Global Settings by name.",
-          "safety": "Searching does not change a setting."
+          "safety": "Searching does not change a setting.",
+          "shortSummary": "Find a setting by name.",
+          "plainEnglish": "This search helps you locate a control across Global Settings. Typing here leaves the settings themselves alone.",
+          "whenToChange": "Use it when you know a setting’s name but cannot remember the menu.",
+          "optionsExplained": "For example, search for “theme” to find that control in General & Server."
         },
         {
           "id": "11-8",
@@ -279,7 +359,12 @@
           "docHref": "/docs/help-settings#global-settings",
           "scope": "Operator",
           "description": "Close this settings form without saving pending edits.",
-          "safety": "Separate actions already applied are not undone."
+          "safety": "Separate actions already applied are not undone.",
+          "shortSummary": "Leave without saving edits.",
+          "plainEnglish": "Cancel closes the current settings form. It discards changes you have yet to save in that form.",
+          "whenToChange": "Use it if you were just exploring or picked the wrong value.",
+          "optionsExplained": "For example, after reviewing General & Server, choose Cancel to leave your unsaved changes behind.",
+          "watchOut": "Separate actions you already applied stay in effect."
         },
         {
           "id": "11-9",
@@ -293,7 +378,12 @@
           "docHref": "/docs/help-settings#global-settings",
           "scope": "Operator",
           "description": "Submit pending changes for this installation.",
-          "safety": "Check the scope and any permission changes before saving."
+          "safety": "Check the scope and any permission changes before saving.",
+          "shortSummary": "Apply shared settings.",
+          "plainEnglish": "Save submits pending edits in Global Settings. These preferences belong to this installation and can affect several projects.",
+          "whenToChange": "Use it when you want to keep changes you made in General & Server.",
+          "optionsExplained": "Review the edited values, then choose Save at the bottom. Cancel closes the form without applying pending edits.",
+          "watchOut": "Check changes to access and permissions before saving."
         }
       ]
     },
@@ -316,7 +406,12 @@
           "scope": "global",
           "registryKey": "diskWarningThresholdPercent",
           "safety": "This sets the warning level only.",
-          "uiHint": "50–98% of disk space used."
+          "uiHint": "50–98% of disk space used.",
+          "shortSummary": "Choose when to warn about disk space.",
+          "plainEnglish": "The dashboard warns you when used storage reaches this percentage. You decide how much free space you want left at that point.",
+          "whenToChange": "Lower the threshold if you often need room for large files.",
+          "optionsExplained": "Choose 50% to 98% used. At the default 85%, about 15% remains free. At 75%, a quarter remains.",
+          "watchOut": "The warning does not free up space."
         },
         {
           "id": "12-2",
@@ -330,7 +425,11 @@
           "docHref": "/docs/help-settings#finding-a-setting",
           "scope": "Dashboard",
           "description": "Find a control in Global Settings by name.",
-          "safety": "Searching does not change a setting."
+          "safety": "Searching does not change a setting.",
+          "shortSummary": "Find a setting by name.",
+          "plainEnglish": "This search helps you locate a control across Global Settings. Typing here leaves the settings themselves alone.",
+          "whenToChange": "Use it when you know a setting’s name but cannot remember the menu.",
+          "optionsExplained": "For example, search for “storage” to find that control in Storage & System Health."
         },
         {
           "id": "12-3",
@@ -344,7 +443,12 @@
           "docHref": "/docs/help-settings#global-settings",
           "scope": "Operator",
           "description": "Close this settings form without saving pending edits.",
-          "safety": "Separate actions already applied are not undone."
+          "safety": "Separate actions already applied are not undone.",
+          "shortSummary": "Leave without saving edits.",
+          "plainEnglish": "Cancel closes the current settings form. It discards changes you have yet to save in that form.",
+          "whenToChange": "Use it if you were just exploring or picked the wrong value.",
+          "optionsExplained": "For example, after reviewing Storage & System Health, choose Cancel to leave your unsaved changes behind.",
+          "watchOut": "Separate actions you already applied stay in effect."
         },
         {
           "id": "12-4",
@@ -358,7 +462,12 @@
           "docHref": "/docs/help-settings#global-settings",
           "scope": "Operator",
           "description": "Submit pending changes for this installation.",
-          "safety": "Check the scope and any permission changes before saving."
+          "safety": "Check the scope and any permission changes before saving.",
+          "shortSummary": "Apply shared settings.",
+          "plainEnglish": "Save submits pending edits in Global Settings. These preferences belong to this installation and can affect several projects.",
+          "whenToChange": "Use it when you want to keep changes you made in Storage & System Health.",
+          "optionsExplained": "Review the edited values, then choose Save at the bottom. Cancel closes the form without applying pending edits.",
+          "watchOut": "Check changes to access and permissions before saving."
         }
       ]
     },
@@ -380,7 +489,12 @@
           "docHref": "/docs/settings-registry-global#service-token-gate-servicetokenenabled",
           "scope": "global",
           "registryKey": "serviceTokenEnabled",
-          "safety": "Keep bearer tokens private."
+          "safety": "Keep bearer tokens private.",
+          "shortSummary": "Require a private key for service calls.",
+          "plainEnglish": "A service token is a secret that one program shows another to prove it has permission. This switch covers requests for ports, shared documents and group updates.",
+          "whenToChange": "Review this before letting other programs use those services.",
+          "optionsExplained": "Off by default. On requires the token for covered requests, including local ones.",
+          "watchOut": "Keep the token private. Programs without it may stop working."
         },
         {
           "id": "13-2",
@@ -394,7 +508,12 @@
           "docHref": "/docs/settings-registry-global#bind-all-interfaces-bindallinterfaces",
           "scope": "global",
           "registryKey": "bindAllInterfaces",
-          "safety": "Review authentication before allowing network access."
+          "safety": "Review authentication before allowing network access.",
+          "shortSummary": "Choose who can reach the dashboard.",
+          "plainEnglish": "Normally only this computer can connect directly. Turning this on lets the dashboard listen for connections on every network attached to the computer.",
+          "whenToChange": "Leave it off unless you need access from another device and have checked sign-in protection.",
+          "optionsExplained": "Off limits direct access to this computer. On accepts network connections. Caddy, a separate web server, manages access itself when in use.",
+          "watchOut": "Restart TangleClaw to apply this change. The dashboard can run commands on your computer."
         },
         {
           "id": "13-3",
@@ -408,7 +527,12 @@
           "docHref": "/docs/settings-registry-global#advertise-a-tailscale-hostname-tailscalemode",
           "scope": "global",
           "registryKey": "tailscaleMode",
-          "safety": "Review the advertised hostname before sharing."
+          "safety": "Review the advertised hostname before sharing.",
+          "shortSummary": "Offer a private network address.",
+          "plainEnglish": "Tailscale connects devices on a private network. This option looks up your computer’s name on that network so TangleClaw can offer it as an address.",
+          "whenToChange": "Use this when you prefer a recognizable computer name on Tailscale.",
+          "optionsExplained": "Off unless enabled. On asks Tailscale for the name. Generated links in this release may still use another address.",
+          "watchOut": "This does not grant access or change how connections are protected."
         },
         {
           "id": "13-4",
@@ -422,7 +546,12 @@
           "docHref": "/docs/help-settings#login-and-operator-proof",
           "scope": "Operator",
           "description": "Read how account sign-in and recovery replace a shared password on this installation.",
-          "safety": "Do not share account details or recovery codes."
+          "safety": "Do not share account details or recovery codes.",
+          "shortSummary": "Check how you sign in.",
+          "plainEnglish": "This installation uses a TangleClaw account for sign-in. The older shared password for the Caddy web server no longer controls this login.",
+          "whenToChange": "Read this if you are unsure which password to change.",
+          "optionsExplained": "Use the account section to change a known password. If you have forgotten it, look for account recovery with a recovery code.",
+          "watchOut": "Keep passwords and recovery codes private."
         },
         {
           "id": "13-5",
@@ -436,7 +565,12 @@
           "docHref": "/docs/help-settings#login-and-operator-proof",
           "scope": "Signed-in account",
           "description": "Update the signed-in account using its current and new passwords.",
-          "safety": "Keep both passwords out of recordings."
+          "safety": "Keep both passwords out of recordings.",
+          "shortSummary": "Replace your account password.",
+          "plainEnglish": "This updates the password for the account you are using. You need to know its current password.",
+          "whenToChange": "Use this if a password may have been seen by someone else.",
+          "optionsExplained": "Enter your current password, then a new uncommon password of at least 12 characters. Choose Change password.",
+          "watchOut": "Stop recording or screen sharing before entering passwords."
         },
         {
           "id": "13-6",
@@ -450,7 +584,12 @@
           "docHref": "/docs/help-settings#login-and-operator-proof",
           "scope": "Signed-in account",
           "description": "End account sessions on other devices as well as this one.",
-          "safety": "Be ready to sign in again."
+          "safety": "Be ready to sign in again.",
+          "shortSummary": "Sign out on all devices.",
+          "plainEnglish": "This ends your account’s signed-in sessions across devices. It includes the browser you are using now.",
+          "whenToChange": "Use it after losing a device or signing in on a shared computer.",
+          "optionsExplained": "Choose Sign out everywhere to end all those sessions together.",
+          "watchOut": "Make sure you can sign back in first."
         },
         {
           "id": "13-7",
@@ -464,7 +603,12 @@
           "docHref": "/docs/help-settings#login-and-operator-proof",
           "scope": "Signed-in account",
           "description": "Locate the recovery section for the signed-in account.",
-          "safety": "Store recovery codes privately."
+          "safety": "Store recovery codes privately.",
+          "shortSummary": "Find a backup way to sign in.",
+          "plainEnglish": "Recovery codes help you regain access if you forget your password. This section belongs to the account currently signed in.",
+          "whenToChange": "Check your recovery options while you still have access.",
+          "optionsExplained": "Look under Recovery codes for the account shown above. Keep any codes you receive somewhere private you can reach without signing in here.",
+          "watchOut": "Treat a recovery code like a password."
         },
         {
           "id": "13-8",
@@ -478,7 +622,11 @@
           "docHref": "/docs/help-settings#finding-a-setting",
           "scope": "Dashboard",
           "description": "Find a control in Global Settings by name.",
-          "safety": "Searching does not change a setting."
+          "safety": "Searching does not change a setting.",
+          "shortSummary": "Find a setting by name.",
+          "plainEnglish": "This search helps you locate a control across Global Settings. Typing here leaves the settings themselves alone.",
+          "whenToChange": "Use it when you know a setting’s name but cannot remember the menu.",
+          "optionsExplained": "For example, search for “token” to find that control in Security & Auth."
         },
         {
           "id": "13-9",
@@ -492,7 +640,12 @@
           "docHref": "/docs/help-settings#global-settings",
           "scope": "Operator",
           "description": "Close this settings form without saving pending edits.",
-          "safety": "Separate actions already applied are not undone."
+          "safety": "Separate actions already applied are not undone.",
+          "shortSummary": "Leave without saving edits.",
+          "plainEnglish": "Cancel closes the current settings form. It discards changes you have yet to save in that form.",
+          "whenToChange": "Use it if you were just exploring or picked the wrong value.",
+          "optionsExplained": "For example, after reviewing Security & Auth, choose Cancel to leave your unsaved changes behind.",
+          "watchOut": "Separate actions you already applied stay in effect."
         },
         {
           "id": "13-10",
@@ -506,7 +659,12 @@
           "docHref": "/docs/help-settings#global-settings",
           "scope": "Operator",
           "description": "Submit pending changes for this installation.",
-          "safety": "Check the scope and any permission changes before saving."
+          "safety": "Check the scope and any permission changes before saving.",
+          "shortSummary": "Apply shared settings.",
+          "plainEnglish": "Save submits pending edits in Global Settings. These preferences belong to this installation and can affect several projects.",
+          "whenToChange": "Use it when you want to keep changes you made in Security & Auth.",
+          "optionsExplained": "Review the edited values, then choose Save at the bottom. Cancel closes the form without applying pending edits.",
+          "watchOut": "Check changes to access and permissions before saving."
         }
       ]
     },
@@ -527,7 +685,12 @@
           },
           "docHref": "/docs/settings-registry-global#strip-ai-co-author-trailers-stripaicoauthors",
           "scope": "global",
-          "registryKey": "stripAiCoauthors"
+          "registryKey": "stripAiCoauthors",
+          "shortSummary": "Remove automatic assistant credits.",
+          "plainEnglish": "A commit saves a snapshot of changes in Git, the project’s history. This option strips lines naming an automated assistant as a co-author from new commit messages.",
+          "whenToChange": "Use it if your team prefers to record only human co-authors.",
+          "optionsExplained": "On by default, TangleClaw installs a message check. Off removes the check it installed. Existing custom checks or templates can prevent installation.",
+          "watchOut": "Older history stays as it was."
         },
         {
           "id": "14-2",
@@ -541,7 +704,12 @@
           "docHref": "/docs/help-settings#global-settings",
           "scope": "Operator",
           "description": "Request a service restart when a restart mechanism is available. The captured control is disabled.",
-          "safety": "Check active work before restarting the service."
+          "safety": "Check active work before restarting the service.",
+          "shortSummary": "Restart the dashboard service.",
+          "plainEnglish": "A restart stops and starts the program serving TangleClaw. This button works only when the installation has a way to restart it.",
+          "whenToChange": "Use it after changing a setting that specifically requires a restart.",
+          "optionsExplained": "The button is disabled in this example. An available button lets you request a restart.",
+          "watchOut": "Check for active work first. The dashboard may be unavailable briefly."
         },
         {
           "id": "14-3",
@@ -555,7 +723,11 @@
           "docHref": "/docs/help-settings#finding-a-setting",
           "scope": "Dashboard",
           "description": "Find a control in Global Settings by name.",
-          "safety": "Searching does not change a setting."
+          "safety": "Searching does not change a setting.",
+          "shortSummary": "Find a setting by name.",
+          "plainEnglish": "This search helps you locate a control across Global Settings. Typing here leaves the settings themselves alone.",
+          "whenToChange": "Use it when you know a setting’s name but cannot remember the menu.",
+          "optionsExplained": "For example, search for “restart” to find that control in Backups & Maintenance."
         },
         {
           "id": "14-4",
@@ -569,7 +741,12 @@
           "docHref": "/docs/help-settings#global-settings",
           "scope": "Operator",
           "description": "Close this settings form without saving pending edits.",
-          "safety": "Separate actions already applied are not undone."
+          "safety": "Separate actions already applied are not undone.",
+          "shortSummary": "Leave without saving edits.",
+          "plainEnglish": "Cancel closes the current settings form. It discards changes you have yet to save in that form.",
+          "whenToChange": "Use it if you were just exploring or picked the wrong value.",
+          "optionsExplained": "For example, after reviewing Backups & Maintenance, choose Cancel to leave your unsaved changes behind.",
+          "watchOut": "Separate actions you already applied stay in effect."
         },
         {
           "id": "14-5",
@@ -583,7 +760,12 @@
           "docHref": "/docs/help-settings#global-settings",
           "scope": "Operator",
           "description": "Submit pending changes for this installation.",
-          "safety": "Check the scope and any permission changes before saving."
+          "safety": "Check the scope and any permission changes before saving.",
+          "shortSummary": "Apply shared settings.",
+          "plainEnglish": "Save submits pending edits in Global Settings. These preferences belong to this installation and can affect several projects.",
+          "whenToChange": "Use it when you want to keep changes you made in Backups & Maintenance.",
+          "optionsExplained": "Review the edited values, then choose Save at the bottom. Cancel closes the form without applying pending edits.",
+          "watchOut": "Check changes to access and permissions before saving."
         }
       ]
     },
@@ -605,7 +787,12 @@
           "docHref": "/docs/help-advisor-and-discord#the-discord-operator-bridge",
           "scope": "Operator",
           "description": "Connect the Discord helper to the operator bridge.",
-          "safety": "Review the allowlist and project reach first."
+          "safety": "Review the allowlist and project reach first.",
+          "shortSummary": "Connect Discord to TangleClaw.",
+          "plainEnglish": "The bridge passes messages between Discord and the operator’s projects. A helper handles the Discord connection.",
+          "whenToChange": "Use it when you want to send project messages from Discord.",
+          "optionsExplained": "The example shows the bridge disabled. Enable it after checking the allowed sender, server, channel and projects.",
+          "watchOut": "Check which projects are reachable before turning it on."
         },
         {
           "id": "15-2",
@@ -619,7 +806,11 @@
           "docHref": "/docs/help-advisor-and-discord#the-discord-operator-bridge",
           "scope": "Operator",
           "description": "Refresh the displayed bridge status.",
-          "safety": "A status refresh does not grant access."
+          "safety": "A status refresh does not grant access.",
+          "shortSummary": "Check the connection again.",
+          "plainEnglish": "Refresh asks for the latest bridge status. It updates the information about the Discord helper and waiting messages.",
+          "whenToChange": "Use it after changing the connection or while waiting for an update.",
+          "optionsExplained": "Choose Refresh, then compare the listener and waiting counts with the previous reading."
         },
         {
           "id": "15-3",
@@ -633,7 +824,12 @@
           "docHref": "/docs/help-advisor-and-discord#the-discord-operator-bridge",
           "scope": "Operator",
           "description": "Read listener, routing and pending delivery status.",
-          "safety": "A queued message does not establish delivery."
+          "safety": "A queued message does not establish delivery.",
+          "shortSummary": "See where messages are waiting.",
+          "plainEnglish": "The listener receives messages and routes direct them to projects. The posting counts show replies still waiting to go out.",
+          "whenToChange": "Look here if a Discord message seems to have stalled.",
+          "optionsExplained": "“Listener off” means the helper is not listening. “0 open” means there are no open routes.",
+          "watchOut": "A waiting message has yet to reach its destination."
         },
         {
           "id": "15-4",
@@ -647,7 +843,12 @@
           "docHref": "/docs/help-advisor-and-discord#the-discord-operator-bridge",
           "scope": "Operator",
           "description": "Specify the Discord author, server and channel that may reach the bridge.",
-          "safety": "Verify all three identifiers before applying."
+          "safety": "Verify all three identifiers before applying.",
+          "shortSummary": "Limit who can send messages.",
+          "plainEnglish": "The allowlist names the Discord user, server and channel allowed to contact the bridge. Each has its own identifying number.",
+          "whenToChange": "Set this before opening a project to Discord messages.",
+          "optionsExplained": "Put the sender’s number in Author, the community’s number in Server and the conversation’s number in Channel. Choose Set the allowlist.",
+          "watchOut": "Double-check all three numbers before applying."
         },
         {
           "id": "15-5",
@@ -661,7 +862,12 @@
           "docHref": "/docs/help-advisor-and-discord#the-discord-operator-bridge",
           "scope": "Operator",
           "description": "Pin a DM channel as an additional input for the allowed author.",
-          "safety": "Enable only the intended private conversation."
+          "safety": "Enable only the intended private conversation.",
+          "shortSummary": "Allow a private Discord conversation.",
+          "plainEnglish": "A direct message, or DM, is a private conversation. You can connect one of these conversations separately for the allowed sender.",
+          "whenToChange": "Use this if the sender needs a private way to reach the bridge.",
+          "optionsExplained": "“Not pinned” means no conversation is selected. Enter its channel number and choose Pin and turn on.",
+          "watchOut": "Verify the conversation belongs to the intended sender."
         },
         {
           "id": "15-6",
@@ -675,7 +881,12 @@
           "docHref": "/docs/help-advisor-and-discord#the-discord-operator-bridge",
           "scope": "Operator",
           "description": "Check which projects the operator bridge can route messages to.",
-          "safety": "Discord replies do not approve decisions."
+          "safety": "Discord replies do not approve decisions.",
+          "shortSummary": "See which projects Discord can reach.",
+          "plainEnglish": "The reach list shows which projects can receive messages through the bridge. A project in reach is a possible destination.",
+          "whenToChange": "Review the list before connecting Discord to a shared installation.",
+          "optionsExplained": "The example includes every project. Check the names and remove any that should stay private.",
+          "watchOut": "A Discord reply cannot approve a decision."
         },
         {
           "id": "15-7",
@@ -689,7 +900,11 @@
           "docHref": "/docs/help-advisor-and-discord#the-discord-operator-bridge",
           "scope": "Operator",
           "description": "Remove an individual project from the bridge’s reach.",
-          "safety": "Check the project name before changing its reach."
+          "safety": "Check the project name before changing its reach.",
+          "shortSummary": "Exclude a project from Discord.",
+          "plainEnglish": "This takes the named project off the bridge’s list of destinations. The project itself stays in TangleClaw.",
+          "whenToChange": "Use it to keep a private project outside the bridge’s reach.",
+          "optionsExplained": "To exclude Acme-Dev, choose Take out of reach on the Acme-Dev row. Check the updated list."
         },
         {
           "id": "15-8",
@@ -703,7 +918,11 @@
           "docHref": "/docs/help-settings#finding-a-setting",
           "scope": "Dashboard",
           "description": "Find a control in Global Settings by name.",
-          "safety": "Searching does not change a setting."
+          "safety": "Searching does not change a setting.",
+          "shortSummary": "Find a setting by name.",
+          "plainEnglish": "This search helps you locate a control across Global Settings. Typing here leaves the settings themselves alone.",
+          "whenToChange": "Use it when you know a setting’s name but cannot remember the menu.",
+          "optionsExplained": "For example, search for “bridge” to find that control in Bridge & Notifications."
         },
         {
           "id": "15-9",
@@ -717,7 +936,12 @@
           "docHref": "/docs/help-settings#global-settings",
           "scope": "Operator",
           "description": "Close this settings form without saving pending edits.",
-          "safety": "Separate actions already applied are not undone."
+          "safety": "Separate actions already applied are not undone.",
+          "shortSummary": "Leave without saving edits.",
+          "plainEnglish": "Cancel closes the current settings form. It discards changes you have yet to save in that form.",
+          "whenToChange": "Use it if you were just exploring or picked the wrong value.",
+          "optionsExplained": "For example, after reviewing Bridge & Notifications, choose Cancel to leave your unsaved changes behind.",
+          "watchOut": "Separate actions you already applied stay in effect."
         },
         {
           "id": "15-10",
@@ -731,7 +955,12 @@
           "docHref": "/docs/help-settings#global-settings",
           "scope": "Operator",
           "description": "Submit pending changes for this installation.",
-          "safety": "Check the scope and any permission changes before saving."
+          "safety": "Check the scope and any permission changes before saving.",
+          "shortSummary": "Apply shared settings.",
+          "plainEnglish": "Save submits pending edits in Global Settings. These preferences belong to this installation and can affect several projects.",
+          "whenToChange": "Use it when you want to keep changes you made in Bridge & Notifications.",
+          "optionsExplained": "Review the edited values, then choose Save at the bottom. Cancel closes the form without applying pending edits.",
+          "watchOut": "Check changes to access and permissions before saving."
         }
       ]
     },
@@ -753,7 +982,12 @@
           "docHref": "/docs/settings-registry-project#engine-engine",
           "scope": "project",
           "registryKey": "engine",
-          "safety": "Changing engines can reset model, effort and launch preferences."
+          "safety": "Changing engines can reset model, effort and launch preferences.",
+          "shortSummary": "Pick the tool that runs this project.",
+          "plainEnglish": "An engine is the program that runs your assistant. The project remembers its own choice even if you later change the default for new projects.",
+          "whenToChange": "Switch when you want the next session to use a different installed tool.",
+          "optionsExplained": "Claude Code is selected here. Choose an available engine and save the project. A running session keeps its current engine.",
+          "watchOut": "Switching clears the model and reasoning choices and resets the launch mode."
         },
         {
           "id": "16-2",
@@ -766,7 +1000,12 @@
           },
           "docHref": "/docs/settings-registry-project#model-model",
           "scope": "project",
-          "registryKey": "model"
+          "registryKey": "model",
+          "shortSummary": "Pick the model that answers here.",
+          "plainEnglish": "The model produces the assistant’s replies. Your selection applies the next time this project starts a session.",
+          "whenToChange": "Pick a model if this project needs a different one from your other work.",
+          "optionsExplained": "Choose a listed name to request it. With None, the shared model applies if this project uses the default engine. Otherwise the engine decides.",
+          "watchOut": "Changing engines clears this choice."
         },
         {
           "id": "16-3",
@@ -779,7 +1018,12 @@
           },
           "docHref": "/docs/settings-registry-project#reasoning-effort-effort",
           "scope": "project",
-          "registryKey": "effort"
+          "registryKey": "effort",
+          "shortSummary": "Set this project’s reasoning effort.",
+          "plainEnglish": "This asks the model how much effort to spend reasoning through requests. Only some engines offer this choice.",
+          "whenToChange": "Choose a level for the next session if this project needs a different approach.",
+          "optionsExplained": "None uses the shared preference when the project uses the default engine. Otherwise the engine decides. Pick a listed level to override that choice.",
+          "watchOut": "Switching engines clears this preference."
         },
         {
           "id": "16-4",
@@ -793,7 +1037,12 @@
           "docHref": "/docs/settings-registry-project#default-launch-mode-defaultlaunchmode",
           "scope": "project",
           "registryKey": "defaultLaunchMode",
-          "safety": "Review whether the mode asks for approval."
+          "safety": "Review whether the mode asks for approval.",
+          "shortSummary": "Choose how sessions start.",
+          "plainEnglish": "The launch mode controls how the assistant works when a session starts. Each engine offers its own modes.",
+          "whenToChange": "Choose the mode you usually want when starting this project.",
+          "optionsExplained": "Interactive is the example here. Use it to work with the assistant directly. The default mode applies when you make no other selection.",
+          "watchOut": "Check when the selected mode asks for permission. Switching engines resets the mode."
         },
         {
           "id": "16-5",
@@ -806,7 +1055,11 @@
           },
           "docHref": "/docs/settings-registry-project#show-the-launch-mode-picker-showlaunchmodepicker",
           "scope": "project",
-          "registryKey": "showLaunchModePicker"
+          "registryKey": "showLaunchModePicker",
+          "shortSummary": "Ask which mode to use at launch.",
+          "plainEnglish": "The picker lets you choose a working mode each time you start. You can skip this step if you always want the same mode.",
+          "whenToChange": "Keep it on if you switch between modes or want to check permissions first.",
+          "optionsExplained": "On by default, Launch shows the choices. Off goes straight to your default launch mode."
         },
         {
           "id": "16-6",
@@ -819,7 +1072,12 @@
           },
           "docHref": "/docs/settings-registry-project#silent-prime-silentprime",
           "scope": "project",
-          "registryKey": "silentPrime"
+          "registryKey": "silentPrime",
+          "shortSummary": "Keep startup instructions off screen.",
+          "plainEnglish": "The prime is the briefing your assistant receives at the start of a session. Silent prime passes it in the background so it stays out of the typing area.",
+          "whenToChange": "Use it when you want a cleaner terminal during a demonstration.",
+          "optionsExplained": "On by default, the briefing arrives as background information. Off delivers it as typed text at launch.",
+          "watchOut": "The assistant still receives the briefing."
         },
         {
           "id": "16-7",
@@ -832,7 +1090,12 @@
           },
           "docHref": "/docs/settings-registry-project#join-the-switchboard-medusaenabled",
           "scope": "project",
-          "registryKey": "medusaEnabled"
+          "registryKey": "medusaEnabled",
+          "shortSummary": "Let sessions exchange messages.",
+          "plainEnglish": "Medusa is the message service that connects TangleClaw sessions. This switch joins new sessions for this project to that service automatically.",
+          "whenToChange": "Enable it when assistants working on related projects need to coordinate.",
+          "optionsExplained": "Off unless enabled. On connects at startup and shows incoming messages in the banner. The banner also lets you change the current session’s choice.",
+          "watchOut": "Waking an idle session is a separate option."
         },
         {
           "id": "16-8",
@@ -846,7 +1109,12 @@
           "docHref": "/docs/settings-registry-project#wake-on-messages-medusawake",
           "scope": "project",
           "registryKey": "medusaWake",
-          "safety": "Waking an idle session can consume tokens."
+          "safety": "Waking an idle session can consume tokens.",
+          "shortSummary": "Wake an idle assistant for a message.",
+          "plainEnglish": "Medusa delivers messages between sessions. Auto-wake prompts an idle assistant to read its inbox and waits if it is busy.",
+          "whenToChange": "Use this when a teammate needs an answer while you are away.",
+          "optionsExplained": "Off unless enabled. On nudges the assistant when a message arrives without interrupting work in progress.",
+          "watchOut": "Reading and responding can use more of your model allowance."
         },
         {
           "id": "16-9",
@@ -860,7 +1128,12 @@
           "docHref": "/docs/settings-registry-project#accept-folder-trust-acceptfoldertrust",
           "scope": "project",
           "registryKey": "acceptFolderTrust",
-          "safety": "Only the operator should enable automatic trust for a reviewed repository."
+          "safety": "Only the operator should enable automatic trust for a reviewed repository.",
+          "shortSummary": "Handle the folder trust prompt.",
+          "plainEnglish": "Some assistant programs ask whether you trust the files they are about to use. TangleClaw can record that trust or answer the recognized prompt for you.",
+          "whenToChange": "Leave it off for unfamiliar projects until you have reviewed their contents.",
+          "optionsExplained": "Projects created here normally start with trust on. Existing projects you attach start with it off. Off leaves the decision to you.",
+          "watchOut": "Only the operator can change this. Automatic trust removes a chance to check the folder at launch."
         },
         {
           "id": "16-10",
@@ -874,7 +1147,12 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
           "description": "Close this settings form without saving pending edits.",
-          "safety": "Separate actions already applied are not undone."
+          "safety": "Separate actions already applied are not undone.",
+          "shortSummary": "Leave without saving edits.",
+          "plainEnglish": "Cancel closes the current settings form. It discards changes you have yet to save in that form.",
+          "whenToChange": "Use it if you were just exploring or picked the wrong value.",
+          "optionsExplained": "For example, after reviewing Engine & Launch, choose Cancel to leave your unsaved changes behind.",
+          "watchOut": "Separate actions you already applied stay in effect."
         },
         {
           "id": "16-11",
@@ -888,7 +1166,12 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
           "description": "Submit pending changes for the selected project.",
-          "safety": "Check the scope and any permission changes before saving."
+          "safety": "Check the scope and any permission changes before saving.",
+          "shortSummary": "Keep this project’s changes.",
+          "plainEnglish": "Save Properties submits the edits for the project named at the top of the form. Other projects keep their own settings.",
+          "whenToChange": "Use it after checking your choices in Engine & Launch.",
+          "optionsExplained": "In this example, confirm Acme-PM is the intended project and choose Save Properties. Cancel discards edits you have yet to save.",
+          "watchOut": "Review any new permissions before saving."
         }
       ]
     },
@@ -910,7 +1193,11 @@
           "docHref": "/docs/help-fleets-and-roles#fleet-coordinators",
           "scope": "Project",
           "description": "Read the current role and switchboard status.",
-          "safety": "Messaging access alone grants no provisioning authority."
+          "safety": "Messaging access alone grants no provisioning authority.",
+          "shortSummary": "Check this project’s role.",
+          "plainEnglish": "A role describes what the project can do in its team. Medusa is the service the team uses to exchange messages.",
+          "whenToChange": "Check this before expecting the project to manage other assistants.",
+          "optionsExplained": "The example shows a standard project with messaging enabled. It can communicate without having permission to create teammates."
         },
         {
           "id": "17-2",
@@ -924,7 +1211,11 @@
           "docHref": "/docs/help-fleets-and-roles#fleet-coordinators",
           "scope": "Operator",
           "description": "Inspect the seat’s fleets and open Fleet Settings for decision succession and failover.",
-          "safety": "Confirm the fleet before editing its policy."
+          "safety": "Confirm the fleet before editing its policy.",
+          "shortSummary": "Find the teams this project belongs to.",
+          "plainEnglish": "A fleet is a group of projects working together. Each project’s place in that team is called a seat.",
+          "whenToChange": "Open Fleet Settings to check who makes decisions and who takes over if that person or assistant is unavailable.",
+          "optionsExplained": "Acme-Shared has no named decision maker in this example. Check each team separately before changing its backup order."
         },
         {
           "id": "17-3",
@@ -938,7 +1229,11 @@
           "docHref": "/docs/help-fleets-and-roles#fleet-coordinators",
           "scope": "Fleet",
           "description": "Read how a verified coordinator governs sibling seats.",
-          "safety": "Verification and governed policy determine authority."
+          "safety": "Verification and governed policy determine authority.",
+          "shortSummary": "Check who can manage teammates.",
+          "plainEnglish": "Sibling seats are other projects in the same team. A verified coordinator can manage those teammates within the team’s rules.",
+          "whenToChange": "Read this before asking one project to change another project’s setup.",
+          "optionsExplained": "Check the coordinator’s verified role and the team policy. A message claiming authority is insufficient."
         },
         {
           "id": "17-4",
@@ -952,7 +1247,12 @@
           "docHref": "/docs/settings-registry-project#fleet-coordinator-decider-fleetcoordinator",
           "scope": "project",
           "registryKey": "fleetCoordinator",
-          "safety": "Requires a signed-in operator."
+          "safety": "Requires a signed-in operator.",
+          "shortSummary": "Let this project manage its team.",
+          "plainEnglish": "A coordinator can set up and govern a team of related projects. This grants responsibilities beyond exchanging messages.",
+          "whenToChange": "Use it only for the project you want to put in charge of the team.",
+          "optionsExplained": "Off by default. On lets the chosen project set up and manage its own team within the applicable rules.",
+          "watchOut": "Only a signed-in operator can grant this authority."
         },
         {
           "id": "17-5",
@@ -966,7 +1266,12 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
           "description": "Close this settings form without saving pending edits.",
-          "safety": "Separate actions already applied are not undone."
+          "safety": "Separate actions already applied are not undone.",
+          "shortSummary": "Leave without saving edits.",
+          "plainEnglish": "Cancel closes the current settings form. It discards changes you have yet to save in that form.",
+          "whenToChange": "Use it if you were just exploring or picked the wrong value.",
+          "optionsExplained": "For example, after reviewing Fleet & Authority, choose Cancel to leave your unsaved changes behind.",
+          "watchOut": "Separate actions you already applied stay in effect."
         },
         {
           "id": "17-6",
@@ -980,7 +1285,12 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
           "description": "Submit pending changes for the selected project.",
-          "safety": "Check the scope and any permission changes before saving."
+          "safety": "Check the scope and any permission changes before saving.",
+          "shortSummary": "Keep this project’s changes.",
+          "plainEnglish": "Save Properties submits the edits for the project named at the top of the form. Other projects keep their own settings.",
+          "whenToChange": "Use it after checking your choices in Fleet & Authority.",
+          "optionsExplained": "In this example, confirm Acme-PM is the intended project and choose Save Properties. Cancel discards edits you have yet to save.",
+          "watchOut": "Review any new permissions before saving."
         }
       ]
     },
@@ -1002,7 +1312,12 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Installation",
           "description": "Review instructions shared by all projects.",
-          "safety": "Edits to global rules affect other projects."
+          "safety": "Edits to global rules affect other projects.",
+          "shortSummary": "See instructions all projects share.",
+          "plainEnglish": "Global rules are instructions that follow every managed project. This panel shows what the current project receives from that common list.",
+          "whenToChange": "Check these before adding a duplicate instruction to one project.",
+          "optionsExplained": "Use Edit Global Rules for a shared change. Keep a one-project exception in the project’s own instructions.",
+          "watchOut": "A global edit also affects other projects."
         },
         {
           "id": "18-2",
@@ -1016,7 +1331,12 @@
           "docHref": "/docs/help-fleets-and-roles#fleet-coordinators",
           "scope": "Fleet",
           "description": "Review fleet instructions inherited by this seat.",
-          "safety": "Changes in Fleet Settings can affect sibling seats."
+          "safety": "Changes in Fleet Settings can affect sibling seats.",
+          "shortSummary": "See instructions from the team.",
+          "plainEnglish": "A fleet is a team of related projects. These rules come from that team and also apply to this member.",
+          "whenToChange": "Check this list when teammates follow the same unexpected instruction.",
+          "optionsExplained": "The example inherits rules from Acme-Shared. Open Fleet Settings to review them at their source.",
+          "watchOut": "Team changes can affect every member."
         },
         {
           "id": "18-3",
@@ -1030,7 +1350,11 @@
           "docHref": "/docs/settings-registry-project#wrap-summary-sections-wrapsections",
           "scope": "project",
           "registryKey": "wrapSections",
-          "safety": "Next action is required."
+          "safety": "Next action is required.",
+          "shortSummary": "Choose what the handoff includes.",
+          "plainEnglish": "A wrap is the handoff written at the end of a session. The summary helps the next assistant resume work.",
+          "whenToChange": "Include the sections a new session will need to pick up safely.",
+          "optionsExplained": "All eight appear by default. Next action is required. Where we are gives status, Delta lists changes, Pointers give locations and Freshness shows what is current. Open threads, Decisions and Landmines cover unfinished work, choices and risks."
         },
         {
           "id": "18-4",
@@ -1044,7 +1368,12 @@
           "docHref": "/docs/settings-registry-project#project-rules-rules",
           "scope": "project",
           "registryKey": "rules",
-          "safety": "Review proposed instructions before approving them."
+          "safety": "Review proposed instructions before approving them.",
+          "shortSummary": "Review instructions used at startup.",
+          "plainEnglish": "Startup rules tell the assistant how to begin work on this project. Core rules always apply and optional rules can add instructions.",
+          "whenToChange": "Review a proposal before allowing it to guide future sessions.",
+          "optionsExplained": "Approve accepts a proposal and Reject declines it. Use Edit to revise an existing rule or Retire to stop using it.",
+          "watchOut": "Verify who sent a proposed rule, especially if it asks the assistant to trust messages."
         },
         {
           "id": "18-5",
@@ -1058,7 +1387,11 @@
           "docHref": "/docs/settings-registry-project#project-rules-rules",
           "scope": "project",
           "registryKey": "rules",
-          "safety": "Review the effect on future handoffs before retiring a rule."
+          "safety": "Review the effect on future handoffs before retiring a rule.",
+          "shortSummary": "Set instructions for the handoff.",
+          "plainEnglish": "A wrap is the end-of-session handoff. These rules tell the assistant what to record for the next session.",
+          "whenToChange": "Use them if important details keep getting lost between sessions.",
+          "optionsExplained": "The example asks for verified test counts and unfinished work. Edit changes a rule and Retire stops using it. Core rules stay on."
         },
         {
           "id": "18-6",
@@ -1072,7 +1405,12 @@
           "docHref": "/docs/help-continuity#wrapping-a-session",
           "scope": "Project",
           "description": "Enter an instruction to use when wrapping the project.",
-          "safety": "Exclude private information and review the scope."
+          "safety": "Exclude private information and review the scope.",
+          "shortSummary": "Add a handoff reminder.",
+          "plainEnglish": "A wrap rule gives the assistant a specific instruction for the end of a session. It helps the next session find information it needs.",
+          "whenToChange": "Add one when the same detail is repeatedly missing from handoffs.",
+          "optionsExplained": "Enter “List any tests still waiting to run” in the field, then choose Add.",
+          "watchOut": "Keep passwords and private information out of instructions."
         },
         {
           "id": "18-7",
@@ -1086,7 +1424,12 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
           "description": "Close this settings form without saving pending edits.",
-          "safety": "Separate actions already applied are not undone."
+          "safety": "Separate actions already applied are not undone.",
+          "shortSummary": "Leave without saving edits.",
+          "plainEnglish": "Cancel closes the current settings form. It discards changes you have yet to save in that form.",
+          "whenToChange": "Use it if you were just exploring or picked the wrong value.",
+          "optionsExplained": "For example, after reviewing Rules & Wrap, choose Cancel to leave your unsaved changes behind.",
+          "watchOut": "Separate actions you already applied stay in effect."
         },
         {
           "id": "18-8",
@@ -1100,7 +1443,12 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
           "description": "Submit pending changes for the selected project.",
-          "safety": "Check the scope and any permission changes before saving."
+          "safety": "Check the scope and any permission changes before saving.",
+          "shortSummary": "Keep this project’s changes.",
+          "plainEnglish": "Save Properties submits the edits for the project named at the top of the form. Other projects keep their own settings.",
+          "whenToChange": "Use it after checking your choices in Rules & Wrap.",
+          "optionsExplained": "In this example, confirm Acme-PM is the intended project and choose Save Properties. Cancel discards edits you have yet to save.",
+          "watchOut": "Review any new permissions before saving."
         }
       ]
     },
@@ -1122,7 +1470,11 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Project",
           "description": "Identify the selected project. Renaming is unavailable during an active session.",
-          "safety": "Confirm the intended project before renaming."
+          "safety": "Confirm the intended project before renaming.",
+          "shortSummary": "Check the project’s name.",
+          "plainEnglish": "This name identifies the project in the dashboard. TangleClaw locks the name while a session is active.",
+          "whenToChange": "Check it before editing projects with similar names.",
+          "optionsExplained": "Acme-PM is the selected project here. Wait until its active session ends before trying to rename it."
         },
         {
           "id": "19-2",
@@ -1136,7 +1488,12 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Project",
           "description": "Check the folder and Git status for this workspace.",
-          "safety": "Keep local paths out of public screenshots."
+          "safety": "Keep local paths out of public screenshots.",
+          "shortSummary": "Check the project’s folder.",
+          "plainEnglish": "The workspace path tells you where the project’s files live. The Git indicator shows whether the folder has tracked change history.",
+          "whenToChange": "Check it if a project seems to be using the wrong files.",
+          "optionsExplained": "“Path OK” means the folder check passed. “Git repository (main)” identifies main as the current branch, a line of work in that history.",
+          "watchOut": "Personal folder names can reveal private details in screenshots."
         },
         {
           "id": "19-3",
@@ -1149,7 +1506,12 @@
           },
           "docHref": "/docs/settings-registry-project#tags-tags",
           "scope": "project",
-          "registryKey": "tags"
+          "registryKey": "tags",
+          "shortSummary": "Add labels for easier filtering.",
+          "plainEnglish": "Tags are short labels you give a project. They help you find related work in a long list.",
+          "whenToChange": "Use them when project names alone are hard to sort through.",
+          "optionsExplained": "The list starts empty. Enter labels separated by commas, such as design, review.",
+          "watchOut": "The special tag admin-fleet-utility-seat hides a helper project from ordinary lists."
         },
         {
           "id": "19-4",
@@ -1162,7 +1524,12 @@
           },
           "docHref": "/docs/settings-registry-project#version-file-path-versionfilepath",
           "scope": "project",
-          "registryKey": "versionFilePath"
+          "registryKey": "versionFilePath",
+          "shortSummary": "Point to the version number.",
+          "plainEnglish": "This tells TangleClaw which file holds the project’s version. The location starts inside the main project folder.",
+          "whenToChange": "Set it when several files contain versions and only one should be used.",
+          "optionsExplained": "Enter version.json to use that file. Blank checks version.json first, then package.json, then pyproject.toml.",
+          "watchOut": "Check the file before asking for a version change."
         },
         {
           "id": "19-5",
@@ -1175,7 +1542,11 @@
           },
           "docHref": "/docs/settings-registry-project#maintain-featuresmd-featureindexenabled",
           "scope": "project",
-          "registryKey": "featureIndexEnabled"
+          "registryKey": "featureIndexEnabled",
+          "shortSummary": "Keep a list of features and files.",
+          "plainEnglish": "The Feature Index connects each feature to the files that implement it. The assistant maintains it during the wrap, the end-of-session handoff.",
+          "whenToChange": "Use it when people often ask where a particular feature lives.",
+          "optionsExplained": "Off by default. On starts FEATURES.md if needed and keeps an existing file. Add feature names and file locations to the starter list."
         },
         {
           "id": "19-6",
@@ -1188,7 +1559,11 @@
           },
           "docHref": "/docs/settings-registry-project#maintain-project-mapmd-projectmapenabled",
           "scope": "project",
-          "registryKey": "projectMapEnabled"
+          "registryKey": "projectMapEnabled",
+          "shortSummary": "Keep a guide to project folders.",
+          "plainEnglish": "The Project Map describes what lives in each part of the project. The assistant keeps it current during the end-of-session handoff.",
+          "whenToChange": "Use it to help a newcomer find their way around a large project.",
+          "optionsExplained": "Off by default. On starts PROJECT-MAP.md with a folder outline if needed. Fill in what each folder contains."
         },
         {
           "id": "19-7",
@@ -1202,7 +1577,12 @@
           "docHref": "/docs/settings-registry-project#eval-audit-mode-evalauditmode",
           "scope": "project",
           "registryKey": "evalAuditMode",
-          "safety": "Check the supported engine and evaluation costs."
+          "safety": "Check the supported engine and evaluation costs.",
+          "shortSummary": "Check a sample of assistant replies.",
+          "plainEnglish": "Eval Audit reviews the quality of selected exchanges between you and the assistant. It needs a connected OpenClaw session that supplies those exchanges.",
+          "whenToChange": "Use it to review answer quality on a supported project.",
+          "optionsExplained": "Off by default. The example uses Claude Code, which does not supply scores. On supported projects this switch enables review. Detailed limits live in the project settings file.",
+          "watchOut": "An extra model can grade answers for a fee. Check the spending limit and how long results are kept."
         },
         {
           "id": "19-8",
@@ -1215,7 +1595,12 @@
           },
           "docHref": "/docs/settings-registry-project#allow-sub-agents-subagentparallelizationenabled",
           "scope": "project",
-          "registryKey": "subagentParallelizationEnabled"
+          "registryKey": "subagentParallelizationEnabled",
+          "shortSummary": "Allow helpers to read in parallel.",
+          "plainEnglish": "A sub-agent is a helper the main assistant can ask to investigate part of a task. On supported engines a Builder can use several helpers for reading and discovery.",
+          "whenToChange": "Consider this when a large question needs several independent checks.",
+          "optionsExplained": "Off by default. On gives the Builder the choice to use helpers for investigation. It does not require them or authorize them to make changes.",
+          "watchOut": "Each helper’s turns use part of your model allowance."
         },
         {
           "id": "19-9",
@@ -1228,7 +1613,12 @@
           },
           "docHref": "/docs/settings-registry-project#provenance-watermark-provenancewatermark",
           "scope": "project",
-          "registryKey": "provenanceWatermark"
+          "registryKey": "provenanceWatermark",
+          "shortSummary": "Label private files with their source.",
+          "plainEnglish": "A provenance line is a short comment naming the project that produced a file. It appears on eligible private files TangleClaw writes in full.",
+          "whenToChange": "Use it if you often need to tell similar generated files apart.",
+          "optionsExplained": "Off by default. Turn it on and leave the text blank for the standard line. In custom text, {project} inserts the project name and {engine} inserts the tool name.",
+          "watchOut": "The line appears the next time TangleClaw writes each eligible file."
         },
         {
           "id": "19-10",
@@ -1242,7 +1632,12 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
           "description": "Close this settings form without saving pending edits.",
-          "safety": "Separate actions already applied are not undone."
+          "safety": "Separate actions already applied are not undone.",
+          "shortSummary": "Leave without saving edits.",
+          "plainEnglish": "Cancel closes the current settings form. It discards changes you have yet to save in that form.",
+          "whenToChange": "Use it if you were just exploring or picked the wrong value.",
+          "optionsExplained": "For example, after reviewing Advanced, choose Cancel to leave your unsaved changes behind.",
+          "watchOut": "Separate actions you already applied stay in effect."
         },
         {
           "id": "19-11",
@@ -1256,7 +1651,12 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
           "description": "Submit pending changes for the selected project.",
-          "safety": "Check the scope and any permission changes before saving."
+          "safety": "Check the scope and any permission changes before saving.",
+          "shortSummary": "Keep this project’s changes.",
+          "plainEnglish": "Save Properties submits the edits for the project named at the top of the form. Other projects keep their own settings.",
+          "whenToChange": "Use it after checking your choices in Advanced.",
+          "optionsExplained": "In this example, confirm Acme-PM is the intended project and choose Save Properties. Cancel discards edits you have yet to save.",
+          "watchOut": "Review any new permissions before saving."
         }
       ]
     },
@@ -1278,7 +1678,12 @@
           "docHref": "/docs/help-troubleshooting#port-conflicts",
           "scope": "PortHub",
           "description": "Read the terminal and server ports reserved by TangleClaw.",
-          "safety": "Do not reuse a port while its lease is active."
+          "safety": "Do not reuse a port while its lease is active.",
+          "shortSummary": "Find numbers TangleClaw reserves.",
+          "plainEnglish": "A port is a numbered connection point on this computer. A lease reserves that number for one service so another project can avoid using it.",
+          "whenToChange": "Check this list when a program says its port is already in use.",
+          "optionsExplained": "Here 3100 serves the browser terminal, the window where you can type commands. Port 4310 serves TangleClaw itself. Permanent means neither reservation expires on a timer.",
+          "watchOut": "Pick a different number for your project while a lease is active."
         },
         {
           "id": "20-2",
@@ -1292,7 +1697,12 @@
           "docHref": "/docs/help-troubleshooting#port-conflicts",
           "scope": "PortHub",
           "description": "Inspect the project, port and lease duration. This example has a permanent lease.",
-          "safety": "The project file’s ports placeholder is not the lease record."
+          "safety": "The project file’s ports placeholder is not the lease record.",
+          "shortSummary": "Find the web page’s reserved port.",
+          "plainEnglish": "A port lease reserves a connection number for a program. UI means user interface, the part of the project people see and use.",
+          "whenToChange": "Check this row when you need the number for the project’s web page.",
+          "optionsExplained": "Acme-UI reserves 3310 for acme-web. Permanent means the reservation has no scheduled end.",
+          "watchOut": "Check the lease here even if the project file shows an empty ports list."
         },
         {
           "id": "20-3",
@@ -1306,7 +1716,12 @@
           "docHref": "/docs/help-troubleshooting#port-conflicts",
           "scope": "PortHub",
           "description": "Inspect the project, port and lease duration. This example has a permanent lease.",
-          "safety": "The project file’s ports placeholder is not the lease record."
+          "safety": "The project file’s ports placeholder is not the lease record.",
+          "shortSummary": "Find the service’s reserved port.",
+          "plainEnglish": "An API is a way for programs to ask each other for data or actions. This lease reserves a numbered connection for that service.",
+          "whenToChange": "Check this when the web page needs to contact its supporting service.",
+          "optionsExplained": "Acme-API reserves 3320 for acme-api. Permanent means the reservation has no timed expiry.",
+          "watchOut": "Use the number in the lease record. The project file may only contain a placeholder."
         },
         {
           "id": "20-4",
@@ -1320,7 +1735,12 @@
           "docHref": "/docs/help-troubleshooting#port-conflicts",
           "scope": "PortHub",
           "description": "Inspect the project, port and lease duration. TTL marks a time-limited lease.",
-          "safety": "The project file’s ports placeholder is not the lease record."
+          "safety": "The project file’s ports placeholder is not the lease record.",
+          "shortSummary": "Check a temporary test reservation.",
+          "plainEnglish": "QA means quality assurance, the work of checking that a project behaves as expected. A lease sets aside a numbered connection for the test preview.",
+          "whenToChange": "Check the reservation before reopening an old preview.",
+          "optionsExplained": "Acme-QA uses 3340 for acme-preview. TTL means time to live, the length of time a reservation lasts before it expires.",
+          "watchOut": "After expiry, check the current lease before using the number again."
         },
         {
           "id": "20-5",
@@ -1334,7 +1754,11 @@
           "docHref": "/docs/help-fleets-and-roles#workload-receipts-and-nudges",
           "scope": "Dashboard",
           "description": "Read the number of active sessions in the dashboard.",
-          "safety": "A session can be active while waiting for work."
+          "safety": "A session can be active while waiting for work.",
+          "shortSummary": "Count open work sessions.",
+          "plainEnglish": "This number counts active sessions across the dashboard. An assistant waiting for instructions can still have an active session.",
+          "whenToChange": "Check it before launching another session or restarting a service.",
+          "optionsExplained": "The example shows three active sessions. Check individual project rows to find which ones are open."
         },
         {
           "id": "20-6",
@@ -1348,7 +1772,11 @@
           "docHref": "/docs/help-engines#choosing-an-engine-per-project",
           "scope": "Dashboard",
           "description": "Limit the project list to one engine.",
-          "safety": "Filtering the list does not switch project engines."
+          "safety": "Filtering the list does not switch project engines.",
+          "shortSummary": "Show projects using one tool.",
+          "plainEnglish": "An engine is the program running a project’s assistant. This filter changes which projects appear in the list.",
+          "whenToChange": "Use it to locate projects that use the same program.",
+          "optionsExplained": "Choose a listed engine to narrow the list. Select All Engines to bring the others back. The projects keep their existing engines."
         },
         {
           "id": "20-7",
@@ -1362,7 +1790,12 @@
           "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
           "scope": "Dashboard",
           "description": "Narrow the visible projects with the filter field.",
-          "safety": "Hidden rows can still have running sessions."
+          "safety": "Hidden rows can still have running sessions.",
+          "shortSummary": "Find a project in the list.",
+          "plainEnglish": "The filter narrows the project rows as you type. Clearing the text brings matching rows back into view.",
+          "whenToChange": "Use it when a long list makes a project hard to find.",
+          "optionsExplained": "Try typing Acme to find the Acme projects. Clear the field to see names from other teams too.",
+          "watchOut": "Sessions can keep running while their rows are hidden."
         },
         {
           "id": "20-8",
@@ -1376,7 +1809,11 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
           "description": "Start a new project from the dashboard.",
-          "safety": "Check the workspace and engine before launching."
+          "safety": "Check the workspace and engine before launching.",
+          "shortSummary": "Begin setting up a project.",
+          "plainEnglish": "The New button starts project setup from the dashboard. It lets you begin a separate piece of work.",
+          "whenToChange": "Use it for a new project when an existing one will not do.",
+          "optionsExplained": "Choose + New, then check the project folder and the assistant program you want to use before launching."
         }
       ]
     },
@@ -1398,7 +1835,12 @@
           "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
           "scope": "Operator",
           "description": "Create a group for projects that share documents.",
-          "safety": "Review membership before sharing material."
+          "safety": "Review membership before sharing material.",
+          "shortSummary": "Start a shared document group.",
+          "plainEnglish": "A group brings projects together around shared documents. Its members can work from the same material.",
+          "whenToChange": "Create one when several projects need a common brief or reference.",
+          "optionsExplained": "For example, group the projects working on one product and share the product brief there.",
+          "watchOut": "Review membership before adding private material."
         },
         {
           "id": "21-2",
@@ -1412,7 +1854,11 @@
           "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
           "scope": "Group",
           "description": "Expand Acme-Shared to inspect its five projects and two documents.",
-          "safety": "Check membership before editing shared documents."
+          "safety": "Check membership before editing shared documents.",
+          "shortSummary": "See who shares Acme documents.",
+          "plainEnglish": "This row represents the Acme-Shared group. Expanding it shows the projects and documents that belong together.",
+          "whenToChange": "Open it before updating a reference used across Acme projects.",
+          "optionsExplained": "Here five projects share two documents. Check the project list before editing a shared document."
         },
         {
           "id": "21-3",
@@ -1426,7 +1872,11 @@
           "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
           "scope": "Group",
           "description": "Expand Atlas-Core to inspect its two projects and one document.",
-          "safety": "Only share information intended for the group."
+          "safety": "Only share information intended for the group.",
+          "shortSummary": "See who shares Atlas documents.",
+          "plainEnglish": "Atlas-Core is a group of projects with a common document. Expand the row to review the members and shared material.",
+          "whenToChange": "Check here if you need to know which Atlas projects use the same reference.",
+          "optionsExplained": "The example has two projects and one document. Confirm both projects should see any details you add."
         },
         {
           "id": "21-4",
@@ -1440,7 +1890,11 @@
           "docHref": "/docs/help-fleets-and-roles#workload-receipts-and-nudges",
           "scope": "Dashboard",
           "description": "Read the number of active sessions in the dashboard.",
-          "safety": "A session can be active while waiting for work."
+          "safety": "A session can be active while waiting for work.",
+          "shortSummary": "Count open work sessions.",
+          "plainEnglish": "This number counts active sessions across the dashboard. An assistant waiting for instructions can still have an active session.",
+          "whenToChange": "Check it before launching another session or restarting a service.",
+          "optionsExplained": "The example shows three active sessions. Check individual project rows to find which ones are open."
         },
         {
           "id": "21-5",
@@ -1454,7 +1908,11 @@
           "docHref": "/docs/help-engines#choosing-an-engine-per-project",
           "scope": "Dashboard",
           "description": "Limit the project list to one engine.",
-          "safety": "Filtering the list does not switch project engines."
+          "safety": "Filtering the list does not switch project engines.",
+          "shortSummary": "Show projects using one tool.",
+          "plainEnglish": "An engine is the program running a project’s assistant. This filter changes which projects appear in the list.",
+          "whenToChange": "Use it to locate projects that use the same program.",
+          "optionsExplained": "Choose a listed engine to narrow the list. Select All Engines to bring the others back. The projects keep their existing engines."
         },
         {
           "id": "21-6",
@@ -1468,7 +1926,12 @@
           "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
           "scope": "Dashboard",
           "description": "Narrow the visible projects with the filter field.",
-          "safety": "Hidden rows can still have running sessions."
+          "safety": "Hidden rows can still have running sessions.",
+          "shortSummary": "Find a project in the list.",
+          "plainEnglish": "The filter narrows the project rows as you type. Clearing the text brings matching rows back into view.",
+          "whenToChange": "Use it when a long list makes a project hard to find.",
+          "optionsExplained": "Try typing Acme to find the Acme projects. Clear the field to see names from other teams too.",
+          "watchOut": "Sessions can keep running while their rows are hidden."
         },
         {
           "id": "21-7",
@@ -1482,7 +1945,11 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
           "description": "Start a new project from the dashboard.",
-          "safety": "Check the workspace and engine before launching."
+          "safety": "Check the workspace and engine before launching.",
+          "shortSummary": "Begin setting up a project.",
+          "plainEnglish": "The New button starts project setup from the dashboard. It lets you begin a separate piece of work.",
+          "whenToChange": "Use it for a new project when an existing one will not do.",
+          "optionsExplained": "Choose + New, then check the project folder and the assistant program you want to use before launching."
         }
       ]
     },
@@ -1504,7 +1971,12 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Installation",
           "description": "Review the instructions that apply across projects and engines.",
-          "safety": "Keep project-specific instructions in the project."
+          "safety": "Keep project-specific instructions in the project.",
+          "shortSummary": "Review instructions for all projects.",
+          "plainEnglish": "Global rules tell assistants how to work across managed projects. Different assistant programs receive the same shared guidance.",
+          "whenToChange": "Use this for practices that belong in every project.",
+          "optionsExplained": "The example asks assistants to follow each project’s writing style, make small changes and test their work.",
+          "watchOut": "Keep instructions for a single project in that project’s settings."
         },
         {
           "id": "22-2",
@@ -1518,7 +1990,12 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Installation",
           "description": "Save the shared instructions.",
-          "safety": "Review the impact on every project first."
+          "safety": "Review the impact on every project first.",
+          "shortSummary": "Save shared instructions.",
+          "plainEnglish": "This button stores edits to the global rules. Those instructions apply across managed projects.",
+          "whenToChange": "Use it once you have checked that each rule makes sense for every team.",
+          "optionsExplained": "For example, review the instruction about testing changes and choose Save above the rules. The startup message has its own Save button.",
+          "watchOut": "A change here can affect many projects."
         },
         {
           "id": "22-3",
@@ -1532,7 +2009,11 @@
           "docHref": "/docs/help-continuity#launch-primes-and-handoffs",
           "scope": "Installation",
           "description": "Read the versioned prompt sent at launch to engines supporting the startup instruction.",
-          "safety": "Use only instructions appropriate for the selected projects."
+          "safety": "Use only instructions appropriate for the selected projects.",
+          "shortSummary": "Read the opening message.",
+          "plainEnglish": "A startup prompt is the message sent to an eligible assistant when it starts. The revision number identifies the version of the message.",
+          "whenToChange": "Review this if a new session starts with unexpected instructions.",
+          "optionsExplained": "Revision 1 here asks the assistant to run tc start next, a command that reads its launch instructions. Only programs that support the message receive it."
         },
         {
           "id": "22-4",
@@ -1546,7 +2027,11 @@
           "docHref": "/docs/help-continuity#launch-primes-and-handoffs",
           "scope": "Operator",
           "description": "Select projects whose sessions may run the startup prompt.",
-          "safety": "Check each selected project before saving."
+          "safety": "Check each selected project before saving.",
+          "shortSummary": "Choose who gets the opening message.",
+          "plainEnglish": "Each box represents a project that can receive the startup message. Its assistant program also needs to support that feature.",
+          "whenToChange": "Narrow the selection when a message is intended for one team.",
+          "optionsExplained": "For example, select Acme-Dev and leave Atlas-Dev clear to include only the first of those two. Review the rest of the list before saving."
         },
         {
           "id": "22-5",
@@ -1560,7 +2045,12 @@
           "docHref": "/docs/help-continuity#launch-primes-and-handoffs",
           "scope": "Operator",
           "description": "Save the launch prompt and its project selection.",
-          "safety": "Verify the prompt and scope together."
+          "safety": "Verify the prompt and scope together.",
+          "shortSummary": "Save the message and its audience.",
+          "plainEnglish": "This saves the opening instructions together with the selected projects. It has a separate button from the rules above.",
+          "whenToChange": "Use it after editing the text or changing who should receive it.",
+          "optionsExplained": "Read the message, check the project boxes and choose Save startup prompt.",
+          "watchOut": "Avoid including secrets in instructions that go to multiple projects."
         },
         {
           "id": "22-6",
@@ -1574,7 +2064,11 @@
           "docHref": "/docs/help-fleets-and-roles#workload-receipts-and-nudges",
           "scope": "Dashboard",
           "description": "Read the number of active sessions in the dashboard.",
-          "safety": "A session can be active while waiting for work."
+          "safety": "A session can be active while waiting for work.",
+          "shortSummary": "Count open work sessions.",
+          "plainEnglish": "This number counts active sessions across the dashboard. An assistant waiting for instructions can still have an active session.",
+          "whenToChange": "Check it before launching another session or restarting a service.",
+          "optionsExplained": "The example shows three active sessions. Check individual project rows to find which ones are open."
         },
         {
           "id": "22-7",
@@ -1588,7 +2082,11 @@
           "docHref": "/docs/help-engines#choosing-an-engine-per-project",
           "scope": "Dashboard",
           "description": "Limit the project list to one engine.",
-          "safety": "Filtering the list does not switch project engines."
+          "safety": "Filtering the list does not switch project engines.",
+          "shortSummary": "Show projects using one tool.",
+          "plainEnglish": "An engine is the program running a project’s assistant. This filter changes which projects appear in the list.",
+          "whenToChange": "Use it to locate projects that use the same program.",
+          "optionsExplained": "Choose a listed engine to narrow the list. Select All Engines to bring the others back. The projects keep their existing engines."
         },
         {
           "id": "22-8",
@@ -1602,7 +2100,12 @@
           "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
           "scope": "Dashboard",
           "description": "Narrow the visible projects with the filter field.",
-          "safety": "Hidden rows can still have running sessions."
+          "safety": "Hidden rows can still have running sessions.",
+          "shortSummary": "Find a project in the list.",
+          "plainEnglish": "The filter narrows the project rows as you type. Clearing the text brings matching rows back into view.",
+          "whenToChange": "Use it when a long list makes a project hard to find.",
+          "optionsExplained": "Try typing Acme to find the Acme projects. Clear the field to see names from other teams too.",
+          "watchOut": "Sessions can keep running while their rows are hidden."
         },
         {
           "id": "22-9",
@@ -1616,7 +2119,11 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
           "description": "Start a new project from the dashboard.",
-          "safety": "Check the workspace and engine before launching."
+          "safety": "Check the workspace and engine before launching.",
+          "shortSummary": "Begin setting up a project.",
+          "plainEnglish": "The New button starts project setup from the dashboard. It lets you begin a separate piece of work.",
+          "whenToChange": "Use it for a new project when an existing one will not do.",
+          "optionsExplained": "Choose + New, then check the project folder and the assistant program you want to use before launching."
         }
       ]
     },
@@ -1638,7 +2145,12 @@
           "docHref": "/docs/help-models-and-quota#usage-windows",
           "scope": "Dashboard",
           "description": "Check whether local transcript usage has been parsed.",
-          "safety": "Missing usage data does not establish zero consumption."
+          "safety": "Missing usage data does not establish zero consumption.",
+          "shortSummary": "Check for recorded usage.",
+          "plainEnglish": "TangleClaw reads usage figures from local session transcripts, the saved records of conversations. This line tells you whether it has found figures it can display.",
+          "whenToChange": "Check this before drawing conclusions from an empty usage view.",
+          "optionsExplained": "The example says no usage has been read from local records yet. Check the provider’s own figures if you need a current total.",
+          "watchOut": "Missing figures do not mean you used nothing."
         },
         {
           "id": "23-2",
@@ -1652,7 +2164,12 @@
           "docHref": "/docs/help-models-and-quota#usage-windows",
           "scope": "Dashboard",
           "description": "Inspect the weekly reset countdown and recommendations for conserving usage.",
-          "safety": "Recommendations reflect the captured window, not your current quota."
+          "safety": "Recommendations reflect the captured window, not your current quota.",
+          "shortSummary": "See when the weekly allowance renews.",
+          "plainEnglish": "A quota is the amount of work your provider allows over a period. This countdown estimates when the weekly allowance resets and flags when to conserve it.",
+          "whenToChange": "Check it before starting a long task near your limit.",
+          "optionsExplained": "The example shows 83.7 hours remaining, about three and a half days. If conservation is recommended, consider postponing optional work.",
+          "watchOut": "Check your current countdown. The pictured time belongs to the example."
         },
         {
           "id": "23-3",
@@ -1666,7 +2183,11 @@
           "docHref": "/docs/help-fleets-and-roles#workload-receipts-and-nudges",
           "scope": "Dashboard",
           "description": "Read the number of active sessions in the dashboard.",
-          "safety": "A session can be active while waiting for work."
+          "safety": "A session can be active while waiting for work.",
+          "shortSummary": "Count open work sessions.",
+          "plainEnglish": "This number counts active sessions across the dashboard. An assistant waiting for instructions can still have an active session.",
+          "whenToChange": "Check it before launching another session or restarting a service.",
+          "optionsExplained": "The example shows three active sessions. Check individual project rows to find which ones are open."
         },
         {
           "id": "23-4",
@@ -1680,7 +2201,11 @@
           "docHref": "/docs/help-engines#choosing-an-engine-per-project",
           "scope": "Dashboard",
           "description": "Limit the project list to one engine.",
-          "safety": "Filtering the list does not switch project engines."
+          "safety": "Filtering the list does not switch project engines.",
+          "shortSummary": "Show projects using one tool.",
+          "plainEnglish": "An engine is the program running a project’s assistant. This filter changes which projects appear in the list.",
+          "whenToChange": "Use it to locate projects that use the same program.",
+          "optionsExplained": "Choose a listed engine to narrow the list. Select All Engines to bring the others back. The projects keep their existing engines."
         },
         {
           "id": "23-5",
@@ -1694,7 +2219,12 @@
           "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
           "scope": "Dashboard",
           "description": "Narrow the visible projects with the filter field.",
-          "safety": "Hidden rows can still have running sessions."
+          "safety": "Hidden rows can still have running sessions.",
+          "shortSummary": "Find a project in the list.",
+          "plainEnglish": "The filter narrows the project rows as you type. Clearing the text brings matching rows back into view.",
+          "whenToChange": "Use it when a long list makes a project hard to find.",
+          "optionsExplained": "Try typing Acme to find the Acme projects. Clear the field to see names from other teams too.",
+          "watchOut": "Sessions can keep running while their rows are hidden."
         },
         {
           "id": "23-6",
@@ -1708,7 +2238,11 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
           "description": "Start a new project from the dashboard.",
-          "safety": "Check the workspace and engine before launching."
+          "safety": "Check the workspace and engine before launching.",
+          "shortSummary": "Begin setting up a project.",
+          "plainEnglish": "The New button starts project setup from the dashboard. It lets you begin a separate piece of work.",
+          "whenToChange": "Use it for a new project when an existing one will not do.",
+          "optionsExplained": "Choose + New, then check the project folder and the assistant program you want to use before launching."
         }
       ]
     },
@@ -1730,7 +2264,12 @@
           "docHref": "/docs/settings-registry-project#eval-audit-mode-evalauditmode",
           "scope": "project",
           "registryKey": "evalAuditMode",
-          "safety": "Evaluation may incur model costs. Check sampling and retention before enabling."
+          "safety": "Evaluation may incur model costs. Check sampling and retention before enabling.",
+          "shortSummary": "Review the quality of replies.",
+          "plainEnglish": "Eval Audit checks conversations for quality problems. It can flag a drop in quality and ask a second model to grade a sample of replies.",
+          "whenToChange": "Use it to investigate recurring problems in a project connected through OpenClaw.",
+          "optionsExplained": "Off by default. The first check looks at the structure for free. Optional model reviews score individual replies. The standard settings keep results for 90 days.",
+          "watchOut": "Model reviews use extra quota and can cost money. Check the spending limit before turning them on."
         },
         {
           "id": "24-2",
@@ -1744,7 +2283,12 @@
           "docHref": "/docs/help-models-and-quota#eval-audit-mode-and-its-cost",
           "scope": "Project",
           "description": "Find Eval Audit in the selected project’s Advanced settings.",
-          "safety": "Check what the session-quality judge records."
+          "safety": "Check what the session-quality judge records.",
+          "shortSummary": "Find the review switch for a project.",
+          "plainEnglish": "Each project has its own Eval Audit switch for checking answer quality. It is in the Advanced section of Project Settings.",
+          "whenToChange": "Go here to review whether a particular project has scoring enabled.",
+          "optionsExplained": "Open the intended project, choose Advanced and find Eval Audit. The switch controls whether review runs. The project file holds the detailed review settings.",
+          "watchOut": "Check what gets recorded, how long it stays and what the review can cost."
         },
         {
           "id": "24-3",
@@ -1758,7 +2302,11 @@
           "docHref": "/docs/help-models-and-quota#eval-audit-mode-and-its-cost",
           "scope": "Project",
           "description": "Read which session connections provide exchange data to the judge.",
-          "safety": "An enabled toggle does not guarantee a score for every engine."
+          "safety": "An enabled toggle does not guarantee a score for every engine.",
+          "shortSummary": "Check which sessions can be scored.",
+          "plainEnglish": "The reviewer needs the conversation between you and the assistant. In this release, an OpenClaw connection sends those exchanges to TangleClaw.",
+          "whenToChange": "Check the connection when a project has no scores.",
+          "optionsExplained": "A project running through OpenClaw can supply exchanges. A direct Claude Code session cannot. Look for the explanation in the project’s Eval Audit settings."
         },
         {
           "id": "24-4",
@@ -1772,7 +2320,11 @@
           "docHref": "/docs/help-fleets-and-roles#workload-receipts-and-nudges",
           "scope": "Dashboard",
           "description": "Read the number of active sessions in the dashboard.",
-          "safety": "A session can be active while waiting for work."
+          "safety": "A session can be active while waiting for work.",
+          "shortSummary": "Count open work sessions.",
+          "plainEnglish": "This number counts active sessions across the dashboard. An assistant waiting for instructions can still have an active session.",
+          "whenToChange": "Check it before launching another session or restarting a service.",
+          "optionsExplained": "The example shows three active sessions. Check individual project rows to find which ones are open."
         },
         {
           "id": "24-5",
@@ -1786,7 +2338,11 @@
           "docHref": "/docs/help-engines#choosing-an-engine-per-project",
           "scope": "Dashboard",
           "description": "Limit the project list to one engine.",
-          "safety": "Filtering the list does not switch project engines."
+          "safety": "Filtering the list does not switch project engines.",
+          "shortSummary": "Show projects using one tool.",
+          "plainEnglish": "An engine is the program running a project’s assistant. This filter changes which projects appear in the list.",
+          "whenToChange": "Use it to locate projects that use the same program.",
+          "optionsExplained": "Choose a listed engine to narrow the list. Select All Engines to bring the others back. The projects keep their existing engines."
         },
         {
           "id": "24-6",
@@ -1800,7 +2356,12 @@
           "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
           "scope": "Dashboard",
           "description": "Narrow the visible projects with the filter field.",
-          "safety": "Hidden rows can still have running sessions."
+          "safety": "Hidden rows can still have running sessions.",
+          "shortSummary": "Find a project in the list.",
+          "plainEnglish": "The filter narrows the project rows as you type. Clearing the text brings matching rows back into view.",
+          "whenToChange": "Use it when a long list makes a project hard to find.",
+          "optionsExplained": "Try typing Acme to find the Acme projects. Clear the field to see names from other teams too.",
+          "watchOut": "Sessions can keep running while their rows are hidden."
         },
         {
           "id": "24-7",
@@ -1814,7 +2375,11 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
           "description": "Start a new project from the dashboard.",
-          "safety": "Check the workspace and engine before launching."
+          "safety": "Check the workspace and engine before launching.",
+          "shortSummary": "Begin setting up a project.",
+          "plainEnglish": "The New button starts project setup from the dashboard. It lets you begin a separate piece of work.",
+          "whenToChange": "Use it for a new project when an existing one will not do.",
+          "optionsExplained": "Choose + New, then check the project folder and the assistant program you want to use before launching."
         }
       ]
     },
@@ -1836,7 +2401,11 @@
           "docHref": "/docs/help-continuity#recovering-a-held-launch",
           "scope": "Operator",
           "description": "Check which active launches are waiting on an operator.",
-          "safety": "Resolve the reason for the hold before retrying."
+          "safety": "Resolve the reason for the hold before retrying.",
+          "shortSummary": "Find launches waiting for help.",
+          "plainEnglish": "This list shows sessions that need the operator’s attention before a launch can proceed. The time shown tells you when the list was checked.",
+          "whenToChange": "Look here if an expected launch has stalled.",
+          "optionsExplained": "The example reports no launches waiting for clearance. If a launch appears, read why it is on hold before retrying."
         },
         {
           "id": "25-2",
@@ -1850,7 +2419,12 @@
           "docHref": "/docs/help-continuity#recovering-a-held-launch",
           "scope": "Operator",
           "description": "Request an updated list of held launches.",
-          "safety": "Refreshing the list does not clear a hold."
+          "safety": "Refreshing the list does not clear a hold.",
+          "shortSummary": "Check the waiting list again.",
+          "plainEnglish": "Refresh asks for a current list of launches waiting for the operator. The time beside the result tells you how recent the check is.",
+          "whenToChange": "Use this after someone has addressed the cause of a delay.",
+          "optionsExplained": "Choose Refresh and check whether the affected session still appears.",
+          "watchOut": "Refreshing alone cannot clear a hold."
         },
         {
           "id": "25-3",
@@ -1864,7 +2438,11 @@
           "docHref": "/docs/help-fleets-and-roles#workload-receipts-and-nudges",
           "scope": "Dashboard",
           "description": "Read the number of active sessions in the dashboard.",
-          "safety": "A session can be active while waiting for work."
+          "safety": "A session can be active while waiting for work.",
+          "shortSummary": "Count open work sessions.",
+          "plainEnglish": "This number counts active sessions across the dashboard. An assistant waiting for instructions can still have an active session.",
+          "whenToChange": "Check it before launching another session or restarting a service.",
+          "optionsExplained": "The example shows three active sessions. Check individual project rows to find which ones are open."
         },
         {
           "id": "25-4",
@@ -1878,7 +2456,11 @@
           "docHref": "/docs/help-engines#choosing-an-engine-per-project",
           "scope": "Dashboard",
           "description": "Limit the project list to one engine.",
-          "safety": "Filtering the list does not switch project engines."
+          "safety": "Filtering the list does not switch project engines.",
+          "shortSummary": "Show projects using one tool.",
+          "plainEnglish": "An engine is the program running a project’s assistant. This filter changes which projects appear in the list.",
+          "whenToChange": "Use it to locate projects that use the same program.",
+          "optionsExplained": "Choose a listed engine to narrow the list. Select All Engines to bring the others back. The projects keep their existing engines."
         },
         {
           "id": "25-5",
@@ -1892,7 +2474,12 @@
           "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
           "scope": "Dashboard",
           "description": "Narrow the visible projects with the filter field.",
-          "safety": "Hidden rows can still have running sessions."
+          "safety": "Hidden rows can still have running sessions.",
+          "shortSummary": "Find a project in the list.",
+          "plainEnglish": "The filter narrows the project rows as you type. Clearing the text brings matching rows back into view.",
+          "whenToChange": "Use it when a long list makes a project hard to find.",
+          "optionsExplained": "Try typing Acme to find the Acme projects. Clear the field to see names from other teams too.",
+          "watchOut": "Sessions can keep running while their rows are hidden."
         },
         {
           "id": "25-6",
@@ -1906,7 +2493,11 @@
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
           "description": "Start a new project from the dashboard.",
-          "safety": "Check the workspace and engine before launching."
+          "safety": "Check the workspace and engine before launching.",
+          "shortSummary": "Begin setting up a project.",
+          "plainEnglish": "The New button starts project setup from the dashboard. It lets you begin a separate piece of work.",
+          "whenToChange": "Use it for a new project when an existing one will not do.",
+          "optionsExplained": "Choose + New, then check the project folder and the assistant program you want to use before launching."
         }
       ]
     },
@@ -1928,7 +2519,12 @@
           "docHref": "/docs/help-models-and-quota#usage-windows",
           "scope": "Dashboard",
           "description": "Inspect token use and the current quota window.",
-          "safety": "Missing figures do not guarantee available capacity."
+          "safety": "Missing figures do not guarantee available capacity.",
+          "shortSummary": "Check the allowance for model use.",
+          "plainEnglish": "Tokens are small pieces of text a model reads or writes. The quota window is the period over which your provider measures usage.",
+          "whenToChange": "Check both before sending a large document for review.",
+          "optionsExplained": "Tokens shows measured use. Quota window gives the period it belongs to. A dash means there is no reading to rely on.",
+          "watchOut": "A missing reading does not guarantee you have capacity left."
         },
         {
           "id": "26-2",
@@ -1942,7 +2538,11 @@
           "docHref": "/docs/help-continuity#chunk-boundaries",
           "scope": "Session",
           "description": "Check session context before choosing a handoff point.",
-          "safety": "Preserve the next action before rotating sessions."
+          "safety": "Preserve the next action before rotating sessions.",
+          "shortSummary": "Check how much the session can hold.",
+          "plainEnglish": "Context is the information the assistant can consider at once. A long conversation can fill the available space.",
+          "whenToChange": "Check this before starting another long task in the same session.",
+          "optionsExplained": "A dash means there is no reading here. If you are running short of room, write down progress and the next step for a fresh session."
         },
         {
           "id": "26-3",
@@ -1956,7 +2556,12 @@
           "docHref": "/docs/help-advisor-and-discord#switchboard-messages",
           "scope": "Dashboard",
           "description": "Inspect the switchboard activity summary.",
-          "safety": "A status summary does not confirm a reply."
+          "safety": "A status summary does not confirm a reply.",
+          "shortSummary": "Check messaging activity.",
+          "plainEnglish": "Medusa is the service that passes messages between sessions. This indicator summarizes its activity.",
+          "whenToChange": "Look here if you are waiting for another assistant to respond.",
+          "optionsExplained": "A dash gives no activity reading. Open the Medusa section for stored messages and pending wake requests.",
+          "watchOut": "Check the conversation itself to confirm a reply."
         },
         {
           "id": "26-4",
@@ -1970,7 +2575,12 @@
           "docHref": "/docs/help-settings#global-settings",
           "scope": "Platform",
           "description": "Compare the actions reported by each installed provider adapter.",
-          "safety": "A supported action still requires permission."
+          "safety": "A supported action still requires permission.",
+          "shortSummary": "Check what each connection supports.",
+          "plainEnglish": "An adapter connects TangleClaw to another service. The list shows which actions the connection knows how to perform.",
+          "whenToChange": "Check here before asking an assistant to create a task or a milestone.",
+          "optionsExplained": "Inspect means read details. GitLab lists both creating issues and milestones. Jira and Linear list issue creation but mark milestones unsupported. Dolt lists no actions.",
+          "watchOut": "Your account still needs permission for the action."
         },
         {
           "id": "26-5",
@@ -1984,7 +2594,12 @@
           "docHref": "/docs/help-advisor-and-discord#switchboard-messages",
           "scope": "Platform",
           "description": "Read wire format, message count, pending wakes and snapshot status.",
-          "safety": "Message counts do not establish that an exchange is closed."
+          "safety": "Message counts do not establish that an exchange is closed.",
+          "shortSummary": "Read the messaging service’s status.",
+          "plainEnglish": "Medusa passes messages between sessions. This panel shows the format it uses and whether any requests to wake an assistant are waiting.",
+          "whenToChange": "Check it when messages appear delayed.",
+          "optionsExplained": "Wire names the message format. Stored messages counts saved messages. Pending wakes counts waiting nudges. Latest snapshot shows the most recent saved view, if any.",
+          "watchOut": "Zero pending wakes does not tell you whether someone answered."
         },
         {
           "id": "26-6",
@@ -1998,7 +2613,12 @@
           "docHref": "/docs/help-settings#secrets-and-internal-values",
           "scope": "Host",
           "description": "Read isolation modes, runtime availability and the default plan.",
-          "safety": "A listed mode may be unavailable on this host."
+          "safety": "A listed mode may be unavailable on this host.",
+          "shortSummary": "Check how work can be separated.",
+          "plainEnglish": "Sandboxing limits how much work sessions share on a computer. The available choices depend on what this computer can run.",
+          "whenToChange": "Review this before assuming two projects have separate working environments.",
+          "optionsExplained": "Shared account uses one computer login. A container gives work its own environment. Separate accounts use different logins. Here the last two options are unavailable.",
+          "watchOut": "The default plan uses a shared account. A listed option may be unavailable."
         },
         {
           "id": "26-7",
@@ -2012,7 +2632,12 @@
           "docHref": "/docs/help-settings#global-settings",
           "scope": "Host",
           "description": "Preview a sample sandboxing plan.",
-          "safety": "A simulation is not evidence of active isolation."
+          "safety": "A simulation is not evidence of active isolation.",
+          "shortSummary": "Preview a work separation plan.",
+          "plainEnglish": "A what-if simulation shows the plan TangleClaw would choose for an example. It helps you understand the effect of the computer’s limits.",
+          "whenToChange": "Use it before deciding whether the available separation meets your needs.",
+          "optionsExplained": "Run the sample and compare its result with the default plan and the available options above.",
+          "watchOut": "A preview cannot confirm that a live session is isolated."
         },
         {
           "id": "26-8",
@@ -2026,7 +2651,12 @@
           "docHref": "/docs/help-troubleshooting#troubleshooting",
           "scope": "Dashboard",
           "description": "Check terminal health and active session and resource indicators.",
-          "safety": "Investigate degraded health before starting work."
+          "safety": "Investigate degraded health before starting work.",
+          "shortSummary": "Check the team’s overall health.",
+          "plainEnglish": "A fleet is a team of projects. This strip combines the condition of the command window with session counts and computer usage.",
+          "whenToChange": "Review it before starting more work when the dashboard feels slow.",
+          "optionsExplained": "Here three sessions are active and the terminal, where commands run, reports trouble. CPU means processor use, MEM means memory use and DISK means storage used.",
+          "watchOut": "Investigate the terminal warning before starting more sessions."
         },
         {
           "id": "26-9",
@@ -2040,7 +2670,12 @@
           "docHref": "/docs/help-models-and-quota#usage-windows",
           "scope": "Dashboard",
           "description": "Compare the displayed engine usage summaries.",
-          "safety": "Check reset times and provider data before relying on totals."
+          "safety": "Check reset times and provider data before relying on totals.",
+          "shortSummary": "Compare this week’s usage.",
+          "plainEnglish": "This strip summarizes reported use for each assistant program. Each figure belongs to the program named beside it.",
+          "whenToChange": "Check it when planning which tool to use for a long task.",
+          "optionsExplained": "Read the Claude and Codex figures separately. A zero is the amount shown for that tool this week.",
+          "watchOut": "Verify current limits and reset times with the provider before relying on the totals."
         }
       ]
     }

@@ -7,6 +7,11 @@ type Target = {
   scope: string;
   docHref: string;
   bounds: { x: number; y: number; w: number; h: number };
+  shortSummary: string;
+  plainEnglish: string;
+  whenToChange: string;
+  optionsExplained: string;
+  watchOut?: string;
   description?: string;
   registryKey?: string;
   safety?: string;
@@ -14,6 +19,12 @@ type Target = {
 };
 
 function bind(target: Target) {
+  if (
+    [target.shortSummary, target.plainEnglish, target.whenToChange, target.optionsExplained].some(
+      (text) => !text.trim(),
+    )
+  )
+    throw Error("Missing plain-language help for " + target.id);
   const { x, y, w, h } = target.bounds;
   if (x < 0 || y < 0 || w <= 0 || h <= 0 || x + w > 100 || y + h > 100)
     throw Error("Out-of-bounds control " + target.id);

@@ -10,3 +10,7 @@ Read `public/screenshots/v6.9.0/settings-atlas/hotspots.json` as JSON. The websi
 - Strip the leading `/docs/` from `docHref` for the matching local search-index citation. The website checks these citations and setting associations in `src/data/hotspots.ts`.
 
 Recheck alignment whenever a PNG changes. Preserve the original coordinate system when sharing the file with other Help clients.
+
+## Plain-language card fields
+
+The v1 file also includes additive display fields. Use `shortSummary` for collapsed rows, then `plainEnglish`, `whenToChange` and `optionsExplained` for expanded cards. Show `watchOut` only when provided. Examples describe the release screenshots. Read actual technical defaults from the matching registry entry. Clients using earlier v1 exports can fall back to the registry summary or operational description and safety note.

@@ -66,23 +66,54 @@
   outline-offset: -3px;
 }
 .title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 8px;
-  flex-wrap: wrap;
+  display: block;
   font-size: 15px;
 }
-.title code {
-  font: 12px var(--mono);
-  background: var(--raised);
+.card[data-lit="true"] .title strong {
+  color: var(--lime);
+  font-size: 17px;
+}
+.card button[aria-expanded="true"] .summary {
+  display: none;
+}
+.technical {
+  margin: 10px 0;
   color: var(--soft);
+}
+.technical summary {
+  gap: 6px;
+}
+.technical summary svg {
+  flex-shrink: 0;
+}
+.technical > summary {
+  padding: 5px 0;
+}
+.technical > summary code {
+  display: inline-block;
+  max-width: 100%;
+  background: var(--raised);
   border: var(--line);
   border-radius: 5px;
-  padding: 2px 6px;
+  color: var(--ink);
+  padding: 1px 5px;
+  margin-left: auto;
+  min-width: 0;
 }
-.card[data-lit="true"] .title code {
-  color: var(--lime);
+.block {
+  margin-bottom: 10px;
+}
+.block h4 {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.block p,
+.note {
+  color: #b8c9bd;
+}
+.note strong {
+  color: var(--tc-gold);
+  display: block;
 }
 .summary {
   display: block;

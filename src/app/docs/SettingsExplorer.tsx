@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { ChevronDown } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { type Screen, type Hotspot } from "@/data/hotspots";
 import css from "./SettingsExplorer.module.css";
@@ -20,14 +21,30 @@ function HelpCard({ target }: { target: Hotspot }) {
         : null);
   return (
     <div data-help={target.id} className={css.help}>
-      {entry && entry.title !== target.label && <strong>{entry.title}</strong>}
-      <dl>
-        <div>
-          <dt>Scope</dt>
-          <dd>{target.scope}</dd>
-        </div>
-        {entry && (
-          <>
+      <div className={css.block}>
+        <h4>What it does</h4>
+        <p>{target.plainEnglish}</p>
+      </div>
+      <div className={css.block}>
+        <h4>When to use it</h4>
+        <p>{target.whenToChange}</p>
+      </div>
+      <div className={css.block}>
+        <h4>{entry ? "Options & defaults" : "Example"}</h4>
+        <p>{target.optionsExplained}</p>
+      </div>
+      {entry && (
+        <details className={css.technical}>
+          <summary>
+            Technical details <code>{entry.key}</code>
+            <ChevronDown size={16} aria-hidden="true" />
+          </summary>
+          <strong>{entry.title}</strong>
+          <dl>
+            <div>
+              <dt>Scope</dt>
+              <dd>{target.scope}</dd>
+            </div>
             <div>
               <dt>Type</dt>
               <dd>{entry.type}</dd>
@@ -37,8 +54,10 @@ function HelpCard({ target }: { target: Hotspot }) {
               <dd>
                 {value && value.length > 60 ? (
                   <details>
-                    <summary>Show value</summary>
-                    <pre>{value}</pre>
+                    <summary>
+                      Show value <ChevronDown size={16} aria-hidden="true" />
+                    </summary>
+                    <pre tabIndex={0}>{value}</pre>
                   </details>
                 ) : (
                   <code>{value}</code>
@@ -63,12 +82,16 @@ function HelpCard({ target }: { target: Hotspot }) {
                 <dd>Required</dd>
               </div>
             )}
-          </>
-        )}
-      </dl>
-      {target.safety && <p className={css.note}>{target.safety}</p>}
+          </dl>
+        </details>
+      )}
+      {target.watchOut && (
+        <p className={css.note}>
+          <strong>Good to know</strong> {target.watchOut}
+        </p>
+      )}
       <a className="inlineLink" href={target.docHref}>
-        {entry ? "Open registry entry" : "Read the guide"} →
+        Read full guide →
       </a>
     </div>
   );
@@ -135,7 +158,14 @@ export default function SettingsExplorer({ screen, initial }: { screen: Screen; 
       }}
     >
       <div className={css.canvas}>
-        <Image src={screen.src} alt={screen.title} width={2880} height={1800} unoptimized />
+        <Image
+          src={screen.src}
+          alt={screen.title}
+          width={2880}
+          height={1800}
+          loading="eager"
+          unoptimized
+        />
         {screen.hotspots.map(({ bounds: b, label, id }, i) => (
           <button
             key={id}
@@ -161,9 +191,8 @@ export default function SettingsExplorer({ screen, initial }: { screen: Screen; 
               <button {...sync(i, false)} aria-expanded={expanded(i)}>
                 <span className={css.title}>
                   <strong>{t.label}</strong>
-                  <code>{t.registryKey ?? t.id}</code>
                 </span>
-                <span className={css.summary}>{t.entry?.summary ?? t.description}</span>
+                <span className={css.summary}>{t.shortSummary}</span>
               </button>
               {expanded(i) && <HelpCard target={t} />}
             </article>
