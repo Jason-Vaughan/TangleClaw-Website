@@ -53,7 +53,7 @@ export default function BrandPage() {
         standards for contributors, press and integrations.
       </p>
 
-      <div className="actions">
+      <div className={css.heroActions}>
         <a
           className="button primary"
           href="/brand/TangleClaw_Brand_Guidelines_v1.0.pdf"
@@ -515,7 +515,7 @@ export default function BrandPage() {
           <h2 id="motion-heading">Motion Choreography, Broadcast Specs &amp; Licensing</h2>
         </div>
 
-        <div className="pair">
+        <div className={css.ruleGrid}>
           <article className="panel">
             <small>UI Motion Tokens</small>
             <h3>Precision Telemetry Curves</h3>
