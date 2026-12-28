@@ -76,3 +76,12 @@
     max-height: 165px;
   }
 }
+.badge {
+  display: block;
+  font: 11px var(--mono);
+  margin-top: 4px;
+  color: var(--soft);
+}
+.list button[aria-selected="true"] .badge {
+  color: var(--ink);
+}

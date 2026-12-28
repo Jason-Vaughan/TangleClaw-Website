@@ -33,7 +33,8 @@
 .tour header strong {
   margin-right: auto;
 }
-.tour button[aria-pressed="true"]:not(.hotspot) {
+.tour header button[aria-pressed="true"],
+.choices button[aria-pressed="true"] {
   color: var(--lime);
   background: var(--tc-jungle);
   border-color: var(--tc-emerald);

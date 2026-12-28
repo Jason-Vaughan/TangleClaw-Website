@@ -1,0 +1,2048 @@
+{
+  "schema": "tc.help-atlas-hotspots/v1",
+  "version": "6.9.0",
+  "imageBase": "/screenshots/v6.9.0/",
+  "width": 2880,
+  "height": 1800,
+  "units": "percent",
+  "origin": "top-left",
+  "screens": [
+    {
+      "id": 9,
+      "title": "Engines & Quotas",
+      "image": "09-global-settings-engines.png",
+      "sha256": "d6fb29eb47268cf8264641d2ee4edbab6bdb29ae3c5d59310b8a41d6f3f525a8",
+      "hotspots": [
+        {
+          "id": "9-1",
+          "label": "Default engine",
+          "bounds": {
+            "x": 17.70833,
+            "y": 16.11111,
+            "w": 80.97222,
+            "h": 9
+          },
+          "docHref": "/docs/settings-registry-global#default-engine-defaultengine",
+          "scope": "global",
+          "registryKey": "defaultEngine",
+          "safety": "Check that the engine is installed."
+        },
+        {
+          "id": "9-2",
+          "label": "Default model",
+          "bounds": {
+            "x": 17.70833,
+            "y": 25.33333,
+            "w": 80.97222,
+            "h": 8.88889
+          },
+          "docHref": "/docs/settings-registry-global#default-model-defaultmodel",
+          "scope": "global",
+          "registryKey": "defaultModel"
+        },
+        {
+          "id": "9-3",
+          "label": "Reasoning effort",
+          "bounds": {
+            "x": 17.70833,
+            "y": 34.33333,
+            "w": 80.97222,
+            "h": 7.55556
+          },
+          "docHref": "/docs/settings-registry-global#default-effort-defaulteffort",
+          "scope": "global",
+          "registryKey": "defaultEffort"
+        },
+        {
+          "id": "9-4",
+          "label": "Admin Fleet Settings",
+          "bounds": {
+            "x": 17.70833,
+            "y": 42.66667,
+            "w": 80.97222,
+            "h": 10.66667
+          },
+          "docHref": "/docs/help-fleets-and-roles#admin-pm",
+          "scope": "Operator",
+          "description": "Open the separate controls for Admin-PM scope, engine and launch defaults.",
+          "safety": "Only the operator can grant fleet provisioning."
+        },
+        {
+          "id": "9-5",
+          "label": "Advisor model",
+          "bounds": {
+            "x": 17.70833,
+            "y": 54.77778,
+            "w": 80.97222,
+            "h": 14.33333
+          },
+          "docHref": "/docs/settings-registry-global#advisor-settings-advisor",
+          "scope": "global",
+          "registryKey": "advisor"
+        },
+        {
+          "id": "9-6",
+          "label": "Advisor effort",
+          "bounds": {
+            "x": 17.70833,
+            "y": 69.33333,
+            "w": 80.97222,
+            "h": 8.88889
+          },
+          "docHref": "/docs/settings-registry-global#advisor-settings-advisor",
+          "scope": "global",
+          "registryKey": "advisor"
+        },
+        {
+          "id": "9-7",
+          "label": "Save Advisor defaults",
+          "bounds": {
+            "x": 17.84722,
+            "y": 78.33333,
+            "w": 4.58333,
+            "h": 3.88889
+          },
+          "docHref": "/docs/help-advisor-and-discord#the-advisor",
+          "scope": "Operator",
+          "description": "Save the Advisor model and effort for its next launch.",
+          "safety": "The Advisor is a separate role from Admin-PM."
+        },
+        {
+          "id": "9-8",
+          "label": "Advisor Discord policy",
+          "bounds": {
+            "x": 17.70833,
+            "y": 83.77778,
+            "w": 80.97222,
+            "h": 8.11111
+          },
+          "docHref": "/docs/help-advisor-and-discord#the-advisor",
+          "scope": "Operator",
+          "description": "Check whether an advisory channel is configured.",
+          "safety": "Keep channel identifiers private."
+        },
+        {
+          "id": "9-9",
+          "label": "Search settings",
+          "bounds": {
+            "x": 10.625,
+            "y": 2.44444,
+            "w": 25.27778,
+            "h": 4.77778
+          },
+          "docHref": "/docs/help-settings#finding-a-setting",
+          "scope": "Dashboard",
+          "description": "Find a control in Global Settings by name.",
+          "safety": "Searching does not change a setting."
+        },
+        {
+          "id": "9-10",
+          "label": "Cancel",
+          "bounds": {
+            "x": 87.01389,
+            "y": 92.55556,
+            "w": 5.55556,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#global-settings",
+          "scope": "Operator",
+          "description": "Close this settings form without saving pending edits.",
+          "safety": "Separate actions already applied are not undone."
+        },
+        {
+          "id": "9-11",
+          "label": "Save",
+          "bounds": {
+            "x": 93.05556,
+            "y": 92.55556,
+            "w": 5.13889,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#global-settings",
+          "scope": "Operator",
+          "description": "Submit pending changes for this installation.",
+          "safety": "Check the scope and any permission changes before saving."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "General & Server",
+      "image": "settings-atlas/11-global-settings-general.png",
+      "sha256": "2056abb1d754fb1e32209ab87d65fedf75df9a4a65a334243decaa1b91b1fc9c",
+      "hotspots": [
+        {
+          "id": "11-1",
+          "label": "Theme",
+          "bounds": {
+            "x": 17.70833,
+            "y": 11,
+            "w": 80.97222,
+            "h": 7.66667
+          },
+          "docHref": "/docs/settings-registry-global#theme-theme",
+          "scope": "global",
+          "registryKey": "theme",
+          "uiHint": "dark · light · high-contrast"
+        },
+        {
+          "id": "11-2",
+          "label": "Peek mode",
+          "bounds": {
+            "x": 17.70833,
+            "y": 19.44444,
+            "w": 80.97222,
+            "h": 8
+          },
+          "docHref": "/docs/settings-registry-global#peek-mode-peekmode",
+          "scope": "global",
+          "registryKey": "peekMode",
+          "uiHint": "drawer · modal · alert"
+        },
+        {
+          "id": "11-3",
+          "label": "Global chime mute",
+          "bounds": {
+            "x": 17.70833,
+            "y": 28.11111,
+            "w": 80.97222,
+            "h": 7.88889
+          },
+          "docHref": "/docs/settings-registry-global#chime-muted-chimemuted",
+          "scope": "global",
+          "registryKey": "chimeMuted"
+        },
+        {
+          "id": "11-4",
+          "label": "Projects directory",
+          "bounds": {
+            "x": 17.70833,
+            "y": 39.33333,
+            "w": 80.97222,
+            "h": 7.66667
+          },
+          "docHref": "/docs/settings-registry-global#projects-directory-projectsdir",
+          "scope": "global",
+          "registryKey": "projectsDir",
+          "safety": "Avoid sharing personal folder paths."
+        },
+        {
+          "id": "11-5",
+          "label": "Port scanner",
+          "bounds": {
+            "x": 17.70833,
+            "y": 51.11111,
+            "w": 80.97222,
+            "h": 7.66667
+          },
+          "docHref": "/docs/settings-registry-global#port-scanner-portscannerenabled",
+          "scope": "global",
+          "registryKey": "portScannerEnabled"
+        },
+        {
+          "id": "11-6",
+          "label": "Scan interval",
+          "bounds": {
+            "x": 17.70833,
+            "y": 59.33333,
+            "w": 80.97222,
+            "h": 9.88889
+          },
+          "docHref": "/docs/settings-registry-global#port-scanner-interval-portscannerintervalms",
+          "scope": "global",
+          "registryKey": "portScannerIntervalMs",
+          "uiHint": "10–600 seconds in the form. Stored in milliseconds."
+        },
+        {
+          "id": "11-7",
+          "label": "Search settings",
+          "bounds": {
+            "x": 10.625,
+            "y": 2.44444,
+            "w": 25.27778,
+            "h": 4.77778
+          },
+          "docHref": "/docs/help-settings#finding-a-setting",
+          "scope": "Dashboard",
+          "description": "Find a control in Global Settings by name.",
+          "safety": "Searching does not change a setting."
+        },
+        {
+          "id": "11-8",
+          "label": "Cancel",
+          "bounds": {
+            "x": 87.01389,
+            "y": 92.55556,
+            "w": 5.55556,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#global-settings",
+          "scope": "Operator",
+          "description": "Close this settings form without saving pending edits.",
+          "safety": "Separate actions already applied are not undone."
+        },
+        {
+          "id": "11-9",
+          "label": "Save",
+          "bounds": {
+            "x": 93.05556,
+            "y": 92.55556,
+            "w": 5.13889,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#global-settings",
+          "scope": "Operator",
+          "description": "Submit pending changes for this installation.",
+          "safety": "Check the scope and any permission changes before saving."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Storage & System Health",
+      "image": "settings-atlas/12-global-settings-storage.png",
+      "sha256": "193277ad78dd160e6bc8e8d315c904420f221609b9e69c1fef990b383c9ef518",
+      "hotspots": [
+        {
+          "id": "12-1",
+          "label": "Storage warning threshold",
+          "bounds": {
+            "x": 17.70833,
+            "y": 10.66667,
+            "w": 80.97222,
+            "h": 10.44444
+          },
+          "docHref": "/docs/settings-registry-global#disk-warning-threshold-diskwarningthresholdpercent",
+          "scope": "global",
+          "registryKey": "diskWarningThresholdPercent",
+          "safety": "This sets the warning level only.",
+          "uiHint": "50–98% of disk space used."
+        },
+        {
+          "id": "12-2",
+          "label": "Search settings",
+          "bounds": {
+            "x": 10.625,
+            "y": 2.44444,
+            "w": 25.27778,
+            "h": 4.77778
+          },
+          "docHref": "/docs/help-settings#finding-a-setting",
+          "scope": "Dashboard",
+          "description": "Find a control in Global Settings by name.",
+          "safety": "Searching does not change a setting."
+        },
+        {
+          "id": "12-3",
+          "label": "Cancel",
+          "bounds": {
+            "x": 87.01389,
+            "y": 92.55556,
+            "w": 5.55556,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#global-settings",
+          "scope": "Operator",
+          "description": "Close this settings form without saving pending edits.",
+          "safety": "Separate actions already applied are not undone."
+        },
+        {
+          "id": "12-4",
+          "label": "Save",
+          "bounds": {
+            "x": 93.05556,
+            "y": 92.55556,
+            "w": 5.13889,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#global-settings",
+          "scope": "Operator",
+          "description": "Submit pending changes for this installation.",
+          "safety": "Check the scope and any permission changes before saving."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Security & Auth",
+      "image": "settings-atlas/13-global-settings-security.png",
+      "sha256": "65edc3f2829e64215c316f8cac9323733875edcee9c099fec5852580fc13d857",
+      "hotspots": [
+        {
+          "id": "13-1",
+          "label": "Service token",
+          "bounds": {
+            "x": 17.70833,
+            "y": 10.55556,
+            "w": 80.97222,
+            "h": 9.88889
+          },
+          "docHref": "/docs/settings-registry-global#service-token-gate-servicetokenenabled",
+          "scope": "global",
+          "registryKey": "serviceTokenEnabled",
+          "safety": "Keep bearer tokens private."
+        },
+        {
+          "id": "13-2",
+          "label": "Network access",
+          "bounds": {
+            "x": 17.70833,
+            "y": 23.66667,
+            "w": 80.97222,
+            "h": 9.66667
+          },
+          "docHref": "/docs/settings-registry-global#bind-all-interfaces-bindallinterfaces",
+          "scope": "global",
+          "registryKey": "bindAllInterfaces",
+          "safety": "Review authentication before allowing network access."
+        },
+        {
+          "id": "13-3",
+          "label": "Hostname advertisement",
+          "bounds": {
+            "x": 17.70833,
+            "y": 36.44444,
+            "w": 80.97222,
+            "h": 9.77778
+          },
+          "docHref": "/docs/settings-registry-global#advertise-a-tailscale-hostname-tailscalemode",
+          "scope": "global",
+          "registryKey": "tailscaleMode",
+          "safety": "Review the advertised hostname before sharing."
+        },
+        {
+          "id": "13-4",
+          "label": "Login configuration",
+          "bounds": {
+            "x": 17.70833,
+            "y": 46.66667,
+            "w": 80.97222,
+            "h": 8.44444
+          },
+          "docHref": "/docs/help-settings#login-and-operator-proof",
+          "scope": "Operator",
+          "description": "Read how account sign-in and recovery replace a shared password on this installation.",
+          "safety": "Do not share account details or recovery codes."
+        },
+        {
+          "id": "13-5",
+          "label": "Change password",
+          "bounds": {
+            "x": 17.70833,
+            "y": 55.66667,
+            "w": 80.97222,
+            "h": 25.11111
+          },
+          "docHref": "/docs/help-settings#login-and-operator-proof",
+          "scope": "Signed-in account",
+          "description": "Update the signed-in account using its current and new passwords.",
+          "safety": "Keep both passwords out of recordings."
+        },
+        {
+          "id": "13-6",
+          "label": "Sign out everywhere",
+          "bounds": {
+            "x": 17.70833,
+            "y": 81.11111,
+            "w": 80.97222,
+            "h": 6.88889
+          },
+          "docHref": "/docs/help-settings#login-and-operator-proof",
+          "scope": "Signed-in account",
+          "description": "End account sessions on other devices as well as this one.",
+          "safety": "Be ready to sign in again."
+        },
+        {
+          "id": "13-7",
+          "label": "Recovery codes",
+          "bounds": {
+            "x": 17.70833,
+            "y": 88.88889,
+            "w": 80.97222,
+            "h": 2.88889
+          },
+          "docHref": "/docs/help-settings#login-and-operator-proof",
+          "scope": "Signed-in account",
+          "description": "Locate the recovery section for the signed-in account.",
+          "safety": "Store recovery codes privately."
+        },
+        {
+          "id": "13-8",
+          "label": "Search settings",
+          "bounds": {
+            "x": 10.625,
+            "y": 2.44444,
+            "w": 25.27778,
+            "h": 4.77778
+          },
+          "docHref": "/docs/help-settings#finding-a-setting",
+          "scope": "Dashboard",
+          "description": "Find a control in Global Settings by name.",
+          "safety": "Searching does not change a setting."
+        },
+        {
+          "id": "13-9",
+          "label": "Cancel",
+          "bounds": {
+            "x": 87.01389,
+            "y": 92.55556,
+            "w": 5.55556,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#global-settings",
+          "scope": "Operator",
+          "description": "Close this settings form without saving pending edits.",
+          "safety": "Separate actions already applied are not undone."
+        },
+        {
+          "id": "13-10",
+          "label": "Save",
+          "bounds": {
+            "x": 93.05556,
+            "y": 92.55556,
+            "w": 5.13889,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#global-settings",
+          "scope": "Operator",
+          "description": "Submit pending changes for this installation.",
+          "safety": "Check the scope and any permission changes before saving."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Backups & Maintenance",
+      "image": "settings-atlas/14-global-settings-backups.png",
+      "sha256": "e8fea81d2c1ab3932a36bfce273f22d3ee3813e72c8dbe6b98db86ca8e153a8c",
+      "hotspots": [
+        {
+          "id": "14-1",
+          "label": "Commit hygiene",
+          "bounds": {
+            "x": 17.70833,
+            "y": 10.66667,
+            "w": 80.97222,
+            "h": 9.77778
+          },
+          "docHref": "/docs/settings-registry-global#strip-ai-co-author-trailers-stripaicoauthors",
+          "scope": "global",
+          "registryKey": "stripAiCoauthors"
+        },
+        {
+          "id": "14-2",
+          "label": "Restart TangleClaw",
+          "bounds": {
+            "x": 17.70833,
+            "y": 20.88889,
+            "w": 80.97222,
+            "h": 12.66667
+          },
+          "docHref": "/docs/help-settings#global-settings",
+          "scope": "Operator",
+          "description": "Request a service restart when a restart mechanism is available. The captured control is disabled.",
+          "safety": "Check active work before restarting the service."
+        },
+        {
+          "id": "14-3",
+          "label": "Search settings",
+          "bounds": {
+            "x": 10.625,
+            "y": 2.44444,
+            "w": 25.27778,
+            "h": 4.77778
+          },
+          "docHref": "/docs/help-settings#finding-a-setting",
+          "scope": "Dashboard",
+          "description": "Find a control in Global Settings by name.",
+          "safety": "Searching does not change a setting."
+        },
+        {
+          "id": "14-4",
+          "label": "Cancel",
+          "bounds": {
+            "x": 87.01389,
+            "y": 92.55556,
+            "w": 5.55556,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#global-settings",
+          "scope": "Operator",
+          "description": "Close this settings form without saving pending edits.",
+          "safety": "Separate actions already applied are not undone."
+        },
+        {
+          "id": "14-5",
+          "label": "Save",
+          "bounds": {
+            "x": 93.05556,
+            "y": 92.55556,
+            "w": 5.13889,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#global-settings",
+          "scope": "Operator",
+          "description": "Submit pending changes for this installation.",
+          "safety": "Check the scope and any permission changes before saving."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Bridge & Notifications",
+      "image": "settings-atlas/15-global-settings-bridge.png",
+      "sha256": "2c3859b6149544160e2be39f4632ce54ec95701ffb8c959a2388814a12b70c93",
+      "hotspots": [
+        {
+          "id": "15-1",
+          "label": "Enable bridge",
+          "bounds": {
+            "x": 17.77778,
+            "y": 11,
+            "w": 8.88889,
+            "h": 8
+          },
+          "docHref": "/docs/help-advisor-and-discord#the-discord-operator-bridge",
+          "scope": "Operator",
+          "description": "Connect the Discord helper to the operator bridge.",
+          "safety": "Review the allowlist and project reach first."
+        },
+        {
+          "id": "15-2",
+          "label": "Refresh bridge",
+          "bounds": {
+            "x": 26.73611,
+            "y": 14.33333,
+            "w": 5.27778,
+            "h": 4.66667
+          },
+          "docHref": "/docs/help-advisor-and-discord#the-discord-operator-bridge",
+          "scope": "Operator",
+          "description": "Refresh the displayed bridge status.",
+          "safety": "A status refresh does not grant access."
+        },
+        {
+          "id": "15-3",
+          "label": "Bridge status",
+          "bounds": {
+            "x": 17.70833,
+            "y": 19.55556,
+            "w": 80.97222,
+            "h": 12
+          },
+          "docHref": "/docs/help-advisor-and-discord#the-discord-operator-bridge",
+          "scope": "Operator",
+          "description": "Read listener, routing and pending delivery status.",
+          "safety": "A queued message does not establish delivery."
+        },
+        {
+          "id": "15-4",
+          "label": "Allowlist",
+          "bounds": {
+            "x": 17.70833,
+            "y": 32.11111,
+            "w": 80.97222,
+            "h": 10.77778
+          },
+          "docHref": "/docs/help-advisor-and-discord#the-discord-operator-bridge",
+          "scope": "Operator",
+          "description": "Specify the Discord author, server and channel that may reach the bridge.",
+          "safety": "Verify all three identifiers before applying."
+        },
+        {
+          "id": "15-5",
+          "label": "Direct messages",
+          "bounds": {
+            "x": 17.70833,
+            "y": 43.55556,
+            "w": 80.97222,
+            "h": 11.55556
+          },
+          "docHref": "/docs/help-advisor-and-discord#the-discord-operator-bridge",
+          "scope": "Operator",
+          "description": "Pin a DM channel as an additional input for the allowed author.",
+          "safety": "Enable only the intended private conversation."
+        },
+        {
+          "id": "15-6",
+          "label": "Project reach",
+          "bounds": {
+            "x": 17.70833,
+            "y": 56,
+            "w": 80.97222,
+            "h": 8.44444
+          },
+          "docHref": "/docs/help-advisor-and-discord#the-discord-operator-bridge",
+          "scope": "Operator",
+          "description": "Check which projects the operator bridge can route messages to.",
+          "safety": "Discord replies do not approve decisions."
+        },
+        {
+          "id": "15-7",
+          "label": "Take out of reach",
+          "bounds": {
+            "x": 17.70833,
+            "y": 64.77778,
+            "w": 18.75,
+            "h": 27.22222
+          },
+          "docHref": "/docs/help-advisor-and-discord#the-discord-operator-bridge",
+          "scope": "Operator",
+          "description": "Remove an individual project from the bridge’s reach.",
+          "safety": "Check the project name before changing its reach."
+        },
+        {
+          "id": "15-8",
+          "label": "Search settings",
+          "bounds": {
+            "x": 10.625,
+            "y": 2.44444,
+            "w": 25.27778,
+            "h": 4.77778
+          },
+          "docHref": "/docs/help-settings#finding-a-setting",
+          "scope": "Dashboard",
+          "description": "Find a control in Global Settings by name.",
+          "safety": "Searching does not change a setting."
+        },
+        {
+          "id": "15-9",
+          "label": "Cancel",
+          "bounds": {
+            "x": 87.01389,
+            "y": 92.55556,
+            "w": 5.55556,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#global-settings",
+          "scope": "Operator",
+          "description": "Close this settings form without saving pending edits.",
+          "safety": "Separate actions already applied are not undone."
+        },
+        {
+          "id": "15-10",
+          "label": "Save",
+          "bounds": {
+            "x": 93.05556,
+            "y": 92.55556,
+            "w": 5.13889,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#global-settings",
+          "scope": "Operator",
+          "description": "Submit pending changes for this installation.",
+          "safety": "Check the scope and any permission changes before saving."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Engine & Launch",
+      "image": "settings-atlas/16-workspace-settings-engine.png",
+      "sha256": "8d052841661bc82d3a6a2d975157183b1dca1332fb15aa55a92d9484c6d1b765",
+      "hotspots": [
+        {
+          "id": "16-1",
+          "label": "Engine",
+          "bounds": {
+            "x": 17.70833,
+            "y": 8.55556,
+            "w": 80.97222,
+            "h": 9.77778
+          },
+          "docHref": "/docs/settings-registry-project#engine-engine",
+          "scope": "project",
+          "registryKey": "engine",
+          "safety": "Changing engines can reset model, effort and launch preferences."
+        },
+        {
+          "id": "16-2",
+          "label": "Model",
+          "bounds": {
+            "x": 17.70833,
+            "y": 19.11111,
+            "w": 80.97222,
+            "h": 12
+          },
+          "docHref": "/docs/settings-registry-project#model-model",
+          "scope": "project",
+          "registryKey": "model"
+        },
+        {
+          "id": "16-3",
+          "label": "Reasoning effort",
+          "bounds": {
+            "x": 17.70833,
+            "y": 31.44444,
+            "w": 80.97222,
+            "h": 10.11111
+          },
+          "docHref": "/docs/settings-registry-project#reasoning-effort-effort",
+          "scope": "project",
+          "registryKey": "effort"
+        },
+        {
+          "id": "16-4",
+          "label": "Default launch mode",
+          "bounds": {
+            "x": 17.70833,
+            "y": 42.11111,
+            "w": 80.97222,
+            "h": 10
+          },
+          "docHref": "/docs/settings-registry-project#default-launch-mode-defaultlaunchmode",
+          "scope": "project",
+          "registryKey": "defaultLaunchMode",
+          "safety": "Review whether the mode asks for approval."
+        },
+        {
+          "id": "16-5",
+          "label": "Launch mode picker",
+          "bounds": {
+            "x": 17.70833,
+            "y": 52.66667,
+            "w": 80.97222,
+            "h": 7.33333
+          },
+          "docHref": "/docs/settings-registry-project#show-the-launch-mode-picker-showlaunchmodepicker",
+          "scope": "project",
+          "registryKey": "showLaunchModePicker"
+        },
+        {
+          "id": "16-6",
+          "label": "Silent prime",
+          "bounds": {
+            "x": 17.70833,
+            "y": 60.88889,
+            "w": 26.66667,
+            "h": 11.66667
+          },
+          "docHref": "/docs/settings-registry-project#silent-prime-silentprime",
+          "scope": "project",
+          "registryKey": "silentPrime"
+        },
+        {
+          "id": "16-7",
+          "label": "Medusa session communications",
+          "bounds": {
+            "x": 45,
+            "y": 60.88889,
+            "w": 26.66667,
+            "h": 11.66667
+          },
+          "docHref": "/docs/settings-registry-project#join-the-switchboard-medusaenabled",
+          "scope": "project",
+          "registryKey": "medusaEnabled"
+        },
+        {
+          "id": "16-8",
+          "label": "Auto-wake",
+          "bounds": {
+            "x": 72.29167,
+            "y": 60.88889,
+            "w": 26.38889,
+            "h": 11.66667
+          },
+          "docHref": "/docs/settings-registry-project#wake-on-messages-medusawake",
+          "scope": "project",
+          "registryKey": "medusaWake",
+          "safety": "Waking an idle session can consume tokens."
+        },
+        {
+          "id": "16-9",
+          "label": "Folder trust",
+          "bounds": {
+            "x": 17.70833,
+            "y": 73.66667,
+            "w": 26.66667,
+            "h": 18.44444
+          },
+          "docHref": "/docs/settings-registry-project#accept-folder-trust-acceptfoldertrust",
+          "scope": "project",
+          "registryKey": "acceptFolderTrust",
+          "safety": "Only the operator should enable automatic trust for a reviewed repository."
+        },
+        {
+          "id": "16-10",
+          "label": "Cancel",
+          "bounds": {
+            "x": 83.95833,
+            "y": 92.55556,
+            "w": 5.34722,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Operator",
+          "description": "Close this settings form without saving pending edits.",
+          "safety": "Separate actions already applied are not undone."
+        },
+        {
+          "id": "16-11",
+          "label": "Save Properties",
+          "bounds": {
+            "x": 89.72222,
+            "y": 92.55556,
+            "w": 8.95833,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Operator",
+          "description": "Submit pending changes for the selected project.",
+          "safety": "Check the scope and any permission changes before saving."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Fleet & Authority",
+      "image": "settings-atlas/17-workspace-settings-fleet.png",
+      "sha256": "bfc512c7828821653b0d5a2a66d09a9ac6fbeb1b146f6b841883f3bc5cba60f1",
+      "hotspots": [
+        {
+          "id": "17-1",
+          "label": "Role & authority",
+          "bounds": {
+            "x": 17.70833,
+            "y": 8.66667,
+            "w": 80.97222,
+            "h": 4.88889
+          },
+          "docHref": "/docs/help-fleets-and-roles#fleet-coordinators",
+          "scope": "Project",
+          "description": "Read the current role and switchboard status.",
+          "safety": "Messaging access alone grants no provisioning authority."
+        },
+        {
+          "id": "17-2",
+          "label": "Fleet membership",
+          "bounds": {
+            "x": 17.70833,
+            "y": 13.88889,
+            "w": 80.97222,
+            "h": 11.22222
+          },
+          "docHref": "/docs/help-fleets-and-roles#fleet-coordinators",
+          "scope": "Operator",
+          "description": "Inspect the seat’s fleets and open Fleet Settings for decision succession and failover.",
+          "safety": "Confirm the fleet before editing its policy."
+        },
+        {
+          "id": "17-3",
+          "label": "Sibling authority",
+          "bounds": {
+            "x": 17.70833,
+            "y": 26.11111,
+            "w": 80.97222,
+            "h": 6.55556
+          },
+          "docHref": "/docs/help-fleets-and-roles#fleet-coordinators",
+          "scope": "Fleet",
+          "description": "Read how a verified coordinator governs sibling seats.",
+          "safety": "Verification and governed policy determine authority."
+        },
+        {
+          "id": "17-4",
+          "label": "Fleet Coordinator / Decider",
+          "bounds": {
+            "x": 17.70833,
+            "y": 33.33333,
+            "w": 80.97222,
+            "h": 7.66667
+          },
+          "docHref": "/docs/settings-registry-project#fleet-coordinator-decider-fleetcoordinator",
+          "scope": "project",
+          "registryKey": "fleetCoordinator",
+          "safety": "Requires a signed-in operator."
+        },
+        {
+          "id": "17-5",
+          "label": "Cancel",
+          "bounds": {
+            "x": 83.95833,
+            "y": 92.55556,
+            "w": 5.34722,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Operator",
+          "description": "Close this settings form without saving pending edits.",
+          "safety": "Separate actions already applied are not undone."
+        },
+        {
+          "id": "17-6",
+          "label": "Save Properties",
+          "bounds": {
+            "x": 89.72222,
+            "y": 92.55556,
+            "w": 8.95833,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Operator",
+          "description": "Submit pending changes for the selected project.",
+          "safety": "Check the scope and any permission changes before saving."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Rules & Wrap",
+      "image": "settings-atlas/18-workspace-settings-rules.png",
+      "sha256": "4ab485e30a99b2b8bb05aedaebcad7e1589e2920e2d7fab3ee4e32bec7ef4e89",
+      "hotspots": [
+        {
+          "id": "18-1",
+          "label": "Inherited global rules",
+          "bounds": {
+            "x": 17.70833,
+            "y": 9.11111,
+            "w": 80.97222,
+            "h": 6.22222
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Installation",
+          "description": "Review instructions shared by all projects.",
+          "safety": "Edits to global rules affect other projects."
+        },
+        {
+          "id": "18-2",
+          "label": "Inherited fleet rules",
+          "bounds": {
+            "x": 17.70833,
+            "y": 15.88889,
+            "w": 80.97222,
+            "h": 7.11111
+          },
+          "docHref": "/docs/help-fleets-and-roles#fleet-coordinators",
+          "scope": "Fleet",
+          "description": "Review fleet instructions inherited by this seat.",
+          "safety": "Changes in Fleet Settings can affect sibling seats."
+        },
+        {
+          "id": "18-3",
+          "label": "Wrap summary sections",
+          "bounds": {
+            "x": 17.70833,
+            "y": 27.88889,
+            "w": 80.97222,
+            "h": 14.66667
+          },
+          "docHref": "/docs/settings-registry-project#wrap-summary-sections-wrapsections",
+          "scope": "project",
+          "registryKey": "wrapSections",
+          "safety": "Next action is required."
+        },
+        {
+          "id": "18-4",
+          "label": "Startup rules",
+          "bounds": {
+            "x": 17.70833,
+            "y": 44.55556,
+            "w": 40,
+            "h": 47.44444
+          },
+          "docHref": "/docs/settings-registry-project#project-rules-rules",
+          "scope": "project",
+          "registryKey": "rules",
+          "safety": "Review proposed instructions before approving them."
+        },
+        {
+          "id": "18-5",
+          "label": "Wrap rules",
+          "bounds": {
+            "x": 58.54167,
+            "y": 44.55556,
+            "w": 40.13889,
+            "h": 13.44444
+          },
+          "docHref": "/docs/settings-registry-project#project-rules-rules",
+          "scope": "project",
+          "registryKey": "rules",
+          "safety": "Review the effect on future handoffs before retiring a rule."
+        },
+        {
+          "id": "18-6",
+          "label": "Add a wrap rule",
+          "bounds": {
+            "x": 58.54167,
+            "y": 58.33333,
+            "w": 40.13889,
+            "h": 10
+          },
+          "docHref": "/docs/help-continuity#wrapping-a-session",
+          "scope": "Project",
+          "description": "Enter an instruction to use when wrapping the project.",
+          "safety": "Exclude private information and review the scope."
+        },
+        {
+          "id": "18-7",
+          "label": "Cancel",
+          "bounds": {
+            "x": 83.95833,
+            "y": 92.55556,
+            "w": 5.34722,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Operator",
+          "description": "Close this settings form without saving pending edits.",
+          "safety": "Separate actions already applied are not undone."
+        },
+        {
+          "id": "18-8",
+          "label": "Save Properties",
+          "bounds": {
+            "x": 89.72222,
+            "y": 92.55556,
+            "w": 8.95833,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Operator",
+          "description": "Submit pending changes for the selected project.",
+          "safety": "Check the scope and any permission changes before saving."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "title": "Advanced",
+      "image": "settings-atlas/19-workspace-settings-advanced.png",
+      "sha256": "8c65022dc8a1ad018eb0cc5170b34f44c152d7ea90b5d24fc2fc4502fbf8a253",
+      "hotspots": [
+        {
+          "id": "19-1",
+          "label": "Project name",
+          "bounds": {
+            "x": 17.70833,
+            "y": 8.44444,
+            "w": 80.97222,
+            "h": 9.77778
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Project",
+          "description": "Identify the selected project. Renaming is unavailable during an active session.",
+          "safety": "Confirm the intended project before renaming."
+        },
+        {
+          "id": "19-2",
+          "label": "Workspace path",
+          "bounds": {
+            "x": 17.70833,
+            "y": 19.11111,
+            "w": 80.97222,
+            "h": 6.55556
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Project",
+          "description": "Check the folder and Git status for this workspace.",
+          "safety": "Keep local paths out of public screenshots."
+        },
+        {
+          "id": "19-3",
+          "label": "Tags",
+          "bounds": {
+            "x": 17.70833,
+            "y": 26.11111,
+            "w": 80.97222,
+            "h": 7.66667
+          },
+          "docHref": "/docs/settings-registry-project#tags-tags",
+          "scope": "project",
+          "registryKey": "tags"
+        },
+        {
+          "id": "19-4",
+          "label": "Version file path",
+          "bounds": {
+            "x": 17.70833,
+            "y": 34.55556,
+            "w": 80.97222,
+            "h": 11.66667
+          },
+          "docHref": "/docs/settings-registry-project#version-file-path-versionfilepath",
+          "scope": "project",
+          "registryKey": "versionFilePath"
+        },
+        {
+          "id": "19-5",
+          "label": "Feature Index",
+          "bounds": {
+            "x": 17.70833,
+            "y": 46.77778,
+            "w": 26.66667,
+            "h": 13.55556
+          },
+          "docHref": "/docs/settings-registry-project#maintain-featuresmd-featureindexenabled",
+          "scope": "project",
+          "registryKey": "featureIndexEnabled"
+        },
+        {
+          "id": "19-6",
+          "label": "Project Map",
+          "bounds": {
+            "x": 45,
+            "y": 46.77778,
+            "w": 26.66667,
+            "h": 13.55556
+          },
+          "docHref": "/docs/settings-registry-project#maintain-project-mapmd-projectmapenabled",
+          "scope": "project",
+          "registryKey": "projectMapEnabled"
+        },
+        {
+          "id": "19-7",
+          "label": "Eval Audit",
+          "bounds": {
+            "x": 72.29167,
+            "y": 46.77778,
+            "w": 26.38889,
+            "h": 13.55556
+          },
+          "docHref": "/docs/settings-registry-project#eval-audit-mode-evalauditmode",
+          "scope": "project",
+          "registryKey": "evalAuditMode",
+          "safety": "Check the supported engine and evaluation costs."
+        },
+        {
+          "id": "19-8",
+          "label": "Sub-agent parallelization",
+          "bounds": {
+            "x": 17.70833,
+            "y": 61.22222,
+            "w": 26.66667,
+            "h": 12.11111
+          },
+          "docHref": "/docs/settings-registry-project#allow-sub-agents-subagentparallelizationenabled",
+          "scope": "project",
+          "registryKey": "subagentParallelizationEnabled"
+        },
+        {
+          "id": "19-9",
+          "label": "Provenance line",
+          "bounds": {
+            "x": 45,
+            "y": 61.22222,
+            "w": 26.66667,
+            "h": 30.55556
+          },
+          "docHref": "/docs/settings-registry-project#provenance-watermark-provenancewatermark",
+          "scope": "project",
+          "registryKey": "provenanceWatermark"
+        },
+        {
+          "id": "19-10",
+          "label": "Cancel",
+          "bounds": {
+            "x": 83.95833,
+            "y": 92.55556,
+            "w": 5.34722,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Operator",
+          "description": "Close this settings form without saving pending edits.",
+          "safety": "Separate actions already applied are not undone."
+        },
+        {
+          "id": "19-11",
+          "label": "Save Properties",
+          "bounds": {
+            "x": 89.72222,
+            "y": 92.55556,
+            "w": 8.95833,
+            "h": 5.22222
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Operator",
+          "description": "Submit pending changes for the selected project.",
+          "safety": "Check the scope and any permission changes before saving."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "title": "PortHub Ports & Leases",
+      "image": "settings-atlas/20-panel-ports-and-leases.png",
+      "sha256": "84d9c695f318f7bf4a23ce32bf26ef933fcaffeeee480e85169d72b6cb09b11e",
+      "hotspots": [
+        {
+          "id": "20-1",
+          "label": "Service leases",
+          "bounds": {
+            "x": 0.83333,
+            "y": 8.66667,
+            "w": 98.33333,
+            "h": 10.88889
+          },
+          "docHref": "/docs/help-troubleshooting#port-conflicts",
+          "scope": "PortHub",
+          "description": "Read the terminal and server ports reserved by TangleClaw.",
+          "safety": "Do not reuse a port while its lease is active."
+        },
+        {
+          "id": "20-2",
+          "label": "UI lease",
+          "bounds": {
+            "x": 0.83333,
+            "y": 21,
+            "w": 98.33333,
+            "h": 7.55556
+          },
+          "docHref": "/docs/help-troubleshooting#port-conflicts",
+          "scope": "PortHub",
+          "description": "Inspect the project, port and lease duration. This example has a permanent lease.",
+          "safety": "The project file’s ports placeholder is not the lease record."
+        },
+        {
+          "id": "20-3",
+          "label": "API lease",
+          "bounds": {
+            "x": 0.83333,
+            "y": 29.77778,
+            "w": 98.33333,
+            "h": 7.55556
+          },
+          "docHref": "/docs/help-troubleshooting#port-conflicts",
+          "scope": "PortHub",
+          "description": "Inspect the project, port and lease duration. This example has a permanent lease.",
+          "safety": "The project file’s ports placeholder is not the lease record."
+        },
+        {
+          "id": "20-4",
+          "label": "QA lease",
+          "bounds": {
+            "x": 0.83333,
+            "y": 38.55556,
+            "w": 98.33333,
+            "h": 7.55556
+          },
+          "docHref": "/docs/help-troubleshooting#port-conflicts",
+          "scope": "PortHub",
+          "description": "Inspect the project, port and lease duration. TTL marks a time-limited lease.",
+          "safety": "The project file’s ports placeholder is not the lease record."
+        },
+        {
+          "id": "20-5",
+          "label": "Active sessions",
+          "bounds": {
+            "x": 0.83333,
+            "y": 50.22222,
+            "w": 8.05556,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-fleets-and-roles#workload-receipts-and-nudges",
+          "scope": "Dashboard",
+          "description": "Read the number of active sessions in the dashboard.",
+          "safety": "A session can be active while waiting for work."
+        },
+        {
+          "id": "20-6",
+          "label": "Engine filter",
+          "bounds": {
+            "x": 9.30556,
+            "y": 48.44444,
+            "w": 9.93056,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-engines#choosing-an-engine-per-project",
+          "scope": "Dashboard",
+          "description": "Limit the project list to one engine.",
+          "safety": "Filtering the list does not switch project engines."
+        },
+        {
+          "id": "20-7",
+          "label": "Project filter",
+          "bounds": {
+            "x": 9.30556,
+            "y": 52.22222,
+            "w": 13.54167,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
+          "scope": "Dashboard",
+          "description": "Narrow the visible projects with the filter field.",
+          "safety": "Hidden rows can still have running sessions."
+        },
+        {
+          "id": "20-8",
+          "label": "New project",
+          "bounds": {
+            "x": 94.23611,
+            "y": 50.22222,
+            "w": 4.86111,
+            "h": 4
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Operator",
+          "description": "Start a new project from the dashboard.",
+          "safety": "Check the workspace and engine before launching."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "title": "Fleet & Project Groups",
+      "image": "settings-atlas/21-panel-groups.png",
+      "sha256": "be8883a15ea363cfc78408ac783bc4b37135ae6de92fe2d449c2b3e19fe14ff6",
+      "hotspots": [
+        {
+          "id": "21-1",
+          "label": "New group",
+          "bounds": {
+            "x": 92.08333,
+            "y": 8.22222,
+            "w": 7.08333,
+            "h": 4.33333
+          },
+          "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
+          "scope": "Operator",
+          "description": "Create a group for projects that share documents.",
+          "safety": "Review membership before sharing material."
+        },
+        {
+          "id": "21-2",
+          "label": "Acme group",
+          "bounds": {
+            "x": 0.83333,
+            "y": 13.55556,
+            "w": 98.33333,
+            "h": 4.77778
+          },
+          "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
+          "scope": "Group",
+          "description": "Expand Acme-Shared to inspect its five projects and two documents.",
+          "safety": "Check membership before editing shared documents."
+        },
+        {
+          "id": "21-3",
+          "label": "Atlas group",
+          "bounds": {
+            "x": 0.83333,
+            "y": 18.88889,
+            "w": 98.33333,
+            "h": 4.77778
+          },
+          "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
+          "scope": "Group",
+          "description": "Expand Atlas-Core to inspect its two projects and one document.",
+          "safety": "Only share information intended for the group."
+        },
+        {
+          "id": "21-4",
+          "label": "Active sessions",
+          "bounds": {
+            "x": 0.83333,
+            "y": 27.77778,
+            "w": 8.05556,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-fleets-and-roles#workload-receipts-and-nudges",
+          "scope": "Dashboard",
+          "description": "Read the number of active sessions in the dashboard.",
+          "safety": "A session can be active while waiting for work."
+        },
+        {
+          "id": "21-5",
+          "label": "Engine filter",
+          "bounds": {
+            "x": 9.30556,
+            "y": 26,
+            "w": 9.93056,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-engines#choosing-an-engine-per-project",
+          "scope": "Dashboard",
+          "description": "Limit the project list to one engine.",
+          "safety": "Filtering the list does not switch project engines."
+        },
+        {
+          "id": "21-6",
+          "label": "Project filter",
+          "bounds": {
+            "x": 9.30556,
+            "y": 29.77778,
+            "w": 13.54167,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
+          "scope": "Dashboard",
+          "description": "Narrow the visible projects with the filter field.",
+          "safety": "Hidden rows can still have running sessions."
+        },
+        {
+          "id": "21-7",
+          "label": "New project",
+          "bounds": {
+            "x": 94.23611,
+            "y": 27.77778,
+            "w": 4.86111,
+            "h": 4
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Operator",
+          "description": "Start a new project from the dashboard.",
+          "safety": "Check the workspace and engine before launching."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Global Rules",
+      "image": "settings-atlas/22-panel-rules.png",
+      "sha256": "c18b345dfebc60c97ddd5bc0ac415b15cc6044d6a39226a66cd3c0b21eca72f4",
+      "hotspots": [
+        {
+          "id": "22-1",
+          "label": "Global rules",
+          "bounds": {
+            "x": 0.83333,
+            "y": 8,
+            "w": 98.33333,
+            "h": 24.33333
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Installation",
+          "description": "Review the instructions that apply across projects and engines.",
+          "safety": "Keep project-specific instructions in the project."
+        },
+        {
+          "id": "22-2",
+          "label": "Save global rules",
+          "bounds": {
+            "x": 95,
+            "y": 33.33333,
+            "w": 4.09722,
+            "h": 4.77778
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Installation",
+          "description": "Save the shared instructions.",
+          "safety": "Review the impact on every project first."
+        },
+        {
+          "id": "22-3",
+          "label": "Startup prompt",
+          "bounds": {
+            "x": 0.83333,
+            "y": 40.77778,
+            "w": 98.33333,
+            "h": 14.33333
+          },
+          "docHref": "/docs/help-continuity#launch-primes-and-handoffs",
+          "scope": "Installation",
+          "description": "Read the versioned prompt sent at launch to engines supporting the startup instruction.",
+          "safety": "Use only instructions appropriate for the selected projects."
+        },
+        {
+          "id": "22-4",
+          "label": "Eligible projects",
+          "bounds": {
+            "x": 1.31944,
+            "y": 55.66667,
+            "w": 97.36111,
+            "h": 6.77778
+          },
+          "docHref": "/docs/help-continuity#launch-primes-and-handoffs",
+          "scope": "Operator",
+          "description": "Select projects whose sessions may run the startup prompt.",
+          "safety": "Check each selected project before saving."
+        },
+        {
+          "id": "22-5",
+          "label": "Save startup prompt",
+          "bounds": {
+            "x": 89.09722,
+            "y": 63.33333,
+            "w": 10,
+            "h": 4.33333
+          },
+          "docHref": "/docs/help-continuity#launch-primes-and-handoffs",
+          "scope": "Operator",
+          "description": "Save the launch prompt and its project selection.",
+          "safety": "Verify the prompt and scope together."
+        },
+        {
+          "id": "22-6",
+          "label": "Active sessions",
+          "bounds": {
+            "x": 0.83333,
+            "y": 71.66667,
+            "w": 8.05556,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-fleets-and-roles#workload-receipts-and-nudges",
+          "scope": "Dashboard",
+          "description": "Read the number of active sessions in the dashboard.",
+          "safety": "A session can be active while waiting for work."
+        },
+        {
+          "id": "22-7",
+          "label": "Engine filter",
+          "bounds": {
+            "x": 9.30556,
+            "y": 69.88889,
+            "w": 9.93056,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-engines#choosing-an-engine-per-project",
+          "scope": "Dashboard",
+          "description": "Limit the project list to one engine.",
+          "safety": "Filtering the list does not switch project engines."
+        },
+        {
+          "id": "22-8",
+          "label": "Project filter",
+          "bounds": {
+            "x": 9.30556,
+            "y": 73.66667,
+            "w": 13.54167,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
+          "scope": "Dashboard",
+          "description": "Narrow the visible projects with the filter field.",
+          "safety": "Hidden rows can still have running sessions."
+        },
+        {
+          "id": "22-9",
+          "label": "New project",
+          "bounds": {
+            "x": 94.23611,
+            "y": 71.66667,
+            "w": 4.86111,
+            "h": 4
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Operator",
+          "description": "Start a new project from the dashboard.",
+          "safety": "Check the workspace and engine before launching."
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "title": "Usage & Quotas",
+      "image": "settings-atlas/23-panel-usage-quotas.png",
+      "sha256": "97dfe79514c465679a7df0fb6b22da87f5f9345155bc073187e7de680859b1a2",
+      "hotspots": [
+        {
+          "id": "23-1",
+          "label": "Local usage",
+          "bounds": {
+            "x": 39.16667,
+            "y": 8,
+            "w": 22.08333,
+            "h": 4
+          },
+          "docHref": "/docs/help-models-and-quota#usage-windows",
+          "scope": "Dashboard",
+          "description": "Check whether local transcript usage has been parsed.",
+          "safety": "Missing usage data does not establish zero consumption."
+        },
+        {
+          "id": "23-2",
+          "label": "Quota reset and conservation",
+          "bounds": {
+            "x": 0.83333,
+            "y": 12.44444,
+            "w": 60.13889,
+            "h": 4
+          },
+          "docHref": "/docs/help-models-and-quota#usage-windows",
+          "scope": "Dashboard",
+          "description": "Inspect the weekly reset countdown and recommendations for conserving usage.",
+          "safety": "Recommendations reflect the captured window, not your current quota."
+        },
+        {
+          "id": "23-3",
+          "label": "Active sessions",
+          "bounds": {
+            "x": 0.83333,
+            "y": 18.66667,
+            "w": 8.05556,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-fleets-and-roles#workload-receipts-and-nudges",
+          "scope": "Dashboard",
+          "description": "Read the number of active sessions in the dashboard.",
+          "safety": "A session can be active while waiting for work."
+        },
+        {
+          "id": "23-4",
+          "label": "Engine filter",
+          "bounds": {
+            "x": 9.30556,
+            "y": 16.88889,
+            "w": 9.93056,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-engines#choosing-an-engine-per-project",
+          "scope": "Dashboard",
+          "description": "Limit the project list to one engine.",
+          "safety": "Filtering the list does not switch project engines."
+        },
+        {
+          "id": "23-5",
+          "label": "Project filter",
+          "bounds": {
+            "x": 9.30556,
+            "y": 20.66667,
+            "w": 13.54167,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
+          "scope": "Dashboard",
+          "description": "Narrow the visible projects with the filter field.",
+          "safety": "Hidden rows can still have running sessions."
+        },
+        {
+          "id": "23-6",
+          "label": "New project",
+          "bounds": {
+            "x": 94.23611,
+            "y": 18.66667,
+            "w": 4.86111,
+            "h": 4
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Operator",
+          "description": "Start a new project from the dashboard.",
+          "safety": "Check the workspace and engine before launching."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "title": "Eval Audit",
+      "image": "settings-atlas/24-panel-audit-log.png",
+      "sha256": "5a10eee4004b65b5b32cf8f598da849d40cc06fa8efe1e10bf3589fdf8165099",
+      "hotspots": [
+        {
+          "id": "24-1",
+          "label": "Eval Audit",
+          "bounds": {
+            "x": 1.66667,
+            "y": 8.66667,
+            "w": 43.125,
+            "h": 8.66667
+          },
+          "docHref": "/docs/settings-registry-project#eval-audit-mode-evalauditmode",
+          "scope": "project",
+          "registryKey": "evalAuditMode",
+          "safety": "Evaluation may incur model costs. Check sampling and retention before enabling."
+        },
+        {
+          "id": "24-2",
+          "label": "Evaluation settings",
+          "bounds": {
+            "x": 45.20833,
+            "y": 10.44444,
+            "w": 5.83333,
+            "h": 5.44444
+          },
+          "docHref": "/docs/help-models-and-quota#eval-audit-mode-and-its-cost",
+          "scope": "Project",
+          "description": "Find Eval Audit in the selected project’s Advanced settings.",
+          "safety": "Check what the session-quality judge records."
+        },
+        {
+          "id": "24-3",
+          "label": "Engine eligibility",
+          "bounds": {
+            "x": 51.11111,
+            "y": 10.44444,
+            "w": 47.15278,
+            "h": 5.55556
+          },
+          "docHref": "/docs/help-models-and-quota#eval-audit-mode-and-its-cost",
+          "scope": "Project",
+          "description": "Read which session connections provide exchange data to the judge.",
+          "safety": "An enabled toggle does not guarantee a score for every engine."
+        },
+        {
+          "id": "24-4",
+          "label": "Active sessions",
+          "bounds": {
+            "x": 0.83333,
+            "y": 21.88889,
+            "w": 8.05556,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-fleets-and-roles#workload-receipts-and-nudges",
+          "scope": "Dashboard",
+          "description": "Read the number of active sessions in the dashboard.",
+          "safety": "A session can be active while waiting for work."
+        },
+        {
+          "id": "24-5",
+          "label": "Engine filter",
+          "bounds": {
+            "x": 9.30556,
+            "y": 20.11111,
+            "w": 9.93056,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-engines#choosing-an-engine-per-project",
+          "scope": "Dashboard",
+          "description": "Limit the project list to one engine.",
+          "safety": "Filtering the list does not switch project engines."
+        },
+        {
+          "id": "24-6",
+          "label": "Project filter",
+          "bounds": {
+            "x": 9.30556,
+            "y": 23.88889,
+            "w": 13.54167,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
+          "scope": "Dashboard",
+          "description": "Narrow the visible projects with the filter field.",
+          "safety": "Hidden rows can still have running sessions."
+        },
+        {
+          "id": "24-7",
+          "label": "New project",
+          "bounds": {
+            "x": 94.23611,
+            "y": 21.88889,
+            "w": 4.86111,
+            "h": 4
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Operator",
+          "description": "Start a new project from the dashboard.",
+          "safety": "Check the workspace and engine before launching."
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "title": "Fleet Recovery",
+      "image": "settings-atlas/25-panel-fleet-recovery.png",
+      "sha256": "2e554bf4ee13890a63b871a4411faaa1e1512484fa9b9db54101798b06453f29",
+      "hotspots": [
+        {
+          "id": "25-1",
+          "label": "Recovery queue",
+          "bounds": {
+            "x": 0.83333,
+            "y": 8.22222,
+            "w": 41.52778,
+            "h": 5.11111
+          },
+          "docHref": "/docs/help-continuity#recovering-a-held-launch",
+          "scope": "Operator",
+          "description": "Check which active launches are waiting on an operator.",
+          "safety": "Resolve the reason for the hold before retrying."
+        },
+        {
+          "id": "25-2",
+          "label": "Refresh recovery status",
+          "bounds": {
+            "x": 0.90278,
+            "y": 13.66667,
+            "w": 5.41667,
+            "h": 4
+          },
+          "docHref": "/docs/help-continuity#recovering-a-held-launch",
+          "scope": "Operator",
+          "description": "Request an updated list of held launches.",
+          "safety": "Refreshing the list does not clear a hold."
+        },
+        {
+          "id": "25-3",
+          "label": "Active sessions",
+          "bounds": {
+            "x": 0.83333,
+            "y": 21.55556,
+            "w": 8.05556,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-fleets-and-roles#workload-receipts-and-nudges",
+          "scope": "Dashboard",
+          "description": "Read the number of active sessions in the dashboard.",
+          "safety": "A session can be active while waiting for work."
+        },
+        {
+          "id": "25-4",
+          "label": "Engine filter",
+          "bounds": {
+            "x": 9.30556,
+            "y": 19.77778,
+            "w": 9.93056,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-engines#choosing-an-engine-per-project",
+          "scope": "Dashboard",
+          "description": "Limit the project list to one engine.",
+          "safety": "Filtering the list does not switch project engines."
+        },
+        {
+          "id": "25-5",
+          "label": "Project filter",
+          "bounds": {
+            "x": 9.30556,
+            "y": 23.55556,
+            "w": 13.54167,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-fleets-and-roles#groups-and-shared-documents",
+          "scope": "Dashboard",
+          "description": "Narrow the visible projects with the filter field.",
+          "safety": "Hidden rows can still have running sessions."
+        },
+        {
+          "id": "25-6",
+          "label": "New project",
+          "bounds": {
+            "x": 94.23611,
+            "y": 21.55556,
+            "w": 4.86111,
+            "h": 4
+          },
+          "docHref": "/docs/help-settings#project-settings",
+          "scope": "Operator",
+          "description": "Start a new project from the dashboard.",
+          "safety": "Check the workspace and engine before launching."
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "title": "Platform (Medusa v2, Providers & Sandboxing)",
+      "image": "settings-atlas/26-v6-settings-platform.png",
+      "sha256": "143da1ba5d6209b0da07ffe79590da8dc5501e8c391c5eb01ce163dff51788a0",
+      "hotspots": [
+        {
+          "id": "26-1",
+          "label": "Tokens and quota",
+          "bounds": {
+            "x": 0.90278,
+            "y": 3.77778,
+            "w": 12.91667,
+            "h": 5
+          },
+          "docHref": "/docs/help-models-and-quota#usage-windows",
+          "scope": "Dashboard",
+          "description": "Inspect token use and the current quota window.",
+          "safety": "Missing figures do not guarantee available capacity."
+        },
+        {
+          "id": "26-2",
+          "label": "Context",
+          "bounds": {
+            "x": 14.09722,
+            "y": 3.77778,
+            "w": 4.79167,
+            "h": 5
+          },
+          "docHref": "/docs/help-continuity#chunk-boundaries",
+          "scope": "Session",
+          "description": "Check session context before choosing a handoff point.",
+          "safety": "Preserve the next action before rotating sessions."
+        },
+        {
+          "id": "26-3",
+          "label": "Medusa status",
+          "bounds": {
+            "x": 19.23611,
+            "y": 3.77778,
+            "w": 4.93056,
+            "h": 5
+          },
+          "docHref": "/docs/help-advisor-and-discord#switchboard-messages",
+          "scope": "Dashboard",
+          "description": "Inspect the switchboard activity summary.",
+          "safety": "A status summary does not confirm a reply."
+        },
+        {
+          "id": "26-4",
+          "label": "Provider adapters",
+          "bounds": {
+            "x": 0.69444,
+            "y": 25.66667,
+            "w": 40.97222,
+            "h": 13.77778
+          },
+          "docHref": "/docs/help-settings#global-settings",
+          "scope": "Platform",
+          "description": "Compare the actions reported by each installed provider adapter.",
+          "safety": "A supported action still requires permission."
+        },
+        {
+          "id": "26-5",
+          "label": "Medusa v2",
+          "bounds": {
+            "x": 0.69444,
+            "y": 39.77778,
+            "w": 12.91667,
+            "h": 20.44444
+          },
+          "docHref": "/docs/help-advisor-and-discord#switchboard-messages",
+          "scope": "Platform",
+          "description": "Read wire format, message count, pending wakes and snapshot status.",
+          "safety": "Message counts do not establish that an exchange is closed."
+        },
+        {
+          "id": "26-6",
+          "label": "Host sandboxing",
+          "bounds": {
+            "x": 0.69444,
+            "y": 60.55556,
+            "w": 22.22222,
+            "h": 20
+          },
+          "docHref": "/docs/help-settings#secrets-and-internal-values",
+          "scope": "Host",
+          "description": "Read isolation modes, runtime availability and the default plan.",
+          "safety": "A listed mode may be unavailable on this host."
+        },
+        {
+          "id": "26-7",
+          "label": "What-if simulation",
+          "bounds": {
+            "x": 0.83333,
+            "y": 80.77778,
+            "w": 16.38889,
+            "h": 3.55556
+          },
+          "docHref": "/docs/help-settings#global-settings",
+          "scope": "Host",
+          "description": "Preview a sample sandboxing plan.",
+          "safety": "A simulation is not evidence of active isolation."
+        },
+        {
+          "id": "26-8",
+          "label": "Fleet status",
+          "bounds": {
+            "x": 0.83333,
+            "y": 96.44444,
+            "w": 46.18056,
+            "h": 3.44444
+          },
+          "docHref": "/docs/help-troubleshooting#troubleshooting",
+          "scope": "Dashboard",
+          "description": "Check terminal health and active session and resource indicators.",
+          "safety": "Investigate degraded health before starting work."
+        },
+        {
+          "id": "26-9",
+          "label": "Weekly usage",
+          "bounds": {
+            "x": 51.25,
+            "y": 96.44444,
+            "w": 39.44444,
+            "h": 3.44444
+          },
+          "docHref": "/docs/help-models-and-quota#usage-windows",
+          "scope": "Dashboard",
+          "description": "Compare the displayed engine usage summaries.",
+          "safety": "Check reset times and provider data before relying on totals."
+        }
+      ]
+    }
+  ]
+}

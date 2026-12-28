@@ -1,3 +1,4 @@
+import { screens } from "./hotspots";
 import { sections } from "./help-kb";
 import menus from "../../public/screenshots/v6.9.0/settings-atlas/manifest.json";
 
@@ -202,5 +203,7 @@ export const atlas = panels.map((panel) => {
       citation: section.citation,
     };
   });
-  return { ...panel, settings };
+  const screen = screens.find((s) => s.id === panel.number);
+  if (!screen) throw Error("Missing hotspots for " + panel.number);
+  return { ...panel, settings, screen };
 });

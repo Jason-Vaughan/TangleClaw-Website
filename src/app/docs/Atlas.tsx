@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { atlas } from "@/data/atlas";
-import { Capture } from "../components/Captures";
+import SettingsExplorer from "./SettingsExplorer";
 import { matches } from "../components/Explorer";
 import styles from "./Atlas.module.css";
 
@@ -17,6 +17,7 @@ export default function Atlas({ initial }: { initial: number }) {
         p.title,
         p.group,
         p.note,
+        ...p.screen.hotspots.map((t) => t.label),
         ...p.settings.flatMap((s) => [s.title, s.key, s.scope, s.exposure]),
       ),
   );
@@ -26,8 +27,9 @@ export default function Atlas({ initial }: { initial: number }) {
       <small>v6.9.0 · {atlas.length} screens</small>
       <h2>Visual Settings &amp; Menus Atlas</h2>
       <p>
-        Find a panel, enlarge its screenshot or follow a key to the release registry. Related keys
-        can include controls on other screens and file or API settings.
+        Hover over a control or its label to preview Help. Select it to inspect the full screenshot
+        and pin its details. Related keys can include controls on other screens and file or API
+        settings.
       </p>
       <div className="tools">
         <div className="search">
@@ -84,6 +86,9 @@ export default function Atlas({ initial }: { initial: number }) {
                 }}
               >
                 {p.title}
+                <span className={styles.badge}>
+                  {p.screen.hotspots.length} interactive controls
+                </span>
               </button>
             ))}
           </div>
@@ -97,7 +102,7 @@ export default function Atlas({ initial }: { initial: number }) {
             <small>{panel.group}</small>
             <h3>{panel.title}</h3>
             <p>{panel.note}</p>
-            <Capture key={panel.number} number={panel.number} title={panel.title} />
+            <SettingsExplorer key={panel.number} screen={panel.screen} />
             <h4>Related registry keys</h4>
             {panel.settings.map((s) => (
               <a key={s.citation} className={styles.key} href={"/docs/" + s.citation}>

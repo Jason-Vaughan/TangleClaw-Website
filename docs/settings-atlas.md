@@ -1,0 +1,12 @@
+# Using the v6.9.0 settings atlas
+
+Read `public/screenshots/v6.9.0/settings-atlas/hotspots.json` as JSON. The website serves the same file at `/screenshots/v6.9.0/settings-atlas/hotspots.json`. Its schema is `tc.help-atlas-hotspots/v1`.
+
+- Match the version to the release Help export and match each image to the screen’s SHA-256. Resolve `image` relative to `imageBase`, or to the corresponding local release directory.
+- Render the entire 2880 × 1800 image at its original aspect ratio. Measure from the image’s top-left corner, excluding margins and letterboxing. Each `bounds` field is a percentage. Multiply `x` and `w` by the rendered width divided by 100, and `y` and `h` by the rendered height divided by 100.
+- Use each hotspot’s `id` for the region, chip and Help selection. Multiple controls can share a setting. Hover or focus previews a target. Activation pins it. Leaving a preview returns to the pinned target.
+- For a `registryKey`, look up the entry using both `scope` and `key` in the same release’s settings registry. Use the exported title, summary, type, risk, exposure and default. Distinguish an absent default from a literal null. Never display a live value or secret. Optional `uiHint` text describes the release form, including displayed units when different from storage units.
+- Operational targets carry a description, scope and safety note instead of a setting. The atlas only displays information. It never invokes the pictured action.
+- Strip the leading `/docs/` from `docHref` for the matching local search-index citation. The website checks these citations and setting associations in `src/data/hotspots.ts`.
+
+Recheck alignment whenever a PNG changes. Preserve the original coordinate system when sharing the file with other Help clients.
