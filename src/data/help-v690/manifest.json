@@ -1,0 +1,774 @@
+{
+  "schema": "tc.public-help-kb/v1",
+  "version": "6.9.0",
+  "pages": [
+    {
+      "id": "help-settings",
+      "title": "Settings",
+      "file": "pages/help-settings.md",
+      "virtual": false,
+      "audience": [
+        "human",
+        "nhe"
+      ],
+      "sections": [
+        {
+          "anchor": "settings",
+          "heading": "Settings",
+          "citation": "help-settings#settings"
+        },
+        {
+          "anchor": "global-settings",
+          "heading": "Global settings",
+          "citation": "help-settings#global-settings"
+        },
+        {
+          "anchor": "project-settings",
+          "heading": "Project settings",
+          "citation": "help-settings#project-settings"
+        },
+        {
+          "anchor": "secrets-and-internal-values",
+          "heading": "Secrets and internal values",
+          "citation": "help-settings#secrets-and-internal-values"
+        },
+        {
+          "anchor": "https-and-remote-access",
+          "heading": "HTTPS and remote access",
+          "citation": "help-settings#https-and-remote-access"
+        },
+        {
+          "anchor": "login-and-operator-proof",
+          "heading": "Login and operator proof",
+          "citation": "help-settings#login-and-operator-proof"
+        },
+        {
+          "anchor": "finding-a-setting",
+          "heading": "Finding a setting",
+          "citation": "help-settings#finding-a-setting"
+        }
+      ]
+    },
+    {
+      "id": "help-engines",
+      "title": "Engines",
+      "file": "pages/help-engines.md",
+      "virtual": false,
+      "audience": [
+        "human",
+        "nhe"
+      ],
+      "sections": [
+        {
+          "anchor": "engines",
+          "heading": "Engines",
+          "citation": "help-engines#engines"
+        },
+        {
+          "anchor": "change-the-default-engine",
+          "heading": "Change the default engine",
+          "citation": "help-engines#change-the-default-engine"
+        },
+        {
+          "anchor": "choosing-an-engine-per-project",
+          "heading": "Choosing an engine per project",
+          "citation": "help-engines#choosing-an-engine-per-project"
+        },
+        {
+          "anchor": "launch-modes",
+          "heading": "Launch modes",
+          "citation": "help-engines#launch-modes"
+        },
+        {
+          "anchor": "engine-detection",
+          "heading": "Engine detection",
+          "citation": "help-engines#engine-detection"
+        },
+        {
+          "anchor": "switching-an-engine-mid-sprint",
+          "heading": "Switching an engine mid-sprint",
+          "citation": "help-engines#switching-an-engine-mid-sprint"
+        }
+      ]
+    },
+    {
+      "id": "help-models-and-quota",
+      "title": "Models and quota",
+      "file": "pages/help-models-and-quota.md",
+      "virtual": false,
+      "audience": [
+        "human",
+        "nhe"
+      ],
+      "sections": [
+        {
+          "anchor": "models-and-quota",
+          "heading": "Models and quota",
+          "citation": "help-models-and-quota#models-and-quota"
+        },
+        {
+          "anchor": "choosing-a-model",
+          "heading": "Choosing a model",
+          "citation": "help-models-and-quota#choosing-a-model"
+        },
+        {
+          "anchor": "usage-windows",
+          "heading": "Usage windows",
+          "citation": "help-models-and-quota#usage-windows"
+        },
+        {
+          "anchor": "eval-audit-mode-and-its-cost",
+          "heading": "Eval audit mode and its cost",
+          "citation": "help-models-and-quota#eval-audit-mode-and-its-cost"
+        },
+        {
+          "anchor": "when-a-model-is-unavailable",
+          "heading": "When a model is unavailable",
+          "citation": "help-models-and-quota#when-a-model-is-unavailable"
+        }
+      ]
+    },
+    {
+      "id": "help-fleets-and-roles",
+      "title": "Fleets and roles",
+      "file": "pages/help-fleets-and-roles.md",
+      "virtual": false,
+      "audience": [
+        "human",
+        "nhe"
+      ],
+      "sections": [
+        {
+          "anchor": "fleets-and-roles",
+          "heading": "Fleets and roles",
+          "citation": "help-fleets-and-roles#fleets-and-roles"
+        },
+        {
+          "anchor": "admin-pm",
+          "heading": "Admin-PM",
+          "citation": "help-fleets-and-roles#admin-pm"
+        },
+        {
+          "anchor": "fleet-coordinators",
+          "heading": "Fleet coordinators",
+          "citation": "help-fleets-and-roles#fleet-coordinators"
+        },
+        {
+          "anchor": "reviewer-roles-and-release-leases",
+          "heading": "Reviewer roles and release leases",
+          "citation": "help-fleets-and-roles#reviewer-roles-and-release-leases"
+        },
+        {
+          "anchor": "workload-receipts-and-nudges",
+          "heading": "Workload receipts and nudges",
+          "citation": "help-fleets-and-roles#workload-receipts-and-nudges"
+        },
+        {
+          "anchor": "utility-seats-and-tags",
+          "heading": "Utility seats and tags",
+          "citation": "help-fleets-and-roles#utility-seats-and-tags"
+        },
+        {
+          "anchor": "groups-and-shared-documents",
+          "heading": "Groups and shared documents",
+          "citation": "help-fleets-and-roles#groups-and-shared-documents"
+        }
+      ]
+    },
+    {
+      "id": "help-continuity",
+      "title": "Continuity",
+      "file": "pages/help-continuity.md",
+      "virtual": false,
+      "audience": [
+        "human",
+        "nhe"
+      ],
+      "sections": [
+        {
+          "anchor": "continuity",
+          "heading": "Continuity",
+          "citation": "help-continuity#continuity"
+        },
+        {
+          "anchor": "launch-primes-and-handoffs",
+          "heading": "Launch primes and handoffs",
+          "citation": "help-continuity#launch-primes-and-handoffs"
+        },
+        {
+          "anchor": "wrapping-a-session",
+          "heading": "Wrapping a session",
+          "citation": "help-continuity#wrapping-a-session"
+        },
+        {
+          "anchor": "governed-refresh-and-rotation",
+          "heading": "Governed refresh and rotation",
+          "citation": "help-continuity#governed-refresh-and-rotation"
+        },
+        {
+          "anchor": "chunk-boundaries",
+          "heading": "Chunk boundaries",
+          "citation": "help-continuity#chunk-boundaries"
+        },
+        {
+          "anchor": "recovering-a-held-launch",
+          "heading": "Recovering a held launch",
+          "citation": "help-continuity#recovering-a-held-launch"
+        }
+      ]
+    },
+    {
+      "id": "help-advisor-and-discord",
+      "title": "Advisor and Discord",
+      "file": "pages/help-advisor-and-discord.md",
+      "virtual": false,
+      "audience": [
+        "human",
+        "nhe"
+      ],
+      "sections": [
+        {
+          "anchor": "advisor-and-discord",
+          "heading": "Advisor and Discord",
+          "citation": "help-advisor-and-discord#advisor-and-discord"
+        },
+        {
+          "anchor": "the-advisor",
+          "heading": "The Advisor",
+          "citation": "help-advisor-and-discord#the-advisor"
+        },
+        {
+          "anchor": "the-discord-operator-bridge",
+          "heading": "The Discord operator bridge",
+          "citation": "help-advisor-and-discord#the-discord-operator-bridge"
+        },
+        {
+          "anchor": "waiting-on-you-decisions",
+          "heading": "Waiting on YOU decisions",
+          "citation": "help-advisor-and-discord#waiting-on-you-decisions"
+        },
+        {
+          "anchor": "switchboard-messages",
+          "heading": "Switchboard messages",
+          "citation": "help-advisor-and-discord#switchboard-messages"
+        },
+        {
+          "anchor": "notification-policy",
+          "heading": "Notification policy",
+          "citation": "help-advisor-and-discord#notification-policy"
+        }
+      ]
+    },
+    {
+      "id": "help-troubleshooting",
+      "title": "Troubleshooting",
+      "file": "pages/help-troubleshooting.md",
+      "virtual": false,
+      "audience": [
+        "human",
+        "nhe"
+      ],
+      "sections": [
+        {
+          "anchor": "troubleshooting",
+          "heading": "Troubleshooting",
+          "citation": "help-troubleshooting#troubleshooting"
+        },
+        {
+          "anchor": "password-prompts-and-refusals",
+          "heading": "Password prompts and refusals",
+          "citation": "help-troubleshooting#password-prompts-and-refusals"
+        },
+        {
+          "anchor": "port-conflicts",
+          "heading": "Port conflicts",
+          "citation": "help-troubleshooting#port-conflicts"
+        },
+        {
+          "anchor": "folder-trust-dialogs",
+          "heading": "Folder trust dialogs",
+          "citation": "help-troubleshooting#folder-trust-dialogs"
+        },
+        {
+          "anchor": "a-session-that-will-not-wake",
+          "heading": "A session that will not wake",
+          "citation": "help-troubleshooting#a-session-that-will-not-wake"
+        },
+        {
+          "anchor": "the-dashboard-says-the-checkout-is-not-main",
+          "heading": "The dashboard says the checkout is not main",
+          "citation": "help-troubleshooting#the-dashboard-says-the-checkout-is-not-main"
+        },
+        {
+          "anchor": "finding-the-setting-behind-a-behaviour",
+          "heading": "Finding the setting behind a behaviour",
+          "citation": "help-troubleshooting#finding-the-setting-behind-a-behaviour"
+        }
+      ]
+    },
+    {
+      "id": "settings-registry-global",
+      "title": "Settings registry: global settings",
+      "file": "pages/settings-registry-global.md",
+      "virtual": true,
+      "audience": [
+        "human",
+        "nhe"
+      ],
+      "sections": [
+        {
+          "anchor": "settings-registry-global-settings",
+          "heading": "Settings registry: global settings",
+          "citation": "settings-registry-global#settings-registry-global-settings"
+        },
+        {
+          "anchor": "server-port-serverport",
+          "heading": "Server port (`serverPort`)",
+          "citation": "settings-registry-global#server-port-serverport"
+        },
+        {
+          "anchor": "terminal-ttyd-port-ttydport",
+          "heading": "Terminal (ttyd) port (`ttydPort`)",
+          "citation": "settings-registry-global#terminal-ttyd-port-ttydport"
+        },
+        {
+          "anchor": "default-engine-defaultengine",
+          "heading": "Default engine (`defaultEngine`)",
+          "citation": "settings-registry-global#default-engine-defaultengine"
+        },
+        {
+          "anchor": "default-model-defaultmodel",
+          "heading": "Default model (`defaultModel`)",
+          "citation": "settings-registry-global#default-model-defaultmodel"
+        },
+        {
+          "anchor": "default-effort-defaulteffort",
+          "heading": "Default effort (`defaultEffort`)",
+          "citation": "settings-registry-global#default-effort-defaulteffort"
+        },
+        {
+          "anchor": "admin-fleet-settings-master",
+          "heading": "Admin Fleet Settings (`master`)",
+          "citation": "settings-registry-global#admin-fleet-settings-master"
+        },
+        {
+          "anchor": "projects-directory-projectsdir",
+          "heading": "Projects directory (`projectsDir`)",
+          "citation": "settings-registry-global#projects-directory-projectsdir"
+        },
+        {
+          "anchor": "delete-password-deletepassword",
+          "heading": "Delete password (`deletePassword`)",
+          "citation": "settings-registry-global#delete-password-deletepassword"
+        },
+        {
+          "anchor": "global-quick-commands-quickcommands",
+          "heading": "Global quick commands (`quickCommands`)",
+          "citation": "settings-registry-global#global-quick-commands-quickcommands"
+        },
+        {
+          "anchor": "theme-theme",
+          "heading": "Theme (`theme`)",
+          "citation": "settings-registry-global#theme-theme"
+        },
+        {
+          "anchor": "idle-chime-chimeenabled",
+          "heading": "Idle chime (`chimeEnabled`)",
+          "citation": "settings-registry-global#idle-chime-chimeenabled"
+        },
+        {
+          "anchor": "chime-muted-chimemuted",
+          "heading": "Chime muted (`chimeMuted`)",
+          "citation": "settings-registry-global#chime-muted-chimemuted"
+        },
+        {
+          "anchor": "peek-mode-peekmode",
+          "heading": "Peek mode (`peekMode`)",
+          "citation": "settings-registry-global#peek-mode-peekmode"
+        },
+        {
+          "anchor": "ignored-port-lease-projects-ignoredleaseprojects",
+          "heading": "Ignored port-lease projects (`ignoredLeaseProjects`)",
+          "citation": "settings-registry-global#ignored-port-lease-projects-ignoredleaseprojects"
+        },
+        {
+          "anchor": "port-scanner-portscannerenabled",
+          "heading": "Port scanner (`portScannerEnabled`)",
+          "citation": "settings-registry-global#port-scanner-portscannerenabled"
+        },
+        {
+          "anchor": "port-scanner-interval-portscannerintervalms",
+          "heading": "Port scanner interval (`portScannerIntervalMs`)",
+          "citation": "settings-registry-global#port-scanner-interval-portscannerintervalms"
+        },
+        {
+          "anchor": "disk-warning-threshold-diskwarningthresholdpercent",
+          "heading": "Disk warning threshold (`diskWarningThresholdPercent`)",
+          "citation": "settings-registry-global#disk-warning-threshold-diskwarningthresholdpercent"
+        },
+        {
+          "anchor": "behind-origin-check-behindorigincheckenabled",
+          "heading": "Behind-origin check (`behindOriginCheckEnabled`)",
+          "citation": "settings-registry-global#behind-origin-check-behindorigincheckenabled"
+        },
+        {
+          "anchor": "setup-complete-setupcomplete",
+          "heading": "Setup complete (`setupComplete`)",
+          "citation": "settings-registry-global#setup-complete-setupcomplete"
+        },
+        {
+          "anchor": "https-on-the-servers-own-listener-httpsenabled",
+          "heading": "HTTPS on the server's own listener (`httpsEnabled`)",
+          "citation": "settings-registry-global#https-on-the-servers-own-listener-httpsenabled"
+        },
+        {
+          "anchor": "https-certificate-path-httpscertpath",
+          "heading": "HTTPS certificate path (`httpsCertPath`)",
+          "citation": "settings-registry-global#https-certificate-path-httpscertpath"
+        },
+        {
+          "anchor": "https-key-path-httpskeypath",
+          "heading": "HTTPS key path (`httpsKeyPath`)",
+          "citation": "settings-registry-global#https-key-path-httpskeypath"
+        },
+        {
+          "anchor": "ingress-mode-ingressmode",
+          "heading": "Ingress mode (`ingressMode`)",
+          "citation": "settings-registry-global#ingress-mode-ingressmode"
+        },
+        {
+          "anchor": "bind-all-interfaces-bindallinterfaces",
+          "heading": "Bind all interfaces (`bindAllInterfaces`)",
+          "citation": "settings-registry-global#bind-all-interfaces-bindallinterfaces"
+        },
+        {
+          "anchor": "public-domain-publicdomain",
+          "heading": "Public domain (`publicDomain`)",
+          "citation": "settings-registry-global#public-domain-publicdomain"
+        },
+        {
+          "anchor": "caddy-https-port-caddyhttpsport",
+          "heading": "Caddy HTTPS port (`caddyHttpsPort`)",
+          "citation": "settings-registry-global#caddy-https-port-caddyhttpsport"
+        },
+        {
+          "anchor": "caddy-http-port-caddyhttpport",
+          "heading": "Caddy HTTP port (`caddyHttpPort`)",
+          "citation": "settings-registry-global#caddy-http-port-caddyhttpport"
+        },
+        {
+          "anchor": "login-required-authenabled",
+          "heading": "Login required (`authEnabled`)",
+          "citation": "settings-registry-global#login-required-authenabled"
+        },
+        {
+          "anchor": "admin-username-basicauthuser",
+          "heading": "Admin username (`basicAuthUser`)",
+          "citation": "settings-registry-global#admin-username-basicauthuser"
+        },
+        {
+          "anchor": "admin-password-hash-basicauthhash",
+          "heading": "Admin password hash (`basicAuthHash`)",
+          "citation": "settings-registry-global#admin-password-hash-basicauthhash"
+        },
+        {
+          "anchor": "no-login-choice-time-loginoptoutat",
+          "heading": "No-login choice time (`loginOptOutAt`)",
+          "citation": "settings-registry-global#no-login-choice-time-loginoptoutat"
+        },
+        {
+          "anchor": "caddy-remote-http-site-caddyremotehttp",
+          "heading": "Caddy remote HTTP site (`caddyRemoteHttp`)",
+          "citation": "settings-registry-global#caddy-remote-http-site-caddyremotehttp"
+        },
+        {
+          "anchor": "canonical-tailnet-host-caddytailnethost",
+          "heading": "Canonical tailnet host (`caddyTailnetHost`)",
+          "citation": "settings-registry-global#canonical-tailnet-host-caddytailnethost"
+        },
+        {
+          "anchor": "caddy-access-log-path-caddyaccesslogpath",
+          "heading": "Caddy access log path (`caddyAccessLogPath`)",
+          "citation": "settings-registry-global#caddy-access-log-path-caddyaccesslogpath"
+        },
+        {
+          "anchor": "service-token-gate-servicetokenenabled",
+          "heading": "Service-token gate (`serviceTokenEnabled`)",
+          "citation": "settings-registry-global#service-token-gate-servicetokenenabled"
+        },
+        {
+          "anchor": "service-token-servicetoken",
+          "heading": "Service token (`serviceToken`)",
+          "citation": "settings-registry-global#service-token-servicetoken"
+        },
+        {
+          "anchor": "strip-ai-co-author-trailers-stripaicoauthors",
+          "heading": "Strip AI co-author trailers (`stripAiCoauthors`)",
+          "citation": "settings-registry-global#strip-ai-co-author-trailers-stripaicoauthors"
+        },
+        {
+          "anchor": "advertise-a-tailscale-hostname-tailscalemode",
+          "heading": "Advertise a Tailscale hostname (`tailscaleMode`)",
+          "citation": "settings-registry-global#advertise-a-tailscale-hostname-tailscalemode"
+        },
+        {
+          "anchor": "advisor-settings-advisor",
+          "heading": "Advisor settings (`advisor`)",
+          "citation": "settings-registry-global#advisor-settings-advisor"
+        },
+        {
+          "anchor": "wraps-switched-off-wrapdisabled",
+          "heading": "Wraps switched off (`wrapDisabled`)",
+          "citation": "settings-registry-global#wraps-switched-off-wrapdisabled"
+        },
+        {
+          "anchor": "switchboard-delivery-watchdog-medusawatchdog",
+          "heading": "Switchboard delivery watchdog (`medusaWatchdog`)",
+          "citation": "settings-registry-global#switchboard-delivery-watchdog-medusawatchdog"
+        },
+        {
+          "anchor": "update-check-interval-updatecheckintervalms",
+          "heading": "Update check interval (`updateCheckIntervalMs`)",
+          "citation": "settings-registry-global#update-check-interval-updatecheckintervalms"
+        },
+        {
+          "anchor": "provider-status-interval-modelstatusintervalms",
+          "heading": "Provider status interval (`modelStatusIntervalMs`)",
+          "citation": "settings-registry-global#provider-status-interval-modelstatusintervalms"
+        },
+        {
+          "anchor": "log-level-loglevel",
+          "heading": "Log level (`logLevel`)",
+          "citation": "settings-registry-global#log-level-loglevel"
+        },
+        {
+          "anchor": "ci-result-recipients-checkwatch",
+          "heading": "CI result recipients (`checkWatch`)",
+          "citation": "settings-registry-global#ci-result-recipients-checkwatch"
+        },
+        {
+          "anchor": "service-token-for-local-programs-machineclientrequiresservicetoken",
+          "heading": "Service token for local programs (`machineClientRequiresServiceToken`)",
+          "citation": "settings-registry-global#service-token-for-local-programs-machineclientrequiresservicetoken"
+        }
+      ]
+    },
+    {
+      "id": "settings-registry-project",
+      "title": "Settings registry: project settings",
+      "file": "pages/settings-registry-project.md",
+      "virtual": true,
+      "audience": [
+        "human",
+        "nhe"
+      ],
+      "sections": [
+        {
+          "anchor": "settings-registry-project-settings",
+          "heading": "Settings registry: project settings",
+          "citation": "settings-registry-project#settings-registry-project-settings"
+        },
+        {
+          "anchor": "engine-engine",
+          "heading": "Engine (`engine`)",
+          "citation": "settings-registry-project#engine-engine"
+        },
+        {
+          "anchor": "silent-prime-silentprime",
+          "heading": "Silent prime (`silentPrime`)",
+          "citation": "settings-registry-project#silent-prime-silentprime"
+        },
+        {
+          "anchor": "maintain-featuresmd-featureindexenabled",
+          "heading": "Maintain FEATURES.md (`featureIndexEnabled`)",
+          "citation": "settings-registry-project#maintain-featuresmd-featureindexenabled"
+        },
+        {
+          "anchor": "accept-folder-trust-acceptfoldertrust",
+          "heading": "Accept folder trust (`acceptFolderTrust`)",
+          "citation": "settings-registry-project#accept-folder-trust-acceptfoldertrust"
+        },
+        {
+          "anchor": "maintain-project-mapmd-projectmapenabled",
+          "heading": "Maintain PROJECT-MAP.md (`projectMapEnabled`)",
+          "citation": "settings-registry-project#maintain-project-mapmd-projectmapenabled"
+        },
+        {
+          "anchor": "release-mode-releasemode",
+          "heading": "Release mode (`releaseMode`)",
+          "citation": "settings-registry-project#release-mode-releasemode"
+        },
+        {
+          "anchor": "version-bump-enabled-legacy-versionbumpenabled",
+          "heading": "Version bump enabled (legacy) (`versionBumpEnabled`)",
+          "citation": "settings-registry-project#version-bump-enabled-legacy-versionbumpenabled"
+        },
+        {
+          "anchor": "version-file-path-versionfilepath",
+          "heading": "Version file path (`versionFilePath`)",
+          "citation": "settings-registry-project#version-file-path-versionfilepath"
+        },
+        {
+          "anchor": "wrap-opens-a-pr-wrapautoprenabled",
+          "heading": "Wrap opens a PR (`wrapAutoPrEnabled`)",
+          "citation": "settings-registry-project#wrap-opens-a-pr-wrapautoprenabled"
+        },
+        {
+          "anchor": "keep-the-session-after-a-wrap-wrapkeepsessionrunning",
+          "heading": "Keep the session after a wrap (`wrapKeepSessionRunning`)",
+          "citation": "settings-registry-project#keep-the-session-after-a-wrap-wrapkeepsessionrunning"
+        },
+        {
+          "anchor": "wrap-summary-sections-wrapsections",
+          "heading": "Wrap summary sections (`wrapSections`)",
+          "citation": "settings-registry-project#wrap-summary-sections-wrapsections"
+        },
+        {
+          "anchor": "wrap-step-overrides-wrapstepoverrides",
+          "heading": "Wrap step overrides (`wrapStepOverrides`)",
+          "citation": "settings-registry-project#wrap-step-overrides-wrapstepoverrides"
+        },
+        {
+          "anchor": "provenance-watermark-provenancewatermark",
+          "heading": "Provenance watermark (`provenanceWatermark`)",
+          "citation": "settings-registry-project#provenance-watermark-provenancewatermark"
+        },
+        {
+          "anchor": "default-launch-mode-defaultlaunchmode",
+          "heading": "Default launch mode (`defaultLaunchMode`)",
+          "citation": "settings-registry-project#default-launch-mode-defaultlaunchmode"
+        },
+        {
+          "anchor": "show-the-launch-mode-picker-showlaunchmodepicker",
+          "heading": "Show the launch-mode picker (`showLaunchModePicker`)",
+          "citation": "settings-registry-project#show-the-launch-mode-picker-showlaunchmodepicker"
+        },
+        {
+          "anchor": "orchestration-key-reference-orchestrationkeyref",
+          "heading": "Orchestration key reference (`orchestrationKeyRef`)",
+          "citation": "settings-registry-project#orchestration-key-reference-orchestrationkeyref"
+        },
+        {
+          "anchor": "project-rules-rules",
+          "heading": "Project rules (`rules`)",
+          "citation": "settings-registry-project#project-rules-rules"
+        },
+        {
+          "anchor": "ports-block-ports",
+          "heading": "Ports block (`ports`)",
+          "citation": "settings-registry-project#ports-block-ports"
+        },
+        {
+          "anchor": "project-quick-commands-quickcommands",
+          "heading": "Project quick commands (`quickCommands`)",
+          "citation": "settings-registry-project#project-quick-commands-quickcommands"
+        },
+        {
+          "anchor": "tags-tags",
+          "heading": "Tags (`tags`)",
+          "citation": "settings-registry-project#tags-tags"
+        },
+        {
+          "anchor": "eval-audit-mode-evalauditmode",
+          "heading": "Eval audit mode (`evalAuditMode`)",
+          "citation": "settings-registry-project#eval-audit-mode-evalauditmode"
+        },
+        {
+          "anchor": "test-command-testcommand",
+          "heading": "Test command (`testCommand`)",
+          "citation": "settings-registry-project#test-command-testcommand"
+        },
+        {
+          "anchor": "lint-command-lintcommand",
+          "heading": "Lint command (`lintCommand`)",
+          "citation": "settings-registry-project#lint-command-lintcommand"
+        },
+        {
+          "anchor": "launch-sequence-launchsequence",
+          "heading": "Launch sequence (`launchSequence`)",
+          "citation": "settings-registry-project#launch-sequence-launchsequence"
+        },
+        {
+          "anchor": "release-prepare-command-releasepreparecommand",
+          "heading": "Release prepare command (`releasePrepareCommand`)",
+          "citation": "settings-registry-project#release-prepare-command-releasepreparecommand"
+        },
+        {
+          "anchor": "workload-nudge-workloadnudge",
+          "heading": "Workload nudge (`workloadNudge`)",
+          "citation": "settings-registry-project#workload-nudge-workloadnudge"
+        },
+        {
+          "anchor": "lifecycle-policy-lifecyclepolicy",
+          "heading": "Lifecycle policy (`lifecyclePolicy`)",
+          "citation": "settings-registry-project#lifecycle-policy-lifecyclepolicy"
+        },
+        {
+          "anchor": "reply-guidance-replyguidance",
+          "heading": "Reply guidance (`replyGuidance`)",
+          "citation": "settings-registry-project#reply-guidance-replyguidance"
+        },
+        {
+          "anchor": "suppress-non-actionable-wakes-suppressnonactionablewakes",
+          "heading": "Suppress non-actionable wakes (`suppressNonActionableWakes`)",
+          "citation": "settings-registry-project#suppress-non-actionable-wakes-suppressnonactionablewakes"
+        },
+        {
+          "anchor": "decision-authority-policy-decisionauthoritypolicy",
+          "heading": "Decision authority policy (`decisionAuthorityPolicy`)",
+          "citation": "settings-registry-project#decision-authority-policy-decisionauthoritypolicy"
+        },
+        {
+          "anchor": "fleet-coordinator-decider-fleetcoordinator",
+          "heading": "Fleet Coordinator / Decider (`fleetCoordinator`)",
+          "citation": "settings-registry-project#fleet-coordinator-decider-fleetcoordinator"
+        },
+        {
+          "anchor": "model-model",
+          "heading": "Model (`model`)",
+          "citation": "settings-registry-project#model-model"
+        },
+        {
+          "anchor": "reasoning-effort-effort",
+          "heading": "Reasoning effort (`effort`)",
+          "citation": "settings-registry-project#reasoning-effort-effort"
+        },
+        {
+          "anchor": "join-the-switchboard-medusaenabled",
+          "heading": "Join the switchboard (`medusaEnabled`)",
+          "citation": "settings-registry-project#join-the-switchboard-medusaenabled"
+        },
+        {
+          "anchor": "wake-on-messages-medusawake",
+          "heading": "Wake on messages (`medusaWake`)",
+          "citation": "settings-registry-project#wake-on-messages-medusawake"
+        },
+        {
+          "anchor": "allow-sub-agents-subagentparallelizationenabled",
+          "heading": "Allow sub-agents (`subagentParallelizationEnabled`)",
+          "citation": "settings-registry-project#allow-sub-agents-subagentparallelizationenabled"
+        },
+        {
+          "anchor": "active-plan-activeplan",
+          "heading": "Active plan (`activePlan`)",
+          "citation": "settings-registry-project#active-plan-activeplan"
+        },
+        {
+          "anchor": "wrap-merge-method-wrapmergemethod",
+          "heading": "Wrap merge method (`wrapMergeMethod`)",
+          "citation": "settings-registry-project#wrap-merge-method-wrapmergemethod"
+        },
+        {
+          "anchor": "announce-new-sessions-startupannounceenabled",
+          "heading": "Announce new sessions (`startupAnnounceEnabled`)",
+          "citation": "settings-registry-project#announce-new-sessions-startupannounceenabled"
+        },
+        {
+          "anchor": "repository-footprint-repofootprint",
+          "heading": "Repository footprint (`repoFootprint`)",
+          "citation": "settings-registry-project#repository-footprint-repofootprint"
+        }
+      ]
+    }
+  ]
+}

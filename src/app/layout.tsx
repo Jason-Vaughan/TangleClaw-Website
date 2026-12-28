@@ -1,80 +1,43 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { CSPostHogProvider, PostHogPageview } from "./providers";
+import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import { Suspense } from "react";
+import { CSPostHogProvider, PostHogPageview } from "./providers";
+import SiteHeader from "./components/SiteHeader";
+import SiteFooter from "./components/SiteFooter";
+import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
+export const viewport: Viewport = { themeColor: "#070A08" };
 export const metadata: Metadata = {
-  title: "TangleClaw | AI-Native SDLC Orchestration",
-  description: "An open-source, local-first AI-native SDLC orchestration platform. Automate and manage your software development lifecycle securely.",
-  keywords: [
-    "AI coding", "SDLC orchestration", "local-first AI", "open-source AI agent", 
-    "developer tools", "TangleClaw", "AI agents", "automated code review", 
-    "Medusa Switchboard", "project management AI"
-  ],
-  authors: [{ name: "Jason Vaughan" }],
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+  metadataBase: new URL("https://tangleclaw.com"),
+  title: {
+    default: "TangleClaw | Multi-engine AI fleet orchestration",
+    template: "%s | TangleClaw",
   },
-  icons: {
-    icon: '/favicon.ico',
-  },
+  description:
+    "Run AI coding agents side by side on your Mac. Explore TangleClaw v6.9.0, its switchboard, project controls and portable Fleet Packs.",
   openGraph: {
-    title: "TangleClaw | AI-Native SDLC Orchestration",
-    description: "An open-source, local-first AI-native SDLC orchestration platform.",
-    url: "https://tangleclaw.com",
     siteName: "TangleClaw",
-    images: [
-      {
-        url: "/tangleclaw-logo-real.png",
-        width: 800,
-        height: 600,
-        alt: "TangleClaw Logo",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "TangleClaw | AI-Native SDLC Orchestration",
-    description: "An open-source, local-first AI-native SDLC orchestration platform.",
-    images: ["/tangleclaw-logo-real.png"],
+    images: [{ url: "/tangleclaw-logo-real.png", alt: "TangleClaw emblem" }],
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <CSPostHogProvider>
-        <body className="min-h-full flex flex-col">
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body>
+        <CSPostHogProvider>
           <Suspense fallback={null}>
             <PostHogPageview />
           </Suspense>
-          {children}
-        </body>
-      </CSPostHogProvider>
+          <a className="skip" href="#main">
+            Skip to content
+          </a>
+          <SiteHeader />
+          <main id="main">{children}</main>
+          <SiteFooter />
+        </CSPostHogProvider>
+      </body>
     </html>
   );
 }

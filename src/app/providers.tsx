@@ -4,8 +4,10 @@ import { PostHogProvider } from 'posthog-js/react'
 import { useEffect } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 
-if (typeof window !== 'undefined') {
-  posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY || 'phc_placeholder', {
+const key = process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim()
+
+if (typeof window !== 'undefined' && key) {
+  posthog.init(key, {
     api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
     person_profiles: 'identified_only',
     capture_pageview: false, // Disable automatic pageview capture, as we capture manually
@@ -18,7 +20,7 @@ export function PostHogPageview() {
   const searchParams = useSearchParams()
 
   useEffect(() => {
-    if (pathname && posthog) {
+    if (pathname && key) {
       // Secret URL to permanently opt out of tracking on this device
       if (searchParams && searchParams.get('ignore_me') === 'true') {
         posthog.opt_out_capturing()
@@ -40,5 +42,6 @@ export function PostHogPageview() {
 }
 
 export function CSPostHogProvider({ children }: { children: React.ReactNode }) {
+  if (!key) return children
   return <PostHogProvider client={posthog}>{children}</PostHogProvider>
 }

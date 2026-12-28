@@ -1,0 +1,23 @@
+{
+  "schema": "tc.public-help-kb/v1",
+  "version": "6.9.0",
+  "files": [
+    "manifest.json",
+    "pages/help-advisor-and-discord.md",
+    "pages/help-continuity.md",
+    "pages/help-engines.md",
+    "pages/help-fleets-and-roles.md",
+    "pages/help-models-and-quota.md",
+    "pages/help-settings.md",
+    "pages/help-troubleshooting.md",
+    "pages/settings-registry-global.md",
+    "pages/settings-registry-project.md",
+    "search-index.json",
+    "settings-registry.json"
+  ],
+  "source": {
+    "manualManifestPages": 12,
+    "helpPages": 7,
+    "registryEntries": 86
+  }
+}

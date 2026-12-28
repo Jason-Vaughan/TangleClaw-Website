@@ -1,0 +1,42 @@
+name: Notify Discord of a new tip
+on:
+  issues:
+    types: [opened]
+permissions: {}
+jobs:
+  notify:
+    if: contains(github.event.issue.labels.*.name, 'tip-submission')
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Send tip for triage
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_TIPS_WEBHOOK_URL }}
+        run: |
+          node <<'JS'
+          const webhook = process.env.WEBHOOK?.trim();
+          if (!webhook) {
+            console.log("No tips webhook configured. Skipping notification.");
+            process.exit(0);
+          }
+          const { issue } = JSON.parse(require("node:fs").readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
+          const payload = {
+            allowed_mentions: { parse: [] },
+            embeds: [{
+              title: "Tip submission #" + issue.number,
+              url: issue.html_url,
+              description: issue.title.slice(0, 256),
+              color: 0x9cf732,
+              footer: { text: "TangleClaw · Awaiting review" }
+            }]
+          };
+          fetch(webhook, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            redirect: "error",
+            signal: AbortSignal.timeout(10000)
+          }).then(response => {
+            if (!response.ok) console.log("::warning::Discord returned HTTP " + response.status);
+          }).catch(() => console.log("::warning::Discord notification unavailable. The issue remains in GitHub."));
+          JS
