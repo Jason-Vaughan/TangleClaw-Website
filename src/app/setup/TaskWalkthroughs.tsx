@@ -1,9 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { atlasHref } from "@/data/atlas-links";
 import css from "./TaskWalkthroughs.module.css";
+
+/**
+ * Subscribe to browser hashchange events for walkthrough deep-link tabs.
+ * @param onChange - Callback invoked when the URL hash changes.
+ * @returns Unsubscribe function.
+ */
+function subscribeHash(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
+/**
+ * Read the initial walkthrough track from the current browser hash.
+ * @returns Active walkthrough track ID matching the URL hash.
+ */
+function readHashTrack(): string {
+  return window.location.hash === "#walkthrough-sprint" ? "multi-agent-sprint" : "first-fleet";
+}
 
 interface WalkthroughStep {
   num: string;
@@ -124,12 +142,9 @@ const TRACKS: WalkthroughTrack[] = [
  * Interactive 2-track task-oriented walkthrough switcher for /setup#walkthroughs.
  */
 export default function TaskWalkthroughs() {
-  const [activeId, setActiveId] = useState<string>(() => {
-    if (typeof window !== "undefined" && window.location.hash === "#walkthrough-sprint") {
-      return "multi-agent-sprint";
-    }
-    return "first-fleet";
-  });
+  const hashTrack = useSyncExternalStore(subscribeHash, readHashTrack, () => "first-fleet");
+  const [selected, setSelected] = useState<string | null>(null);
+  const activeId = selected ?? hashTrack;
 
   const active = TRACKS.find((t) => t.id === activeId) ?? TRACKS[0];
 
@@ -154,7 +169,7 @@ export default function TaskWalkthroughs() {
             aria-selected={active.id === track.id}
             aria-controls={`panel-${track.id}`}
             className={css.tab}
-            onClick={() => setActiveId(track.id)}
+            onClick={() => setSelected(track.id)}
           >
             {track.label}
           </button>

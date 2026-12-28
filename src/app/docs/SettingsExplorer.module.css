@@ -309,6 +309,10 @@
     padding: 3px 8px;
     pointer-events: none;
   }
+  .lensPill[data-pos="top"] {
+    top: 8px;
+    bottom: auto;
+  }
 }
 @media (max-width: 374px) {
   .modeToggle button {

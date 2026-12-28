@@ -148,6 +148,8 @@ export default function SettingsExplorer({
   const active = preview?.index ?? selected;
   const activeHotspot = screen.hotspots[active] ?? screen.hotspots[0];
   const lens = computeLensTransform(activeHotspot.bounds);
+  const pillTop =
+    activeHotspot.bounds.y + activeHotspot.bounds.h / 2 > lens.topPct + (90 / lens.scale) * 0.55;
 
   // Preserve the pinned card above a list preview so its collapse can't
   // move the hovered button away from the pointer before activation.
@@ -282,7 +284,7 @@ export default function SettingsExplorer({
               }}
             />
           </div>
-          <span className={css.lensPill}>
+          <span className={css.lensPill} data-pos={pillTop ? "top" : "bottom"}>
             {lens.scale.toFixed(1)}× · {activeHotspot.label}
           </span>
         </div>
