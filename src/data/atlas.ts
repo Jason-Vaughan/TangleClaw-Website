@@ -1,5 +1,6 @@
 import { screens } from "./hotspots";
 import { sections } from "./help-kb";
+import release from "./release.json";
 import menus from "../../public/screenshots/v6.9.0/settings-atlas/manifest.json";
 
 type Panel = {
@@ -207,3 +208,9 @@ export const atlas = panels.map((panel) => {
   if (!screen) throw Error("Missing hotspots for " + panel.number);
   return { ...panel, settings, screen };
 });
+
+if (atlas.length !== release.counts.atlasScreens) {
+  throw Error(
+    `Atlas screen count (${atlas.length}) disagrees with release.json (${release.counts.atlasScreens})`,
+  );
+}

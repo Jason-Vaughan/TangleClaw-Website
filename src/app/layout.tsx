@@ -2,20 +2,20 @@ import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Suspense } from "react";
+import release from "@/data/release.json";
 import { CSPostHogProvider, PostHogPageview } from "./providers";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import "./globals.css";
 
 const siteTitle = "TangleClaw | Multi-engine AI fleet orchestration";
-const siteDescription =
-  "Run AI coding agents side by side on your Mac. Explore TangleClaw v6.9.0, its switchboard, project controls and portable Fleet Packs.";
+const siteDescription = `Run AI coding agents side by side on your Mac. Explore TangleClaw ${release.tag}, its switchboard, project controls and portable Fleet Packs.`;
 const ogImage = {
   url: "/og/tangleclaw-og-v1.png",
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "TangleClaw v6.9.0 — Human-directed, agent-executed multi-engine AI fleets",
+  alt: `TangleClaw ${release.tag} — Human-directed, agent-executed multi-engine AI fleets`,
 };
 
 export const viewport: Viewport = { themeColor: "#070A08" };

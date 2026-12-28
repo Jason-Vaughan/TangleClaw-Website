@@ -1,0 +1,61 @@
+name: TangleClaw Release Parity Sync
+description: Mandatory release-exit website parity sync for a new TangleClaw release.
+title: "[sync] TangleClaw vX.Y.Z Website Release Parity"
+labels: ["tc-release-sync"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue enforces the **Zero-Drift Release-Parity Contract** (`docs/SYNC_PROCEDURE.md`).
+        No TangleClaw release closes until its website parity sync is resolved.
+        Remove any private paths, hostnames, account details, or credentials before submitting.
+  - type: input
+    id: release_version
+    attributes:
+      label: Release Version / Tag
+      description: Exact semver release tag from Jason-Vaughan/TangleClaw.
+      placeholder: v6.9.1
+    validations:
+      required: true
+  - type: input
+    id: release_commit
+    attributes:
+      label: Release Commit SHA
+      description: Short or full commit SHA tagged in Jason-Vaughan/TangleClaw.
+      placeholder: 7963b6d47422
+    validations:
+      required: true
+  - type: dropdown
+    id: sync_tier
+    attributes:
+      label: Sync Tier
+      description: |
+        Choose Tier 1 for routine version/KB/registry/screenshot refreshes handled by the TC fleet.
+        Choose Tier 2 (and add the `needs-tv-design` label) for layout, nav topology, new screens, OG card, or video changes.
+      options:
+        - "Tier 1 — Routine TC Fleet Sync"
+        - "Tier 2 — Escalate to TV-PM (needs-tv-design)"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Changed UI, Screens, Settings & Help KB Summary
+      description: List added/changed settings keys, Help KB pages, CLI verbs, or UI screens affecting tangleclaw.com.
+      placeholder: |
+        - Help KB: updated help-engines.md and settings-registry-global.md
+        - Settings keys added: ...
+        - UI/Screenshot impact: none / updated captures ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Parity Verification Checklist
+      options:
+        - label: Exported sanitized public Help KB (`export-public-help-kb.js`)
+        - label: Ran `npm run sync:release` updating `src/data/release.json` and `src/data/help-kb/`
+        - label: "`npm run check:parity` exits 0 (manifests, SHA-256, PNG metadata chunks, hotspots, anchors, privacy)"
+        - label: "`npm run lint` and `npm run build` exit 0"
+        - label: Verified on `https://stage.tangleclaw.com` (HTTP 200 + `X-Robots-Tag: noindex, nofollow`)
+        - label: Confirmed production `https://tangleclaw.com` untouched until PR merge (and verified live post-merge)

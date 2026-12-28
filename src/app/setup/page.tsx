@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Capture, Walkthrough } from "../components/Captures";
 import { quickStart } from "../links";
+import release from "@/data/release.json";
 export const metadata = {
   title: "Getting Started & Setup Guide",
   alternates: { canonical: "/setup" },
@@ -30,7 +31,7 @@ const tour = [
 export default function Setup() {
   return (
     <div className="wrap collection">
-      <small>v6.9.0 · macOS</small>
+      <small>{release.tag} · macOS</small>
       <h1>Getting Started &amp; Setup Guide</h1>
       <p className="lede">
         Set up TangleClaw locally, start your first fleet and check who can approve changes.
@@ -54,7 +55,7 @@ export default function Setup() {
               <a className="accent underline" href={quickStart}>
                 Quick Start ↗
               </a>{" "}
-              to clone v6.9.0 and run <code>./deploy/install.sh</code> from the repository. The
+              to clone {release.tag} and run <code>./deploy/install.sh</code> from the repository. The
               installer sets up dependencies and checks the services.
             </p>
           </li>

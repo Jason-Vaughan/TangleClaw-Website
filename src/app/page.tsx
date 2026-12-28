@@ -3,6 +3,7 @@ import { ArrowRight, Check, X, Boxes, BookOpen, Lightbulb, Compass } from "lucid
 import { Brand } from "./components/Brand";
 import FleetTour from "./components/FleetTour";
 import FleetTopologyDiagram from "./components/FleetTopologyDiagram";
+import release from "@/data/release.json";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -56,7 +57,7 @@ export default function Home() {
       <div className="firstLook">
         <div className="hero">
           <Brand hero />
-          <div className="version">v6.9.0 · Multi-Engine AI Fleet OS</div>
+          <div className="version">{release.tag} · Multi-Engine AI Fleet OS</div>
           <h1>
             Human-directed. <br />
             Agent-executed. <br />

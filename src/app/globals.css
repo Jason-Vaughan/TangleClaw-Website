@@ -348,6 +348,42 @@ footer {
   justify-content: space-between;
   font-size: 0.8rem;
 }
+.credit-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.credit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tc-ivory);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color 150ms ease;
+}
+.credit-link:hover,
+.credit-link:focus-visible {
+  color: var(--tc-acid);
+  text-decoration: underline;
+  text-decoration-color: rgba(156, 247, 50, 0.55);
+}
+.vw-mark {
+  display: inline-block;
+  width: 45px;
+  height: 14px;
+  flex-shrink: 0;
+  background: transparent;
+}
+.credit-ext {
+  font-size: 0.75em;
+  opacity: 0.75;
+}
+.credit-link:hover .credit-ext,
+.credit-link:focus-visible .credit-ext {
+  opacity: 1;
+}
 .landing {
   display: grid;
   gap: 104px;

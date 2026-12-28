@@ -5,6 +5,7 @@ import { Expand, X } from "lucide-react";
 import { useRef, useState } from "react";
 import manifest from "../../../public/screenshots/v6.9.0/manifest.json";
 import { atlasHref } from "@/data/atlas-links";
+import release from "@/data/release.json";
 import styles from "./FleetTour.module.css";
 
 // Bounds in the original 2880 × 1800 capture, before responsive scaling.
@@ -95,7 +96,7 @@ const destinations: [string, string, number, number, number, number][] = [
   ["Wizard · First fleet", "/setup#first-fleet", 2078, 170, 194, 88],
   ["Help · Settings atlas", atlasHref(11), 2280, 170, 176, 88],
 ];
-const src = "/screenshots/v6.9.0/" + manifest[9].file;
+const src = release.screenshotsBase + "/" + manifest[9].file;
 export default function FleetTour() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [mounted, setMounted] = useState(false);
@@ -135,7 +136,7 @@ export default function FleetTour() {
         </span>
       </button>
       <figcaption>
-        Fleet View · v6.9.0{" "}
+        Fleet View · {release.tag}{" "}
         <button className={styles.launch} aria-haspopup="dialog" onClick={open}>
           Explore Interactive Tour →
         </button>

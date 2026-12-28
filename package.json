@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:parity": "node scripts/check-parity.mjs",
+    "sync:release": "node scripts/sync-release.mjs"
   },
   "dependencies": {
     "geist": "^1.10.0",

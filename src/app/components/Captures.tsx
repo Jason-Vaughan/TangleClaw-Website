@@ -5,6 +5,7 @@ import { Expand, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import menus from "../../../public/screenshots/v6.9.0/settings-atlas/manifest.json";
 import manifest from "../../../public/screenshots/v6.9.0/manifest.json";
+import release from "@/data/release.json";
 
 const names = [
   "Multi-engine dashboard",
@@ -34,7 +35,7 @@ export function Capture({
   const name = title ?? names[number - 1];
   const file =
     number <= 10 ? manifest[number - 1].file : "settings-atlas/" + menus[number - 11].file;
-  const src = "/screenshots/v6.9.0/" + file;
+  const src = release.screenshotsBase + "/" + file;
   const dimensions = { width: 2880, height: 1800 };
   return (
     <>
@@ -92,7 +93,7 @@ export function Gallery({ docs = false }: { docs?: boolean }) {
   const id = useId();
   return (
     <section className="gallery" aria-label="TangleClaw screenshots">
-      <small>v6.9.0 · Privacy Mode captures</small>
+      <small>{release.tag} · Privacy Mode captures</small>
       <div className="filters" role="tablist" aria-label="Explore screenshots">
         {items.map((n, i) => (
           <button
