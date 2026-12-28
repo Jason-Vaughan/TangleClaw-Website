@@ -1,5 +1,8 @@
-import index from "./help-v690/search-index.json";
-import registry from "./help-v690/settings-registry.json";
+import index from "./help-kb/search-index.json";
+import registry from "./help-kb/settings-registry.json";
+import release from "./release.json";
+
+export { release };
 
 export const pages = index.sections.filter(
   (s, i, all) => all.findIndex((a) => a.pageId === s.pageId) === i,

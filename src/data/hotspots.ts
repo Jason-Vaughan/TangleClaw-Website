@@ -1,5 +1,6 @@
 import spec from "../../public/screenshots/v6.9.0/settings-atlas/hotspots.json";
 import { sections } from "./help-kb";
+import release from "./release.json";
 
 type Target = {
   id: string;
@@ -59,10 +60,12 @@ function navigation(screen: (typeof spec.screens)[number]) {
   return screen.navRegions;
 }
 
+const imageBase = release.screenshotsBase + "/";
+
 export const screens = spec.screens.map((s) => ({
   ...s,
   navRegions: navigation(s),
-  src: spec.imageBase + s.image,
+  src: imageBase + s.image,
   hotspots: s.hotspots.map(bind),
 }));
 export type Screen = (typeof screens)[number];

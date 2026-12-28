@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import release from "@/data/release.json";
 
 export default function VersionBadge() {
-  const [version, setVersion] = useState("v6.9.0");
+  const [version, setVersion] = useState(release.tag);
 
   useEffect(() => {
     async function fetchVersion() {

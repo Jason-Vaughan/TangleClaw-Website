@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { parse } from "yaml";
 import { pages } from "./help-kb";
+import release from "./release.json";
 
 export function loadTips() {
   return readdirSync("content/tips")
@@ -35,7 +36,7 @@ export function loadTips() {
         tags: (data.tags ?? []) as string[],
         guide: String(data.guide ?? ""),
         snippet: String(data.snippet ?? ""),
-        versionTag: String(data.versionTag ?? "v6.9.0"),
+        versionTag: String(data.versionTag ?? release.tag),
         readTime: String(data.readTime ?? Math.ceil(body.split(/\s+/).length / 200) + " min"),
       };
     });

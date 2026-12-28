@@ -1,4 +1,5 @@
 import Catalog from "./Catalog";
+import release from "@/data/release.json";
 export const metadata = {
   title: "Fleet Pack Marketplace",
   alternates: { canonical: "/marketplace" },
@@ -7,7 +8,7 @@ export const metadata = {
 export default function Marketplace() {
   return (
     <div className="wrap collection">
-      <small>Marketplace · v6.9.0</small>
+      <small>Marketplace · {release.tag}</small>
       <h1>Fleet Packs</h1>
       <p className="lede">
         Start with a team of four or bring your own <code>.fleet.json</code> file into the Guided

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { readFileSync } from "node:fs";
 import Markdown from "react-markdown";
 import { notFound } from "next/navigation";
-import { pages, sections } from "@/data/help-kb";
+import { pages, release, sections } from "@/data/help-kb";
 import { source } from "../../links";
 import { Capture } from "../../components/Captures";
 
@@ -31,7 +31,7 @@ export default async function Guide({ params }: Props) {
   const { slug } = await params;
   const entries = sections.filter((s) => s.pageId === slug);
   if (!entries.length) notFound();
-  const markdown = readFileSync("src/data/help-v690/pages/" + slug + ".md", "utf8");
+  const markdown = readFileSync(release.helpKbDir + "/pages/" + slug + ".md", "utf8");
   const blocks = markdown.trim().split(/\n(?=## )/);
   if (blocks.length !== entries.length) throw Error("Mismatched Help index for " + slug);
   return (
@@ -39,7 +39,7 @@ export default async function Guide({ params }: Props) {
       <Link className="inlineLink" prefetch={false} href="/docs">
         ← All documentation
       </Link>
-      <p className="sync">1:1 Synced with In-App Help · TangleClaw v6.9.0</p>
+      <p className="sync">1:1 Synced with In-App Help · TangleClaw {release.tag}</p>
       {blocks.map((block, i) => {
         const entry = entries[i];
         if (!block.startsWith((i ? "## " : "# ") + entry.heading))

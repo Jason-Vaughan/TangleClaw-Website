@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Markdown from "react-markdown";
 import { loadTips } from "@/data/tips";
+import release from "@/data/release.json";
 import TipList from "./TipList";
 import { website } from "../links";
 
@@ -9,7 +10,7 @@ export default function Tips() {
   const tips = loadTips().map((t) => ({ ...t, content: <Markdown>{t.body}</Markdown> }));
   return (
     <div className="wrap collection">
-      <small>Field notes · v6.9.0</small>
+      <small>Field notes · {release.tag}</small>
       <h1>Power-user tips &amp; tricks</h1>
       <p className="lede">
         Short walkthroughs for running a fleet, sharing a demo and handing off a project.

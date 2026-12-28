@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Expand, Search, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { screenSlug } from "@/data/atlas-links";
 import { atlas } from "@/data/atlas";
+import release from "@/data/release.json";
 import SettingsExplorer from "./SettingsExplorer";
 import { matches } from "../components/Explorer";
 import tour from "../components/FleetTour.module.css";
@@ -82,7 +83,9 @@ function Stage({ number }: { number: number }) {
     <section id="atlas" className={styles.atlas}>
       <div className={styles.heading}>
         <h2>Visual Settings &amp; Menus Atlas</h2>
-        <small>v6.9.0 · {atlas.length} menus</small>
+        <small>
+          {release.tag} · {atlas.length} menus
+        </small>
       </div>
       <div className={styles.bar}>
         <div className={styles.groups} role="group" aria-label="Main window">

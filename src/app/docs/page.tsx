@@ -1,12 +1,13 @@
 import { quickStart, source } from "../links";
 import { Gallery } from "../components/Captures";
 import KnowledgeBase from "./KnowledgeBase";
+import release from "@/data/release.json";
 export const metadata = { title: "Help, CLI & Settings", alternates: { canonical: "/docs" } };
 
 export default function Docs() {
   return (
     <div className="wrap collection">
-      <small className="sync">1:1 Synced with In-App Help · TangleClaw v6.9.0</small>
+      <small className="sync">1:1 Synced with In-App Help · TangleClaw {release.tag}</small>
       <h1>Documentation</h1>
       <p className="lede">
         Agents read this same release of Help locally in TangleClaw. Search 132 sections across
