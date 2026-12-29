@@ -1,6 +1,6 @@
 {
   "schema": "tc.public-help-kb/v1",
-  "version": "6.9.0",
+  "version": "6.9.1",
   "pages": [
     {
       "id": "help-settings",
@@ -303,6 +303,11 @@
           "anchor": "finding-the-setting-behind-a-behaviour",
           "heading": "Finding the setting behind a behaviour",
           "citation": "help-troubleshooting#finding-the-setting-behind-a-behaviour"
+        },
+        {
+          "anchor": "finding-a-tc-command",
+          "heading": "Finding a `tc` command",
+          "citation": "help-troubleshooting#finding-a-tc-command"
         }
       ]
     },
@@ -520,6 +525,11 @@
           "anchor": "wraps-switched-off-wrapdisabled",
           "heading": "Wraps switched off (`wrapDisabled`)",
           "citation": "settings-registry-global#wraps-switched-off-wrapdisabled"
+        },
+        {
+          "anchor": "cross-fleet-project-messages-medusacrossfleetpolicy",
+          "heading": "Cross-fleet project messages (`medusaCrossFleetPolicy`)",
+          "citation": "settings-registry-global#cross-fleet-project-messages-medusacrossfleetpolicy"
         },
         {
           "anchor": "switchboard-delivery-watchdog-medusawatchdog",
@@ -757,6 +767,11 @@
           "anchor": "wrap-merge-method-wrapmergemethod",
           "heading": "Wrap merge method (`wrapMergeMethod`)",
           "citation": "settings-registry-project#wrap-merge-method-wrapmergemethod"
+        },
+        {
+          "anchor": "merge-methods-allowed-by-hand-mergemethods",
+          "heading": "Merge methods allowed by hand (`mergeMethods`)",
+          "citation": "settings-registry-project#merge-methods-allowed-by-hand-mergemethods"
         },
         {
           "anchor": "announce-new-sessions-startupannounceenabled",

@@ -449,6 +449,17 @@ An emergency switch: while true, starting any wrap is refused with WRAP_DISABLED
 - Routes: `GET /api/config`, `PATCH /api/config`
 - Read more: help-continuity#wrapping-a-session
 
+## Cross-fleet project messages (`medusaCrossFleetPolicy`)
+
+With opt-in, projects can explicitly request a send outside their fleet. Blocked disables that exception. Only a signed-in Operator or an authorized Admin-PM can change this setting.
+
+- Key: `medusaCrossFleetPolicy` (global setting, type string)
+- Exposure: api
+- Risk: sensitive
+- Default: `"opt-in"`
+- Routes: `GET /api/config`, `PATCH /api/config/medusa-cross-fleet-policy`
+- Read more: help-advisor-and-discord#switchboard-messages
+
 ## Switchboard delivery watchdog (`medusaWatchdog`)
 
 When an undelivered switchboard message is sent again and when it escalates. A save merges over what is stored. The built-in limits apply while it is absent.

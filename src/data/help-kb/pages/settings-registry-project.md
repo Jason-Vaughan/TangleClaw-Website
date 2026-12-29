@@ -420,6 +420,17 @@ How a wrap's own pull request is merged: squash, merge or rebase. While absent t
 - Routes: none returns or saves it
 - Read more: help-continuity#wrapping-a-session
 
+## Merge methods allowed by hand (`mergeMethods`)
+
+Which merge methods the Integrator may use by hand on this checkout's repository, read by the gh and curl merge-role-guard wrappers. If this setting is absent or null, the repository decides which methods it supports, within any standalone constraint that applies to the caller. A non-empty subset of merge, squash and rebase bounds all three; any other value refuses every method. TangleClaw's own fleet and repository stay true-merge-only whatever this says. Grants no authority: role, hold, review and exact-head gates are unchanged.
+
+- Key: `mergeMethods` (project setting, type array|null)
+- Exposure: file — set it by hand in `.tangleclaw/project.json`; no settings PATCH accepts it
+- Risk: sensitive
+- Default: none is stored; the text above says what happens while it is absent
+- Routes: none returns or saves it
+- Read more: help-settings#project-settings
+
 ## Announce new sessions (`startupAnnounceEnabled`)
 
 Whether a session that starts is announced to the project's other live sessions over the switchboard. While absent it is announced only when the TANGLECLAW_STARTUP_ANNOUNCE_ENABLED environment variable is on.

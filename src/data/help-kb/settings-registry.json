@@ -714,6 +714,22 @@
       "noDefault": true
     },
     {
+      "key": "medusaCrossFleetPolicy",
+      "scope": "global",
+      "title": "Cross-fleet project messages",
+      "summary": "With opt-in, projects can explicitly request a send outside their fleet. Blocked disables that exception. Only a signed-in Operator or an authorized Admin-PM can change this setting.",
+      "type": "string",
+      "exposure": "api",
+      "secret": false,
+      "routes": [
+        "GET /api/config",
+        "PATCH /api/config/medusa-cross-fleet-policy"
+      ],
+      "help": "help-advisor-and-discord#switchboard-messages",
+      "riskLevel": "sensitive",
+      "default": "opt-in"
+    },
+    {
       "key": "medusaWatchdog",
       "scope": "global",
       "title": "Switchboard delivery watchdog",
@@ -1454,6 +1470,20 @@
       "routes": [],
       "help": "help-continuity#wrapping-a-session",
       "riskLevel": "safe",
+      "configFile": ".tangleclaw/project.json",
+      "noDefault": true
+    },
+    {
+      "key": "mergeMethods",
+      "scope": "project",
+      "title": "Merge methods allowed by hand",
+      "summary": "Which merge methods the Integrator may use by hand on this checkout's repository, read by the gh and curl merge-role-guard wrappers. If this setting is absent or null, the repository decides which methods it supports, within any standalone constraint that applies to the caller. A non-empty subset of merge, squash and rebase bounds all three; any other value refuses every method. TangleClaw's own fleet and repository stay true-merge-only whatever this says. Grants no authority: role, hold, review and exact-head gates are unchanged.",
+      "type": "array|null",
+      "exposure": "file",
+      "secret": false,
+      "routes": [],
+      "help": "help-settings#project-settings",
+      "riskLevel": "sensitive",
       "configFile": ".tangleclaw/project.json",
       "noDefault": true
     },

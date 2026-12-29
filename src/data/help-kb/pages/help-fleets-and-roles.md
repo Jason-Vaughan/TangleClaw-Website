@@ -4,6 +4,8 @@ How a set of projects becomes a fleet, who coordinates it, and which roles carry
 
 ## Admin-PM
 
+**Admin Fleet** in the header opens Admin-PM's chat and, under the hood, its terminal. The gear there opens **Admin Fleet Settings**.
+
 Admin-PM leads the Admin Fleet across all projects. In Admin Fleet Settings, choose its access level (`read-only`, `suggest` or `write`), an optional pinned engine, model and effort, its launch mode, its scope and whether it starts at boot. Choose `write` carefully. It gives a persistent agent write access across the fleet.
 
 **May set up projects and fleets** is off by default. Only the Operator can turn it on after reviewing the list of actions. It requires `write` access and an active API token. Save leaves the switch alone. The Operator can turn it off at any time, and lowering access below `write` turns it off automatically.
@@ -22,11 +24,19 @@ Version 2 added the ability to add seats. If the Operator approved an earlier li
 
 Admin-PM must wait for a direct instruction from the Operator in the Operator's own window before archiving or unregistering a project or removing a group member. Discord and other sessions cannot give that instruction. The server checks the switch, access level, API token, authority generation and consent version. It cannot verify who gave the instruction.
 
+A separate action, `medusa-cross-fleet-policy-set`, lets Admin-PM set the global policy for project messages. Send `PATCH /api/config/medusa-cross-fleet-policy` with only `{"medusaCrossFleetPolicy":"blocked"}` or `{"medusaCrossFleetPolicy":"opt-in"}`. The latter restores the default, which requires explicit consent on each send outside the fleet.
+
+Admin-PM needs a current launch binding, an enabled API bearer token and recorded write authority. The request must include the authority generation header with a positive integer matching the current generation. Fleet provisioning alone grants no such right. The action grants no general settings access. The Operator can also use this route with an active signed-in session and CSRF token. Keep the two identities separate. Changes apply to subsequent sends immediately.
+
 ## Fleet coordinators
+
+The **New Project / Fleet Wizard** creates one project, a whole fleet from a template or a specification, or turns a project into a fleet. **Fleet Settings** changes engine, model, effort, launch mode, folder trust and rules for several seats at once, and names the fleet's Primary Decider and its two backups.
 
 A project with `fleetCoordinator` enabled, and an active `project-manager` coordinator role, may provision and govern its own sibling fleet. Only a signed-in operator grants it, through the Fleet Coordinator toggle in Project Settings or `POST /api/tc/fleet/coordinator`. Coordinator roles (`architect`, `project-manager`) are the operator's durable statements of who decides; a rotation may be prepared only under an active role.
 
 ## Reviewer roles and release leases
+
+**Leases** in the header opens **Release Leases**: switch the policy on or off, grant the reviewer roles, and mint, renew or revoke a lease.
 
 Release-qualification receipts are signed by three independent roles: PRR-A, PRR-B and the Architect. The Architect is an operator-granted coordinator role; the two PRR roles are operator grants in the release-lease registry, never inferred from a project's name. Grant both PRR roles before enabling the Release Lease policy; the Release Leases panel's policy card says whether that precondition is met.
 
@@ -39,5 +49,7 @@ Every lane reports its workload (`working`, `waiting-external`, `blocked`, `comp
 Project `tags` filter the project list. The `admin-fleet-utility-seat` tag marks a utility seat that ordinary lists and wizards hide while the Admin Fleet pill keeps it reachable.
 
 ## Groups and shared documents
+
+**Groups** in the header opens **Project groups**. There you create a group, choose its members, folder and documents, and delete it again.
 
 A project group links related projects and can inject shared documents into their engine configs at launch. Lock a shared document before editing its contents, attest the edit, and unlock it so other sessions can proceed.
