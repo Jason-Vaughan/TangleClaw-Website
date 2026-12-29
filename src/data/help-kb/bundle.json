@@ -1,6 +1,6 @@
 {
   "schema": "tc.public-help-kb/v1",
-  "version": "6.9.0",
+  "version": "6.9.1",
   "files": [
     "manifest.json",
     "pages/help-advisor-and-discord.md",
@@ -16,8 +16,8 @@
     "settings-registry.json"
   ],
   "source": {
-    "manualManifestPages": 12,
+    "manualManifestPages": 13,
     "helpPages": 7,
-    "registryEntries": 86
+    "registryEntries": 88
   }
 }
