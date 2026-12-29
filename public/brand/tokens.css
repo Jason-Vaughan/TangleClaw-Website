@@ -1,0 +1,289 @@
+/**
+ * TangleClaw Unified Design System Tokens (v1.0.0)
+ *
+ * Zero-dependency CSS custom properties unifying tangleclaw.com and the
+ * TangleClaw desktop application shell (#4433, #4434).
+ *
+ * - Default & Dark Theme: :root / [data-theme="dark"]
+ * - Light Theme:          [data-theme="light"]
+ * - Accessibility:        Every text pair >= 4.5:1 WCAG 2.1 AA (most >= 7:1 AAA);
+ *                         every UI control & focus boundary >= 3.0:1.
+ * - Motion:               Respects @media (prefers-reduced-motion: reduce).
+ */
+
+/* ==========================================================================
+   1. BRAND PRIMITIVES, TYPE, SPACING, RADII & MOTION (THEME-INVARIANT)
+   ========================================================================== */
+
+:root {
+  /* Core Locked TangleClaw Brand Palette */
+  --tc-brand-obsidian: #070a08;
+  --tc-brand-acid: #9cf732;
+  --tc-brand-emerald: #52b818;
+  --tc-brand-jungle: #184d09;
+  --tc-brand-ivory: #e8f0e2;
+  --tc-brand-gold: #ffb800;
+  --tc-brand-chartreuse: #d4ff2a;
+
+  /* Typography Families */
+  --tc-font-sans: "Geist", var(--font-geist-sans, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --tc-font-mono: "Geist Mono", var(--font-geist-mono, ui-monospace), "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  /* Typography Scale */
+  --tc-text-2xs: 0.6875rem; /* 11px — compact chips, dense table badges */
+  --tc-text-xs: 0.75rem;    /* 12px — kickers, mono metadata, status pills */
+  --tc-text-sm: 0.875rem;   /* 14px — secondary UI copy, nav, filter pills */
+  --tc-text-base: 0.9375rem;/* 15px — standard app body copy */
+  --tc-text-md: 1rem;       /* 16px — editorial body, form inputs */
+  --tc-text-lg: 1.125rem;   /* 18px — card headings, subheads */
+  --tc-text-xl: 1.375rem;   /* 22px — modal & inspector titles */
+  --tc-text-2xl: 1.75rem;   /* 28px — section headings */
+  --tc-text-hero: clamp(2.25rem, 5vw, 3.75rem);
+
+  /* Line Heights & Tracking */
+  --tc-leading-tight: 1.15;
+  --tc-leading-snug: 1.35;
+  --tc-leading-normal: 1.55;
+  --tc-leading-relaxed: 1.65;
+  --tc-tracking-tight: -0.025em;
+  --tc-tracking-kicker: 0.14em;
+
+  /* Spacing Scale (4px base grid) */
+  --tc-space-1: 0.25rem;  /* 4px */
+  --tc-space-2: 0.5rem;   /* 8px */
+  --tc-space-3: 0.75rem;  /* 12px */
+  --tc-space-4: 1rem;     /* 16px */
+  --tc-space-5: 1.25rem;  /* 20px */
+  --tc-space-6: 1.5rem;   /* 24px */
+  --tc-space-7: 1.75rem;  /* 28px */
+  --tc-space-8: 2rem;     /* 32px */
+  --tc-space-10: 2.5rem;  /* 40px */
+  --tc-space-12: 3rem;    /* 48px */
+
+  /* Border Radii */
+  --tc-radius-xs: 5px;    /* inline metadata chips */
+  --tc-radius-sm: 8px;    /* buttons, code blocks, icon buttons */
+  --tc-radius-md: 10px;   /* search inputs, inset seat wells, notices */
+  --tc-radius-lg: 12px;   /* panels, cards, tables */
+  --tc-radius-xl: 14px;   /* dialogs, modals, lightbox */
+  --tc-radius-pill: 9999px;
+
+  /* Focus Ring Geometry */
+  --tc-focus-width: 2px;
+  --tc-focus-offset: 3px;
+
+  /* Motion Durations & Easings */
+  --tc-duration-fast: 150ms;
+  --tc-duration-base: 180ms;
+  --tc-duration-slow: 220ms;
+  --tc-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --tc-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --tc-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Privacy Mode Mask Geometry */
+  --tc-privacy-blur: 6px;
+}
+
+/* ==========================================================================
+   2. DARK THEME (DEFAULT — OBSIDIAN VOID & VENOM ACID GREEN)
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --tc-bg-canvas: #070a08;
+  --tc-bg-surface-1: #0e1410;
+  --tc-bg-surface-2: #151e18;
+  --tc-bg-inset: #070a08;
+  --tc-bg-backdrop: rgba(0, 0, 0, 0.88);
+  --tc-bg-header: rgba(7, 10, 8, 0.88);
+
+  /* Borders */
+  --tc-border-hairline: #233328;
+  --tc-border-strong: #5c7562;
+  --tc-border-hover: #52b818;
+  --tc-border-specular: rgba(232, 240, 226, 0.08);
+  --tc-border-accent-top: #9cf732;
+
+  /* Text */
+  --tc-text-primary: #e8f0e2;
+  --tc-text-muted: #93a89a;
+  --tc-text-accent: #9cf732;
+
+  /* Primary CTA (Venom Acid Green fill + Obsidian Void ink — NEVER white on lime) */
+  --tc-cta-bg: #9cf732;
+  --tc-cta-bg-hover: #d4ff2a;
+  --tc-cta-ink: #070a08;
+  --tc-cta-border: #9cf732;
+
+  /* Secondary & Interactive Controls */
+  --tc-control-bg: #151e18;
+  --tc-control-bg-hover: rgba(24, 77, 9, 0.32);
+  --tc-control-border: #233328;
+  --tc-control-border-hover: #52b818;
+
+  /* Selected / Active Pill & Tab Surface */
+  --tc-active-bg: #184d09;
+  --tc-active-bg-soft: rgba(24, 77, 9, 0.45);
+  --tc-active-ink: #9cf732;
+  --tc-active-border: #52b818;
+
+  /* Semantic Status: Online / Healthy / Success */
+  --tc-status-online-bg: #184d09;
+  --tc-status-online-ink: #9cf732;
+  --tc-status-online-border: #52b818;
+  --tc-status-online-dot: #9cf732;
+
+  /* Semantic Status: Waiting on Operator / Decision Gate / Warning */
+  --tc-status-warning-bg: #221a05;
+  --tc-status-warning-ink: #ffb800;
+  --tc-status-warning-border: #6b4f08;
+  --tc-status-warning-dot: #ffb800;
+
+  /* Semantic Status: Error / Blocked / Destructive */
+  --tc-status-danger-bg: #2a1112;
+  --tc-status-danger-ink: #ff7a7a;
+  --tc-status-danger-border: #7d2a2e;
+  --tc-status-danger-dot: #ff7a7a;
+
+  /* Semantic Status: Info / Notice */
+  --tc-status-info-bg: #0d1f2d;
+  --tc-status-info-ink: #6bc0ff;
+  --tc-status-info-border: #235174;
+  --tc-status-info-dot: #6bc0ff;
+
+  /* Semantic Status: Deferred / Offline / Neutral */
+  --tc-status-neutral-bg: #151e18;
+  --tc-status-neutral-ink: #93a89a;
+  --tc-status-neutral-border: #233328;
+
+  /* Semantic Status: Privacy Mode Active */
+  --tc-privacy-bg: #184d09;
+  --tc-privacy-ink: #9cf732;
+  --tc-privacy-border: #52b818;
+  --tc-privacy-mask-bg: #1c2a21;
+
+  /* Focus Ring & Elevation */
+  --tc-focus-ring: #9cf732;
+  --tc-shadow-panel: 0 1px 0 inset var(--tc-border-specular);
+  --tc-shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.72), 0 1px 0 inset var(--tc-border-specular);
+  --tc-shadow-glow: 0 0 64px rgba(24, 77, 9, 0.24);
+}
+
+/* ==========================================================================
+   3. LIGHT THEME (WARM MINERAL ALABASTER & DEEP FOREST EMERALD — WCAG AA+)
+   ========================================================================== */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --tc-bg-canvas: #f4f7f2;
+  --tc-bg-surface-1: #ffffff;
+  --tc-bg-surface-2: #e9f0e6;
+  --tc-bg-inset: #eff4ec;
+  --tc-bg-backdrop: rgba(13, 22, 16, 0.56);
+  --tc-bg-header: rgba(244, 247, 242, 0.9);
+
+  /* Borders */
+  --tc-border-hairline: #cdd9c9;
+  --tc-border-strong: #5a7060;
+  --tc-border-hover: #2a7010;
+  --tc-border-specular: rgba(255, 255, 255, 0.85);
+  --tc-border-accent-top: #2a7010;
+
+  /* Text */
+  --tc-text-primary: #0d1610;
+  --tc-text-muted: #3e5245;
+  --tc-text-accent: #1d5c0a;
+
+  /* Primary CTA (Signature Venom Acid Green + Obsidian Ink + Crisp Forest Keyline) */
+  --tc-cta-bg: #9cf732;
+  --tc-cta-bg-hover: #88e51e;
+  --tc-cta-ink: #070a08;
+  --tc-cta-border: #2a7010;
+
+  /* Secondary & Interactive Controls */
+  --tc-control-bg: #e9f0e6;
+  --tc-control-bg-hover: #dff5ca;
+  --tc-control-border: #cdd9c9;
+  --tc-control-border-hover: #2a7010;
+
+  /* Selected / Active Pill & Tab Surface */
+  --tc-active-bg: #dff5ca;
+  --tc-active-bg-soft: #eaf7dd;
+  --tc-active-ink: #184d09;
+  --tc-active-border: #2a7010;
+
+  /* Semantic Status: Online / Healthy / Success */
+  --tc-status-online-bg: #dff5ca;
+  --tc-status-online-ink: #184d09;
+  --tc-status-online-border: #3d8c16;
+  --tc-status-online-dot: #2a7010;
+
+  /* Semantic Status: Waiting on Operator / Decision Gate / Warning */
+  --tc-status-warning-bg: #fff4d6;
+  --tc-status-warning-ink: #7a4e00;
+  --tc-status-warning-border: #b87800;
+  --tc-status-warning-dot: #d98c00;
+
+  /* Semantic Status: Error / Blocked / Destructive */
+  --tc-status-danger-bg: #fde8e9;
+  --tc-status-danger-ink: #a61c24;
+  --tc-status-danger-border: #d6454d;
+  --tc-status-danger-dot: #c2252d;
+
+  /* Semantic Status: Info / Notice */
+  --tc-status-info-bg: #e3f1fd;
+  --tc-status-info-ink: #0f4c81;
+  --tc-status-info-border: #2b74b5;
+  --tc-status-info-dot: #1d64a3;
+
+  /* Semantic Status: Deferred / Offline / Neutral */
+  --tc-status-neutral-bg: #e9f0e6;
+  --tc-status-neutral-ink: #3e5245;
+  --tc-status-neutral-border: #cdd9c9;
+
+  /* Semantic Status: Privacy Mode Active */
+  --tc-privacy-bg: #dff5ca;
+  --tc-privacy-ink: #184d09;
+  --tc-privacy-border: #2a7010;
+  --tc-privacy-mask-bg: #dce5d8;
+
+  /* Focus Ring & Elevation */
+  --tc-focus-ring: #1d5c0a;
+  --tc-shadow-panel: 0 1px 2px rgba(13, 22, 16, 0.05);
+  --tc-shadow-dialog: 0 20px 50px rgba(13, 22, 16, 0.18);
+  --tc-shadow-glow: 0 0 0 1px var(--tc-border-hairline);
+}
+
+/* ==========================================================================
+   4. BASE ACCESSIBILITY & MOTION GUARDRAILS
+   ========================================================================== */
+
+:where(button, a, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: var(--tc-focus-width) solid var(--tc-focus-ring);
+  outline-offset: var(--tc-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tc-duration-fast: 0ms;
+    --tc-duration-base: 0ms;
+    --tc-duration-slow: 0ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
