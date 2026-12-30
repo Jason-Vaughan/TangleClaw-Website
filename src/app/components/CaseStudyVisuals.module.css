@@ -294,6 +294,10 @@
   vertical-align: top;
 }
 
+.compactTableWrap code {
+  white-space: nowrap;
+}
+
 @media (max-width: 759px) {
   .compactTableWrap table {
     min-width: 580px;

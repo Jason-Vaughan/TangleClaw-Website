@@ -25,23 +25,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check Pacific Time hour & Tuesday scheduled queue
+      - name: Check Pacific Time DST slot & Tuesday scheduled queue
         id: queue
         env:
           EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
           FORCE_REBUILD: ${{ github.event.inputs.force_rebuild }}
         run: |
           node <<'JS'
           const fs = require("node:fs");
           const path = require("node:path");
-          const { execFileSync } = require("node:child_process");
 
           const now = new Date();
-          const ptHour = new Intl.DateTimeFormat("en-US", {
+          const tzParts = new Intl.DateTimeFormat("en-US", {
             timeZone: "America/Los_Angeles",
-            hour: "2-digit",
-            hour12: false,
-          }).format(now);
+            timeZoneName: "shortOffset",
+          }).formatToParts(now);
+          const ptOffset = tzParts.find((p) => p.type === "timeZoneName")?.value ?? "";
           const todayPT = new Intl.DateTimeFormat("en-CA", {
             timeZone: "America/Los_Angeles",
             year: "numeric",
@@ -53,10 +53,18 @@ jobs:
           const setOut = (k, v) => fs.appendFileSync(out, `${k}=${v}\n`);
           setOut("today_pt", todayPT);
 
-          if (process.env.EVENT_NAME === "schedule" && ptHour !== "06") {
-            console.log(`Skipping non-6AM PT DST slot (current PT hour: ${ptHour}, date: ${todayPT}).`);
-            setOut("should_deploy", "false");
-            process.exit(0);
+          // DST-safe, cron-jitter-immune slot gate:
+          // PDT (GMT-7) -> 6:00 AM PT is 13:00 UTC ("0 13 * * 2")
+          // PST (GMT-8) -> 6:00 AM PT is 14:00 UTC ("0 14 * * 2")
+          if (process.env.EVENT_NAME === "schedule") {
+            const expectedCron = ptOffset === "GMT-7" ? "0 13 * * 2" : "0 14 * * 2";
+            if (process.env.EVENT_SCHEDULE !== expectedCron) {
+              console.log(
+                `Skipping non-matching DST slot (schedule="${process.env.EVENT_SCHEDULE}", expected="${expectedCron}" for ${ptOffset}, date=${todayPT}).`,
+              );
+              setOut("should_deploy", "false");
+              process.exit(0);
+            }
           }
 
           const dir = path.resolve("content/case-studies");
@@ -73,7 +81,7 @@ jobs:
               const status = statusMatch?.[1];
               const publishedAt = dateMatch?.[1];
               const title = titleMatch?.[1] ?? file.replace(/\.md$/, "");
-              if (status === "scheduled" && publishedAt <= todayPT) {
+              if (status === "scheduled" && publishedAt === todayPT) {
                 due.push({ slug: file.replace(/\.md$/, ""), title, publishedAt });
               }
             }

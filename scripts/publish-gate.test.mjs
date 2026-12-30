@@ -92,4 +92,20 @@ describe("Pacific Time publish-gate visibility matrix", () => {
       "draft-preview",
     );
   });
+
+  it("matches exact DST offset cron slots cleanly regardless of GitHub Actions jitter", () => {
+    const getExpectedCron = (date) => {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Los_Angeles",
+        timeZoneName: "shortOffset",
+      }).formatToParts(date);
+      const offset = parts.find((p) => p.type === "timeZoneName")?.value ?? "";
+      return offset === "GMT-7" ? "0 13 * * 2" : "0 14 * * 2";
+    };
+
+    // Jan 5, 2027 is PST (GMT-8) — even if cron runs late at 15:15 UTC (07:15 PT), slot stays "0 14 * * 2"
+    assert.equal(getExpectedCron(new Date("2027-01-05T15:15:00Z")), "0 14 * * 2");
+    // Jul 6, 2027 is PDT (GMT-7) — even if cron runs late at 14:15 UTC (07:15 PT), slot stays "0 13 * * 2"
+    assert.equal(getExpectedCron(new Date("2027-07-06T14:15:00Z")), "0 13 * * 2");
+  });
 });

@@ -68,6 +68,9 @@ export function buildPageMetadata(input: PageMetadataInput): Metadata {
     ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: {
       canonical: path,
+      types: {
+        "application/rss+xml": [{ url: "/rss.xml", title: "TangleClaw in Action RSS" }],
+      },
     },
     openGraph: {
       type: ogType,
