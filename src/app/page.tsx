@@ -2,11 +2,27 @@ import Link from "next/link";
 import { ArrowRight, Check, X, Boxes, BookOpen, Lightbulb, Compass } from "lucide-react";
 import { Brand } from "./components/Brand";
 import AtlasSpotlight from "./components/AtlasSpotlight";
+import InActionSpotlight from "./components/InActionSpotlight";
+import JsonLd from "./components/JsonLd";
 import FleetTour from "./components/FleetTour";
 import FleetTopologyDiagram from "./components/FleetTopologyDiagram";
 import release from "@/data/release.json";
+import {
+  buildPageMetadata,
+  buildSoftwareApplicationJsonLd,
+  DEFAULT_SITE_DESCRIPTION,
+} from "@/lib/seo";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = buildPageMetadata({
+  description: DEFAULT_SITE_DESCRIPTION,
+  path: "/",
+  keywords: [
+    "multi-engine AI coding fleet",
+    "AI agent orchestration macOS",
+    "Claude Code Codex orchestrator",
+    "TangleClaw",
+  ],
+});
 
 const portals = [
   [Compass, "Setup", "Install and launch a fleet", "/setup"],
@@ -55,6 +71,7 @@ const comparisons = [
 export default function Home() {
   return (
     <div className="wrap landing">
+      <JsonLd data={buildSoftwareApplicationJsonLd()} />
       <div className="firstLook">
         <div className="hero">
           <Brand hero />
@@ -100,6 +117,7 @@ export default function Home() {
         </div>
       </section>
       <AtlasSpotlight />
+      <InActionSpotlight />
       <nav aria-label="Explore TangleClaw" className="portals">
         {portals.map(([Icon, title, copy, href]) => (
           <Link

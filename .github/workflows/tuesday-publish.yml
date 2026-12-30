@@ -1,0 +1,140 @@
+name: Tuesday 6:00 AM PT Case Study Publish
+
+on:
+  schedule:
+    # Run at both 13:00 UTC (PDT) and 14:00 UTC (PST) every Tuesday;
+    # the America/Los_Angeles hour guard below skips the non-matching DST hour.
+    - cron: "0 13 * * 2"
+    - cron: "0 14 * * 2"
+  workflow_dispatch:
+    inputs:
+      force_rebuild:
+        description: "Trigger Vercel Production rebuild even if no post is dated today PT"
+        required: false
+        default: "false"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish-tuesday:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Pacific Time hour & Tuesday scheduled queue
+        id: queue
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          FORCE_REBUILD: ${{ github.event.inputs.force_rebuild }}
+        run: |
+          node <<'JS'
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const { execFileSync } = require("node:child_process");
+
+          const now = new Date();
+          const ptHour = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Los_Angeles",
+            hour: "2-digit",
+            hour12: false,
+          }).format(now);
+          const todayPT = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "America/Los_Angeles",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+          }).format(now);
+
+          const out = process.env.GITHUB_OUTPUT;
+          const setOut = (k, v) => fs.appendFileSync(out, `${k}=${v}\n`);
+          setOut("today_pt", todayPT);
+
+          if (process.env.EVENT_NAME === "schedule" && ptHour !== "06") {
+            console.log(`Skipping non-6AM PT DST slot (current PT hour: ${ptHour}, date: ${todayPT}).`);
+            setOut("should_deploy", "false");
+            process.exit(0);
+          }
+
+          const dir = path.resolve("content/case-studies");
+          const due = [];
+          if (fs.existsSync(dir)) {
+            for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".md")).sort()) {
+              const raw = fs.readFileSync(path.join(dir, file), "utf8");
+              const m = raw.match(/^---\r?\n([\s\S]+?)\r?\n---/);
+              if (!m) continue;
+              const fm = m[1];
+              const statusMatch = fm.match(/^status:\s*["']?([a-z-]+)["']?\s*$/m);
+              const dateMatch = fm.match(/^publishedAt:\s*["']?(\d{4}-\d{2}-\d{2})["']?\s*$/m);
+              const titleMatch = fm.match(/^title:\s*["']?(.+?)["']?\s*$/m);
+              const status = statusMatch?.[1];
+              const publishedAt = dateMatch?.[1];
+              const title = titleMatch?.[1] ?? file.replace(/\.md$/, "");
+              if (status === "scheduled" && publishedAt <= todayPT) {
+                due.push({ slug: file.replace(/\.md$/, ""), title, publishedAt });
+              }
+            }
+          }
+
+          const force = process.env.FORCE_REBUILD === "true";
+          if (due.length === 0 && !force) {
+            console.log(`No scheduled posts queued for ${todayPT} PT.`);
+            setOut("should_deploy", "false");
+            process.exit(0);
+          }
+
+          console.log(`Triggering production rebuild for ${todayPT} PT. Due posts:`, due);
+          setOut("should_deploy", "true");
+          setOut("due_titles", due.map((d) => d.title).join(" | ") || "Manual rebuild");
+          setOut("due_slugs", due.map((d) => d.slug).join(", "));
+          JS
+
+      - name: Trigger Vercel Production Deploy Hook
+        if: steps.queue.outputs.should_deploy == 'true'
+        env:
+          DEPLOY_HOOK: ${{ secrets.VERCEL_PROD_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::warning::VERCEL_PROD_DEPLOY_HOOK_URL secret is not configured. Skipping deploy hook."
+            exit 0
+          fi
+          curl -fsS -X POST "$DEPLOY_HOOK" >/dev/null
+          echo "Vercel Production rebuild triggered cleanly."
+
+      - name: Notify Operator via Discord (HITL)
+        if: steps.queue.outputs.should_deploy == 'true'
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_EDITORIAL_WEBHOOK_URL }}
+          TODAY_PT: ${{ steps.queue.outputs.today_pt }}
+          DUE_TITLES: ${{ steps.queue.outputs.due_titles }}
+          DUE_SLUGS: ${{ steps.queue.outputs.due_slugs }}
+        run: |
+          node <<'JS'
+          const webhook = process.env.WEBHOOK?.trim();
+          if (!webhook) {
+            console.log("No editorial Discord webhook configured. Skipping HITL ping.");
+            process.exit(0);
+          }
+          const payload = {
+            allowed_mentions: { parse: [] },
+            embeds: [{
+              title: `TangleClaw Tuesday Publish Triggered (${process.env.TODAY_PT} PT)`,
+              url: "https://tangleclaw.com/case-studies",
+              description: `${process.env.DUE_TITLES}\n\nProduction rebuild triggered — ready for HITL social/newsletter distribution.`,
+              color: 0x9cf732,
+              footer: { text: `TangleClaw in Action · ${process.env.DUE_SLUGS || "manual"}` }
+            }]
+          };
+          fetch(webhook, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            redirect: "error",
+            signal: AbortSignal.timeout(10000)
+          }).then((res) => {
+            if (!res.ok) console.log("::warning::Discord returned HTTP " + res.status);
+          }).catch(() => console.log("::warning::Discord ping failed."));
+          JS

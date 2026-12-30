@@ -1,0 +1,131 @@
+.card {
+  background: var(--tc-surface-1);
+  border: 1px solid var(--tc-border);
+  border-left: 3px solid var(--tc-acid);
+  border-radius: 12px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card h3 {
+  margin: 8px 0 8px;
+  font-size: 1.2rem;
+  color: var(--tc-ivory);
+}
+
+.copy {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--tc-muted);
+}
+
+.form {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  align-items: stretch;
+}
+
+.input {
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #5c7562;
+  background: var(--tc-obsidian);
+  color: var(--tc-ivory);
+  font-size: 1rem;
+}
+
+.input::placeholder {
+  color: var(--tc-muted);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--tc-acid);
+  outline-offset: 2px;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.footerRow {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: 22px;
+}
+
+.statusIdle {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--tc-muted);
+}
+
+.statusOk {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--tc-acid);
+}
+
+.statusErr {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--tc-gold);
+}
+
+.rssLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--tc-muted);
+  white-space: nowrap;
+}
+
+.rssLink:hover,
+.rssLink:focus-visible {
+  color: var(--tc-acid);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 18px;
+  }
+
+  .form {
+    flex-direction: column;
+  }
+
+  .form .button {
+    width: 100%;
+  }
+}

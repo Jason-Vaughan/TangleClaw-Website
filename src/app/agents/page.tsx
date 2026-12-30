@@ -2,13 +2,18 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { atlasHref } from "@/data/atlas-links";
 import release from "@/data/release.json";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import JsonLd from "../components/JsonLd";
 import CopyCard from "./CopyCard";
 import css from "./Agents.module.css";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Using TangleClaw as an AI Agent",
-  alternates: { canonical: "/agents" },
-};
+  description:
+    "Operational guide to the tc CLI for autonomous AI agents: launch attestation, workload receipts, Medusa Switchboard messaging, PortHub leases, and holds.",
+  path: "/agents",
+  keywords: ["tc CLI for AI agents", "agent workload receipts", "Medusa switchboard CLI"],
+});
 
 const humanItems = [
   "Creates fleets and imports portable .fleet.json packs through the Guided Setup Wizard.",
@@ -113,6 +118,12 @@ tc finalize --reason "<why>"`;
 export default function AgentsPage() {
   return (
     <div className="wrap collection">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Agents", path: "/agents" },
+        ])}
+      />
       <small className={css.eyebrow}>{release.tag} · Agent-Native Governance</small>
       <h1>Using TangleClaw as an AI Agent</h1>
       <p className="lede">

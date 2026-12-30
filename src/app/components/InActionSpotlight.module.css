@@ -1,0 +1,136 @@
+.spotlight {
+  background: var(--tc-surface-1);
+  border: 1px solid var(--tc-border);
+  border-left: 3px solid var(--tc-acid);
+  border-radius: 12px;
+  padding: 24px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.left,
+.right {
+  min-width: 0;
+}
+
+.kickerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.spotlight h2 {
+  font-size: 1.35rem;
+  margin: 10px 0 8px;
+  color: var(--tc-ivory);
+}
+
+.left p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--tc-muted);
+}
+
+.badgeAcid,
+.badgeGold {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.badgeAcid {
+  background: var(--tc-jungle);
+  border-color: var(--tc-emerald);
+  color: var(--tc-acid);
+}
+
+.badgeGold {
+  background: #221a05;
+  border-color: rgba(255, 184, 0, 0.45);
+  color: var(--tc-gold);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.metricTile {
+  background: var(--tc-obsidian);
+  border: 1px solid var(--tc-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.valAcid,
+.valGold {
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.valAcid {
+  color: var(--tc-acid);
+}
+
+.valGold {
+  color: var(--tc-gold);
+}
+
+.metricTile span {
+  font-size: 0.72rem;
+  color: var(--tc-muted);
+  line-height: 1.25;
+}
+
+.teaserNote {
+  background: var(--tc-obsidian);
+  border: 1px solid var(--tc-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--tc-muted);
+}
+
+.actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 860px) {
+  .spotlight {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 639px) {
+  .spotlight {
+    padding: 18px;
+  }
+
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,61 @@
+name: Submit a Case Study
+description: Share an evidence-backed build, benchmark audit, or fleet field note for TangleClaw in Action.
+title: "[Case Study] "
+labels: ["case-study-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        **Public-Privacy Notice:** This submission is a public GitHub issue. Omit private file paths,
+        tailnet hostnames, credentials, API keys, and NDA-restricted client details.
+  - type: input
+    id: project_title
+    attributes:
+      label: Project / System Name & Working Case Study Title
+      placeholder: e.g., Multi-Engine Benchmark Fleet for SQLite Graph Memory
+    validations:
+      required: true
+  - type: input
+    id: repo_or_url
+    attributes:
+      label: Public Repo, Live URL, or Benchmark Link
+      placeholder: https://github.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: fleet_setup
+    attributes:
+      label: Fleet Composition & Engines Used
+      description: List seat roles, engines (Claude Code, Codex, Grok Build, Antigravity, Aider, OpenClaw), and TangleClaw version.
+      placeholder: e.g., 5 seats on TangleClaw v6.9.1 (PM, Architect, 2 Builders, Adversarial PRR)
+    validations:
+      required: true
+  - type: textarea
+    id: problem_and_evidence
+    attributes:
+      label: What You Built, What Failed First & Verifiable Evidence
+      description: Link merged PRs, reproducible scripts, CI logs, or before/after diffs. Failed attempts and killed ideas make the story stronger.
+    validations:
+      required: true
+  - type: dropdown
+    id: verification_type
+    attributes:
+      label: Verification & Provenance Type
+      options:
+        - CI-reproduced / public test suite
+        - Self-reported with reproducible scripts
+        - Production field note / architecture walkthrough
+    validations:
+      required: true
+  - type: textarea
+    id: known_limits
+    attributes:
+      label: Known Limitations, Caveats, or Trade-Offs
+      description: Document where the system broke, compute cost, or open edge cases. We publish limits alongside headlines.
+  - type: checkboxes
+    id: privacy_confirm
+    attributes:
+      label: Privacy & Evidence Confirmation
+      options:
+        - label: I confirm this submission contains zero secrets, credentials, private hostnames, or confidential data.
+          required: true

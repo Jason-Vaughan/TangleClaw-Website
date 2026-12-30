@@ -2,11 +2,17 @@ import Link from "next/link";
 import { Capture, Walkthrough } from "../components/Captures";
 import { quickStart } from "../links";
 import release from "@/data/release.json";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import JsonLd from "../components/JsonLd";
 import TaskWalkthroughs from "./TaskWalkthroughs";
-export const metadata = {
+
+export const metadata = buildPageMetadata({
   title: "Getting Started & Setup Guide",
-  alternates: { canonical: "/setup" },
-};
+  description:
+    "Install TangleClaw on macOS, configure supported AI coding CLIs, launch your first 4-seat fleet, and verify governance and approval controls.",
+  path: "/setup",
+  keywords: ["install TangleClaw", "AI coding fleet setup macOS", "multi-agent CLI setup"],
+});
 const tour = [
   [
     "Share your screen privately",
@@ -32,6 +38,12 @@ const tour = [
 export default function Setup() {
   return (
     <div className="wrap collection">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Setup", path: "/setup" },
+        ])}
+      />
       <small>{release.tag} · macOS</small>
       <h1>Getting Started &amp; Setup Guide</h1>
       <p className="lede">
