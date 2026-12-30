@@ -34,7 +34,7 @@ TangleClaw (`v6.9.0+`) is an open-source (MIT), local-first multi-engine AI flee
 | **Official Wordmark** | [`public/logo-text.png`](../public/logo-text.png) | `1668×292` PNG | Navigation headers, docs, video end-cards |
 | **Apple Touch / App Icon** | [`public/apple-touch-icon.png`](../public/apple-touch-icon.png) | `180×180` opaque PNG | iOS Home Screen (`132×132` emblem with `24px` / `13.3%` safe inset clearing the ~`22.37%` iOS squircle mask, zero alpha corners) |
 | **OpenGraph Social Card** | [`public/og/tangleclaw-og-v1.png`](../public/og/tangleclaw-og-v1.png) | `1200×630` opaque PNG | OpenGraph, Twitter/X (`summary_large_image`), iMessage previews |
-| **Visual Works, LLC Ribbon** | [`public/visual-works-ribbon.png`](../public/visual-works-ribbon.png) | `162×50` (`@3x`) RGBA | Footer/credit co-brand lockup rendered at `45×14` CSS px, zero box/background |
+| **Visual Works, LLC Ribbon** | [`public/visual-works-ribbon.svg`](../public/visual-works-ribbon.svg) | Pure Vector SVG (`2.95:1`) | Footer/credit co-brand lockup rendered at `42×14` CSS px, zero box/background |
 
 ### Clear-Space & Minimum Sizes
 
@@ -45,7 +45,7 @@ TangleClaw (`v6.9.0+`) is an open-source (MIT), local-first multi-engine AI flee
 ### Usage Discipline (DO / DON'T)
 
 - **DO** mount marks on matte dark surfaces (`#070a08` / `#0e1410`) or clean WCAG-AA Light surfaces (`#f4f7f2` / `#ffffff`) while preserving clear-space and exact aspect ratio.
-- **DO** pair the **Visual Works, LLC** transparent blue ribbon (`visual-works-ribbon.png`, rendered `45×14` with zero backdrop) with Ivory link text `Visual Works, LLC ↗` pointing to [https://visualworksllc.com/](https://visualworksllc.com/) in footer and attribution credits.
+- **DO** pair the **Visual Works, LLC** pure-vector blue ribbon (`visual-works-ribbon.svg`, rendered `42×14` at `2.95:1` with zero backdrop) with Ivory link text `Visual Works, LLC ↗` pointing to [https://visualworksllc.com/](https://visualworksllc.com/) in footer and attribution credits.
 - **DON'T** stretch, rotate, add neon strokes, recolor outside the locked palette, or mount the emblem inside an opaque white box on dark backgrounds.
 - **DON'T** place white text on `#9cf732` Venom Acid Green fills, crop the Ouroboros head or fangs, or invent custom mascot variants.
 

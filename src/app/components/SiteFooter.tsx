@@ -43,10 +43,10 @@ export default function SiteFooter() {
               rel="noopener noreferrer"
             >
               <Image
-                src="/visual-works-ribbon.png"
+                src="/visual-works-ribbon.svg"
                 alt=""
                 aria-hidden="true"
-                width={45}
+                width={42}
                 height={14}
                 unoptimized
                 className="vw-mark"

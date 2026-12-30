@@ -214,9 +214,9 @@ export default function BrandPage() {
           <article className={css.markCard}>
             <div className={css.markStage}>
               <Image
-                src="/visual-works-ribbon.png"
-                alt="Visual Works, LLC transparent blue ribbon mark"
-                width={90}
+                src="/visual-works-ribbon.svg"
+                alt="Visual Works, LLC pure-vector blue ribbon mark"
+                width={83}
                 height={28}
                 unoptimized
                 className={css.markImgRibbon}
@@ -225,10 +225,10 @@ export default function BrandPage() {
             <div className={css.markBody}>
               <div className={css.markTop}>
                 <h3>Visual Works, LLC Co-Brand Ribbon</h3>
-                <span className="tag">162×50 @3x RGBA</span>
+                <span className="tag">Pure Vector SVG (2.95:1)</span>
               </div>
               <p>
-                Rendered at <code>45×14</code> CSS px with zero box or backdrop alongside Ivory{" "}
+                Rendered at <code>42×14</code> CSS px with zero box or backdrop alongside Ivory{" "}
                 <code>Visual Works, LLC ↗</code> linking to{" "}
                 <a
                   className="inlineLink"
@@ -241,9 +241,9 @@ export default function BrandPage() {
                 .
               </p>
               <div className={css.markFooter}>
-                <span className={css.markPath}>/visual-works-ribbon.png</span>
-                <a className="button small" href="/visual-works-ribbon.png" download>
-                  Download PNG
+                <span className={css.markPath}>/visual-works-ribbon.svg</span>
+                <a className="button small" href="/visual-works-ribbon.svg" download>
+                  Download SVG
                 </a>
               </div>
             </div>
@@ -280,7 +280,7 @@ export default function BrandPage() {
                 ratio.
               </li>
               <li>
-                Pair the Visual Works, LLC ribbon (<code>45×14</code>, transparent) directly inline
+                Pair the Visual Works, LLC ribbon (<code>42×14</code>, pure-vector SVG) directly inline
                 with Ivory link copy in footers and end-cards.
               </li>
             </ul>
@@ -578,10 +578,10 @@ export default function BrandPage() {
           </div>
           <div className={css.attrBadge}>
             <Image
-              src="/visual-works-ribbon.png"
+              src="/visual-works-ribbon.svg"
               alt=""
               aria-hidden="true"
-              width={68}
+              width={62}
               height={21}
               unoptimized
             />
