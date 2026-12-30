@@ -26,6 +26,11 @@ export const metadata: Metadata = {
     template: "%s | TangleClaw",
   },
   description: siteDescription,
+  alternates: {
+    types: {
+      "application/rss+xml": [{ url: "/rss.xml", title: "TangleClaw in Action RSS" }],
+    },
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

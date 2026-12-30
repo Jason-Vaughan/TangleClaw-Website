@@ -1,11 +1,11 @@
-name: Notify Discord of a new tip
+name: Notify Discord of a new tip or case study submission
 on:
   issues:
     types: [opened]
 permissions: {}
 jobs:
   notify:
-    if: contains(github.event.issue.labels.*.name, 'tip-submission')
+    if: contains(github.event.issue.labels.*.name, 'tip-submission') || contains(github.event.issue.labels.*.name, 'case-study-submission')
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
@@ -20,10 +20,11 @@ jobs:
             process.exit(0);
           }
           const { issue } = JSON.parse(require("node:fs").readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
+          const isCaseStudy = (issue.labels || []).some((l) => l.name === "case-study-submission");
           const payload = {
             allowed_mentions: { parse: [] },
             embeds: [{
-              title: "Tip submission #" + issue.number,
+              title: (isCaseStudy ? "Case study submission #" : "Tip submission #") + issue.number,
               url: issue.html_url,
               description: issue.title.slice(0, 256),
               color: 0x9cf732,

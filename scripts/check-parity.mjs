@@ -14,6 +14,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, relative, resolve } from "node:path";
+import { parse as parseYaml } from "yaml";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const FORBIDDEN_PNG_CHUNKS = new Set(["eXIf", "tEXt", "iTXt", "zTXt", "tIME"]);
@@ -514,6 +515,107 @@ function checkBrandKit(errors) {
 }
 
 /**
+ * Check whether a file is an Ecosystem case study Markdown file permitted to reference
+ * sibling Visual Works ecosystem products (such as TangleArk) strictly in editorial spotlights.
+ *
+ * @param {string} relPath - Repo-relative POSIX-normalized path.
+ * @param {string} text - Raw file contents.
+ * @returns {boolean} True only for content/case-studies/*.md declaring category: Ecosystem.
+ */
+function isEcosystemCaseStudy(relPath, text) {
+  const normalized = relPath.replace(/\\/g, "/");
+  if (!normalized.startsWith("content/case-studies/") || !normalized.endsWith(".md")) {
+    return false;
+  }
+  const fmMatch = text.match(/^---\r?\n([\s\S]+?)\r?\n---\r?\n/);
+  if (!fmMatch) return false;
+  try {
+    const data = parseYaml(fmMatch[1]);
+    return data?.category === "Ecosystem";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Validate YAML frontmatter schema for every Markdown file under content/case-studies/.
+ *
+ * @param {string[]} errors - Mutable list of parity failure messages.
+ * @returns {number} Count of validated case study markdown files.
+ */
+function checkCaseStudies(errors) {
+  const dir = join(ROOT, "content", "case-studies");
+  if (!existsSync(dir)) return 0;
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith(".md"))
+    .sort();
+  const validStatuses = new Set(["published", "scheduled", "draft"]);
+  const validFormats = new Set(["case-study", "field-note", "dispatch"]);
+  const validVerif = new Set([
+    "ci-reproduced",
+    "self-reported",
+    "audited-internal",
+    "operator-verified",
+  ]);
+  const isoDateRe = /^\d{4}-\d{2}-\d{2}$/;
+
+  for (const file of files) {
+    const rel = join("content", "case-studies", file);
+    const raw = readFileSync(join(dir, file), "utf8");
+    const match = raw.match(/^---\r?\n([\s\S]+?)\r?\n---\r?\n([\s\S]+)$/);
+    if (!match) {
+      errors.push(`${rel}: missing YAML frontmatter or markdown body`);
+      continue;
+    }
+    let data;
+    try {
+      data = parseYaml(match[1]);
+    } catch (err) {
+      errors.push(`${rel}: invalid YAML frontmatter (${err.message})`);
+      continue;
+    }
+    for (const req of [
+      "title",
+      "subtitle",
+      "summary",
+      "publishedAt",
+      "status",
+      "format",
+      "category",
+      "verificationStatus",
+      "verificationNote",
+      "author",
+    ]) {
+      if (typeof data?.[req] !== "string" || !data[req].trim()) {
+        errors.push(`${rel}: missing required frontmatter field "${req}"`);
+      }
+    }
+    if (typeof data?.publishedAt === "string" && !isoDateRe.test(data.publishedAt.trim())) {
+      errors.push(`${rel}: publishedAt "${data.publishedAt}" must be YYYY-MM-DD`);
+    }
+    if (data?.status && !validStatuses.has(data.status)) {
+      errors.push(`${rel}: invalid status "${data.status}"`);
+    }
+    if (data?.format && !validFormats.has(data.format)) {
+      errors.push(`${rel}: invalid format "${data.format}"`);
+    }
+    if (data?.verificationStatus && !validVerif.has(data.verificationStatus)) {
+      errors.push(`${rel}: invalid verificationStatus "${data.verificationStatus}"`);
+    }
+    if (typeof data?.summary === "string" && data.summary.trim().length > 165) {
+      errors.push(`${rel}: summary exceeds 165 chars (${data.summary.trim().length})`);
+    }
+    if (!Array.isArray(data?.tags) || data.tags.length < 2) {
+      errors.push(`${rel}: tags must contain at least 2 entries`);
+    }
+    if (!Array.isArray(data?.metrics) || data.metrics.length < 2) {
+      errors.push(`${rel}: metrics must contain at least 2 entries`);
+    }
+  }
+  return files.length;
+}
+
+/**
  * Scan committed text files in public/, src/data/, content/, and docs/ for privacy or retired-label leaks.
  * @param {string[]} errors - Mutable list of parity failure messages.
  * @returns {number} Number of text files scanned.
@@ -534,7 +636,11 @@ function checkPrivacyLeaks(errors) {
       scanned += 1;
       const rel = relative(ROOT, filePath);
       const text = readFileSync(filePath, "utf8");
+      const allowEcosystemRef = isEcosystemCaseStudy(rel, text);
       for (const { name, regex } of PRIVACY_PATTERNS) {
+        if (allowEcosystemRef && name === "Unrelated TangleArk reference") {
+          continue;
+        }
         const match = text.match(regex);
         if (match) {
           errors.push(`Privacy/terminology leak (${name}) in ${rel}: matched "${match[0]}"`);
@@ -560,6 +666,7 @@ function main() {
   const media = checkScreenshotsAndPngs(release, errors);
   const hs = checkHotspots(release, kb.sectionByCitation, errors);
   const brandCount = checkBrandKit(errors);
+  const caseStudyCount = checkCaseStudies(errors);
   const privacyScanned = checkPrivacyLeaks(errors);
 
   if (errors.length > 0) {
@@ -574,7 +681,7 @@ function main() {
     `Parity check PASSED (${release.tag} @ ${release.commit}): ` +
       `${kb.pageCount} help pages, ${media.screenshotCount} manifest screenshots (${media.pngCheckedCount} PNGs metadata-clean), ` +
       `${hs.screenCount} atlas screens, ${hs.hotspotCount} hotspots, ${hs.navRegionCount} navRegions, ` +
-      `${hs.registryKeyCount} registry keys, ${brandCount} brand kit artifacts, ${privacyScanned} files privacy-clean.`,
+      `${hs.registryKeyCount} registry keys, ${brandCount} brand kit artifacts, ${caseStudyCount} case studies, ${privacyScanned} files privacy-clean.`,
   );
 }
 

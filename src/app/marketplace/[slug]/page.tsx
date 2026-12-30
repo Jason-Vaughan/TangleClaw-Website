@@ -3,6 +3,8 @@ import Link from "next/link";
 import { LockKeyhole } from "lucide-react";
 import { notFound } from "next/navigation";
 import { packs } from "@/data/fleet-packs";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import JsonLd from "../../components/JsonLd";
 import Inspector from "../Inspector";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -12,10 +14,18 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  return {
-    title: packs.find((p) => p.id === slug)?.name,
-    alternates: { canonical: "/marketplace/" + slug },
-  };
+  const pack = packs.find((p) => p.id === slug);
+  if (!pack) return {};
+  const desc = `${pack.summary} ${pack.roles.length} seats supporting ${pack.engines.join(", ")}.`.slice(
+    0,
+    158,
+  );
+  return buildPageMetadata({
+    title: `${pack.name} Fleet Pack`,
+    description: desc,
+    path: `/marketplace/${slug}`,
+    keywords: [`${pack.name} AI fleet`, `multi-agent ${pack.id} template`, "TangleClaw fleet pack"],
+  });
 }
 
 const phases = [
@@ -42,6 +52,13 @@ export default async function Pack({ params }: Props) {
   if (!pack) notFound();
   return (
     <div className="wrap collection">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Marketplace", path: "/marketplace" },
+          { name: pack.name, path: `/marketplace/${pack.id}` },
+        ])}
+      />
       <Link href="/marketplace" className="inlineLink">
         ← All fleet packs
       </Link>

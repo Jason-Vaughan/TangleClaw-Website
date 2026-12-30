@@ -193,11 +193,12 @@ svg {
 .bar {
   height: 64px;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
 .brand {
   gap: 12px;
   width: max-content;
+  flex-shrink: 0;
 }
 .wordmark {
   mask: url("/logo-text.png") center / contain no-repeat luminance;
@@ -205,14 +206,21 @@ svg {
   width: auto;
 }
 .top nav {
-  gap: clamp(14px, 1.7vw, 24px);
+  gap: clamp(12px, 1.45vw, 22px);
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--soft);
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.top nav a {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .utilities {
   order: 3;
-  gap: 14px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 .top nav a:hover,
 .inlineLink:hover {
@@ -832,7 +840,13 @@ td .tag {
     overflow: auto;
   }
   .top nav a {
-    padding-block: 12px;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 11px;
+  }
+  .top nav[data-open="true"] a:not(:last-child) {
+    border-bottom: 1px solid rgba(35, 51, 40, 0.55);
   }
   .panel {
     padding: 22px;

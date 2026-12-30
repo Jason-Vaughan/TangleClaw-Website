@@ -1,14 +1,19 @@
 import Image from "next/image";
 import { Download, ExternalLink } from "lucide-react";
 import release from "@/data/release.json";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { visualWorksUrl, website } from "../links";
+import JsonLd from "../components/JsonLd";
 import BrandSwatches from "./BrandSwatches";
 import css from "./Brand.module.css";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Brand Guidelines & Press Kit",
-  alternates: { canonical: "/brand" },
-};
+  description:
+    "Download official TangleClaw logos, WCAG-AAA dark and light design tokens, editorial voice guidelines, and verified UI standards for press and contributors.",
+  path: "/brand",
+  keywords: ["TangleClaw brand kit", "TangleClaw logo SVG PNG", "Visual Works LLC"],
+});
 
 const ENGINES = [
   { code: "CC", name: "Claude Code", note: "Anthropic CLI coding agent" },
@@ -46,6 +51,12 @@ const VOICE_PILLARS = [
 export default function BrandPage() {
   return (
     <div className="wrap collection">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Brand Guidelines", path: "/brand" },
+        ])}
+      />
       <small>v1.0 · Open-Source Brand Kit</small>
       <h1>TangleClaw Brand Guidelines</h1>
       <p className="lede">

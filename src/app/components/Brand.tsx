@@ -37,4 +37,5 @@ export const pages = [
   ["Docs", "/docs"],
   ["Agents", "/agents"],
   ["Tips", "/tips"],
+  ["Case Studies", "/case-studies"],
 ];
