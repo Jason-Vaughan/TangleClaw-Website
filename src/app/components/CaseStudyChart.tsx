@@ -50,7 +50,7 @@ export default function CaseStudyChart({ chart }: CaseStudyChartProps) {
       <div className={css.chartHead}>
         <div>
           <small>BENCHMARK CHART</small>
-          <h3>{chart.title}</h3>
+          <h2>{chart.title}</h2>
           {chart.subtitle && <p className={css.chartSub}>{chart.subtitle}</p>}
         </div>
         {isGrouped && (

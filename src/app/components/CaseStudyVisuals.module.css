@@ -20,8 +20,8 @@
   margin-bottom: 16px;
 }
 
-.chartHead h3,
-.explorerTop h3 {
+.chartHead h2,
+.explorerTop h2 {
   margin: 6px 0 4px;
   font-size: 1.15rem;
   color: var(--tc-ivory);
@@ -254,6 +254,15 @@
   font-weight: 600;
 }
 
+.scrollHint {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--tc-muted);
+  text-align: right;
+  letter-spacing: 0.04em;
+}
+
 .dataTableWrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -270,6 +279,25 @@
   border: 0;
   border-radius: 0;
   background: transparent;
+}
+
+.compactTableWrap table {
+  min-width: 0;
+  width: 100%;
+}
+
+.compactTableWrap th,
+.compactTableWrap td {
+  padding: 9px 10px;
+  font-size: 0.8rem;
+  white-space: normal !important;
+  vertical-align: top;
+}
+
+@media (max-width: 759px) {
+  .compactTableWrap table {
+    min-width: 580px;
+  }
 }
 
 .dataTableWrap thead {
@@ -361,8 +389,13 @@
 
 .wrapCell {
   white-space: normal !important;
-  min-width: 240px;
+  min-width: 180px;
   line-height: 1.45;
+}
+
+.wrapCellSm {
+  white-space: normal !important;
+  line-height: 1.4;
 }
 
 .cellBarStack {

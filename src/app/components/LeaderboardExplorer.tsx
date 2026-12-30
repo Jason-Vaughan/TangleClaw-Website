@@ -264,7 +264,7 @@ export default function LeaderboardExplorer() {
       <div className={css.explorerTop}>
         <div>
           <small>INTERACTIVE BENCHMARK LEDGER · MEMORY-BENCH V0.1</small>
-          <h3>Upstream Leaderboard &amp; Real-Docs Reality Check</h3>
+          <h2>Upstream Leaderboard &amp; Real-Docs Reality Check</h2>
         </div>
         <div className={css.tabBar} role="tablist" aria-label="memory-bench v0.1 leaderboard views">
           {TABS.map((t, idx) => (
@@ -294,13 +294,17 @@ export default function LeaderboardExplorer() {
       </div>
 
       {tab === "overall" && (
-        <div
-          className={css.dataTableWrap}
-          role="tabpanel"
-          tabIndex={0}
-          aria-label="Scrollable overall memory-bench v0.1 leaderboard table"
-        >
-          <table className={css.dataTable}>
+        <>
+          <p className={css.scrollHint} aria-hidden="true">
+            10 columns · scroll horizontally →
+          </p>
+          <div
+            className={css.dataTableWrap}
+            role="tabpanel"
+            tabIndex={0}
+            aria-label="Scrollable overall memory-bench v0.1 leaderboard table"
+          >
+            <table className={css.dataTable}>
             <thead>
               <tr>
                 <th>Rank</th>
@@ -395,11 +399,12 @@ export default function LeaderboardExplorer() {
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       {tab === "classes" && (
         <div
-          className={css.dataTableWrap}
+          className={`${css.dataTableWrap} ${css.compactTableWrap}`}
           role="tabpanel"
           tabIndex={0}
           aria-label="Scrollable Recall@5 by question class table"
@@ -408,8 +413,8 @@ export default function LeaderboardExplorer() {
             <thead>
               <tr>
                 <th>Question Class</th>
-                <th>tangleclaw-style (PR #177 · CI)</th>
-                <th>tangleclaw-hybrid (PR #183 · Self-Reported)</th>
+                <th>style (CI)</th>
+                <th>hybrid (Self-Rep)</th>
                 <th>Engineering Driver</th>
               </tr>
             </thead>
@@ -431,7 +436,7 @@ export default function LeaderboardExplorer() {
 
       {tab === "abstention" && (
         <div
-          className={css.dataTableWrap}
+          className={`${css.dataTableWrap} ${css.compactTableWrap}`}
           role="tabpanel"
           tabIndex={0}
           aria-label="Scrollable synthetic versus SilverBullet real-docs abstention table"
@@ -440,23 +445,31 @@ export default function LeaderboardExplorer() {
             <thead>
               <tr>
                 <th>System</th>
-                <th>Synthetic Answer</th>
-                <th>Synthetic Abstain</th>
-                <th>SilverBullet Real-Docs (60 Ans)</th>
-                <th>SilverBullet Refused (30 Unans)</th>
-                <th>Honest Diagnostic Note</th>
+                <th>Synth Ans</th>
+                <th>Synth Abs</th>
+                <th>Real-Docs (60)</th>
+                <th>Refused (30)</th>
+                <th>Diagnostic Note</th>
               </tr>
             </thead>
             <tbody>
               {REAL_DOCS_ROWS.map((r) => (
                 <tr key={r.system} className={r.highlight ? css.rowPrimary : undefined}>
-                  <td className={css.adapterCell}>
+                  <td className={`${css.adapterCell} ${css.wrapCellSm}`}>
                     <strong>{r.system}</strong>
                   </td>
-                  <td className={r.highlight ? css.numAcid : css.monoCell}>{r.syntheticAns}</td>
-                  <td className={r.highlight ? css.numAcid : css.monoCell}>{r.syntheticAbs}</td>
-                  <td className={r.highlight ? css.numGold : css.monoCell}>{r.realAns}</td>
-                  <td className={r.highlight ? css.numGold : css.monoCell}>{r.realRefuse}</td>
+                  <td className={`${r.highlight ? css.numAcid : css.monoCell} ${css.wrapCellSm}`}>
+                    {r.syntheticAns}
+                  </td>
+                  <td className={`${r.highlight ? css.numAcid : css.monoCell} ${css.wrapCellSm}`}>
+                    {r.syntheticAbs}
+                  </td>
+                  <td className={`${r.highlight ? css.numGold : css.monoCell} ${css.wrapCellSm}`}>
+                    {r.realAns}
+                  </td>
+                  <td className={`${r.highlight ? css.numGold : css.monoCell} ${css.wrapCellSm}`}>
+                    {r.realRefuse}
+                  </td>
                   <td className={css.wrapCell}>{r.realNote}</td>
                 </tr>
               ))}
