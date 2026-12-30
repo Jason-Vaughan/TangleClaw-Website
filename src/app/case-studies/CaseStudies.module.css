@@ -443,12 +443,26 @@
   font-family: var(--mono);
   font-size: 0.78rem;
   font-weight: 600;
+  line-height: 1.45;
   padding: 7px 14px;
   border-radius: 999px;
   border: 1px solid;
   text-decoration: none;
   max-width: 100%;
-  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .provenancePillGold,
+  .provenancePillAcid {
+    border-radius: 10px;
+    align-items: flex-start;
+    padding: 9px 12px;
+  }
+
+  .provenancePillGold svg,
+  .provenancePillAcid svg {
+    margin-top: 3px;
+  }
 }
 
 .provenancePillGold {

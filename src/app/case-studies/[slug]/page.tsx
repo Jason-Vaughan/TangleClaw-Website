@@ -5,7 +5,6 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
   AlertTriangle,
-  ArrowDown,
   ArrowUpRight,
   CheckCircle2,
   ChevronDown,
@@ -303,9 +302,8 @@ export default async function CaseStudyDetailPage({ params }: Props) {
           >
             <VerifIcon status={post.verificationStatus} />
             <span>
-              {vMeta.label} · Full caveats &amp; real-world limits in Technical Appendix
+              {vMeta.label} · Full caveats &amp; real-world limits in Technical Appendix ↓
             </span>
-            <ArrowDown size={13} aria-hidden="true" />
           </a>
         ) : (
           <div className={css.badgeRow} style={{ marginTop: "14px" }}>
