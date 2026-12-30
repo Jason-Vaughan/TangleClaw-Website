@@ -88,7 +88,7 @@ export function renderCaseStudyOgCard(input: CaseStudyOgCardInput): ImageRespons
           : "SELF-REPORTED";
 
   const titleText = clampText(input.title, 74);
-  const subtitleText = clampText(input.subtitle, 138);
+  const subtitleText = clampText(input.subtitle, 165);
   const titleSize = titleText.length > 50 ? 44 : 48;
   const topMetrics = input.metrics.slice(0, 3);
 

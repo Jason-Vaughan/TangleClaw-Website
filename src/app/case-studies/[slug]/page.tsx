@@ -5,8 +5,10 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
   AlertTriangle,
+  ArrowDown,
   ArrowUpRight,
   CheckCircle2,
+  ChevronDown,
   FileCheck,
   ShieldCheck,
 } from "lucide-react";
@@ -16,6 +18,13 @@ import {
   getVisibleCaseStudies,
   type VerificationStatus,
 } from "@/data/case-studies";
+import {
+  extractStoryHeadings,
+  parseAppendixSections,
+  parseStoryBlocks,
+  slugifyHeading,
+  splitStoryAndAppendix,
+} from "@/lib/case-study-parser";
 import { buildBreadcrumbJsonLd, buildPageMetadata, SITE_URL } from "@/lib/seo";
 import JsonLd from "../../components/JsonLd";
 import CaseStudyChart from "../../components/CaseStudyChart";
@@ -23,7 +32,7 @@ import HybridPipelineDiagram from "../../components/HybridPipelineDiagram";
 import LeaderboardExplorer from "../../components/LeaderboardExplorer";
 import NewsletterSignup from "../../components/NewsletterSignup";
 import SubmitCaseStudyCta from "../../components/SubmitCaseStudyCta";
-import CaseStudyTracker, { type TocHeading } from "./CaseStudyTracker";
+import CaseStudyTracker from "./CaseStudyTracker";
 import css from "../CaseStudies.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -41,21 +50,6 @@ export function generateStaticParams() {
 }
 
 /**
- * Convert a Markdown heading into a deterministic anchor ID.
- *
- * @param {string} raw - Plain heading text.
- * @returns {string} URL-safe lowercase slug.
- */
-function slugifyHeading(raw: string): string {
-  return raw
-    .replace(/[`*_~[\]()]/g, "")
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-/**
  * Extract plain text from React children inside a rendered Markdown heading.
  *
  * @param {ReactNode} node - React children.
@@ -69,24 +63,6 @@ function nodeToText(node: ReactNode): string {
     return nodeToText(props?.children ?? "");
   }
   return "";
-}
-
-/**
- * Extract top-level `## ` headings from Markdown body for the Sticky TOC.
- *
- * @param {string} body - Raw Markdown content.
- * @returns {TocHeading[]} Ordered TOC entries.
- */
-function extractHeadings(body: string): TocHeading[] {
-  const headings: TocHeading[] = [];
-  for (const line of body.split(/\r?\n/)) {
-    const m = line.match(/^##\s+(.+)$/);
-    if (!m) continue;
-    const clean = m[1].replace(/[`*_]/g, "").trim();
-    const id = slugifyHeading(clean);
-    if (id) headings.push({ id, text: clean });
-  }
-  return headings;
 }
 
 /**
@@ -149,9 +125,66 @@ function VerifIcon({ status }: { status: VerificationStatus }) {
 }
 
 /**
+ * Render Markdown prose with responsive GFM tables and safe external link attributes.
+ *
+ * @param {{ content: string; inAppendix?: boolean }} props - Markdown source and heading nesting flag.
+ */
+function ArticleMarkdown({
+  content,
+  inAppendix = false,
+}: {
+  content: string;
+  inAppendix?: boolean;
+}) {
+  return (
+    <div className={`${css.prose} ${inAppendix ? "" : css.storyBody}`}>
+      <Markdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          h2: ({ children }) => {
+            const id = slugifyHeading(nodeToText(children));
+            return inAppendix ? <h3 id={id}>{children}</h3> : <h2 id={id}>{children}</h2>;
+          },
+          h3: ({ children }) => {
+            const id = slugifyHeading(nodeToText(children));
+            return inAppendix ? <h4 id={id}>{children}</h4> : <h3 id={id}>{children}</h3>;
+          },
+          table: ({ children }) => (
+            <div
+              className={css.dataTableWrap}
+              tabIndex={0}
+              aria-label="Scrollable comparison table"
+            >
+              <table>{children}</table>
+            </div>
+          ),
+          a: ({ href, children }) => {
+            const isExternal = href?.startsWith("http");
+            return (
+              <a
+                href={href}
+                {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                {children}
+              </a>
+            );
+          },
+        }}
+      >
+        {content}
+      </Markdown>
+    </div>
+  );
+}
+
+/**
  * Individual "TangleClaw in Action" case study / field note article route.
- * Renders full evidence-backed prose, interactive proof modules, expanded Gold peer-review
- * qualifications ledger, sticky TOC, TechArticle JSON-LD, and community footer band.
+ * Implements D_GATE_VISUAL_SPEC.md Section 8 (Story-First + Technical Receipts Appendix):
+ * Clean Editorial Hero + 1-line clickable Provenance pill -> 4 Plain-English Stat Cards ->
+ * Straight into Paragraph 1 (68ch 17px/1.75 #C7D4C9 prose, Acid-rail pull-quotes) with ONLY
+ * 2 interleaved visuals (`<!-- visual:pipeline -->` & `<!-- visual:headline-chart -->`) ->
+ * Recessed `#appendix` ("Show the Receipts") housing open Gold Peer-Review Ledger, 3-Tab
+ * Leaderboard Explorer, collapsible `<details>` deep audit panels, and Proof Links.
  *
  * @param {Props} props - Route parameters.
  */
@@ -169,13 +202,32 @@ export default async function CaseStudyDetailPage({ params }: Props) {
         : "Dispatch";
   const isSgmFlagship = post.slug === "sqlite-graph-memory-benchmark-leadership";
 
-  const bodyHeadings = extractHeadings(post.body);
-  const headings: TocHeading[] = [
-    ...bodyHeadings,
-    ...(post.caveats && post.caveats.length > 0
-      ? [{ id: "known-limits-caveats", text: "Methodological Qualifications & Failure Modes" }]
-      : []),
-  ];
+  const { story, appendix } = splitStoryAndAppendix(post.body);
+  const storyBlocks = parseStoryBlocks(story);
+  const parsedAppendix = parseAppendixSections(appendix);
+
+  // Track which charts are rendered inline in the story so #appendix never duplicates them.
+  const charts = post.charts ?? [];
+  const renderedChartIds = new Set<string>();
+  for (const block of storyBlocks) {
+    if (block.type === "visual" && block.slot === "headline-chart" && charts[0]) {
+      renderedChartIds.add(charts[0].id);
+    } else if (block.type === "visual" && block.slot === "chart" && block.chartId) {
+      const found = charts.find((c) => c.id.toLowerCase() === block.chartId);
+      if (found) renderedChartIds.add(found.id);
+    }
+  }
+  const appendixCharts = charts.filter((c) => !renderedChartIds.has(c.id));
+
+  const hasAppendix = Boolean(
+    isSgmFlagship ||
+      appendix ||
+      (post.caveats && post.caveats.length > 0) ||
+      appendixCharts.length > 0 ||
+      (post.proofLinks && post.proofLinks.length > 0),
+  );
+
+  const headings = extractStoryHeadings(story, hasAppendix);
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
@@ -239,16 +291,30 @@ export default async function CaseStudyDetailPage({ params }: Props) {
           <span className={css.badgeFormat}>
             {formatLabel} · {post.category}
           </span>
-          <span className={vMeta.isGold ? css.badgeGold : css.badgeAcid}>
-            <VerifIcon status={post.verificationStatus} />
-            {vMeta.label}
-          </span>
         </div>
-
-        <p className={css.verifNoteBox}>{post.verificationNote}</p>
 
         <h1>{post.title}</h1>
         <p className={css.articleSubtitle}>{post.subtitle}</p>
+
+        {hasAppendix ? (
+          <a
+            href="#appendix"
+            className={vMeta.isGold ? css.provenancePillGold : css.provenancePillAcid}
+          >
+            <VerifIcon status={post.verificationStatus} />
+            <span>
+              {vMeta.label} · Full caveats &amp; real-world limits in Technical Appendix
+            </span>
+            <ArrowDown size={13} aria-hidden="true" />
+          </a>
+        ) : (
+          <div className={css.badgeRow} style={{ marginTop: "14px" }}>
+            <span className={vMeta.isGold ? css.badgeGold : css.badgeAcid}>
+              <VerifIcon status={post.verificationStatus} />
+              {vMeta.label}
+            </span>
+          </div>
+        )}
 
         <div className={css.bylineRow}>
           <span>By {post.author}</span>
@@ -256,19 +322,9 @@ export default async function CaseStudyDetailPage({ params }: Props) {
           <span>{post.readTime}</span>
           <span className="version">{post.tangleclawVersion}</span>
         </div>
-
-        {post.fleetRoles && post.fleetRoles.length > 0 && (
-          <div className={css.seatChips} aria-label="Participating fleet seats">
-            {post.fleetRoles.map((role) => (
-              <span key={role} className={css.seatChip}>
-                {role}
-              </span>
-            ))}
-          </div>
-        )}
       </header>
 
-      <section className={css.metricsStrip} aria-label="Headline benchmark metrics">
+      <section className={css.metricsStrip} aria-label="Plain-English headline outcomes">
         {post.metrics.map((m) => (
           <div
             key={m.label}
@@ -304,92 +360,129 @@ export default async function CaseStudyDetailPage({ params }: Props) {
 
       <div className={css.articleGrid}>
         <div id="case-study-body" className={css.articleMain}>
-          {isSgmFlagship && (
-            <>
-              <LeaderboardExplorer />
-              <HybridPipelineDiagram />
-            </>
-          )}
+          {/* STORY-FIRST NARRATIVE WITH INTERLEAVED VISUAL SLOTS */}
+          {storyBlocks.map((block, idx) => {
+            if (block.type === "markdown") {
+              return <ArticleMarkdown key={`md-${idx}`} content={block.content} />;
+            }
+            if (block.slot === "pipeline") {
+              return isSgmFlagship ? <HybridPipelineDiagram key={`vis-pipe-${idx}`} /> : null;
+            }
+            if (block.slot === "headline-chart" && charts[0]) {
+              return <CaseStudyChart key={`vis-head-${idx}`} chart={charts[0]} headingLevel="h2" />;
+            }
+            if (block.slot === "chart" && block.chartId) {
+              const found = charts.find((c) => c.id.toLowerCase() === block.chartId);
+              if (found) {
+                return <CaseStudyChart key={`vis-chart-${idx}`} chart={found} headingLevel="h2" />;
+              }
+            }
+            return null;
+          })}
 
-          {post.charts &&
-            post.charts.map((chart) => <CaseStudyChart key={chart.id} chart={chart} />)}
-
-          <div className={css.prose}>
-            <Markdown
-              remarkPlugins={[remarkGfm]}
-              components={{
-                h2: ({ children }) => {
-                  const id = slugifyHeading(nodeToText(children));
-                  return <h2 id={id}>{children}</h2>;
-                },
-                table: ({ children }) => (
-                  <div
-                    className={css.dataTableWrap}
-                    tabIndex={0}
-                    aria-label="Scrollable comparison table"
-                  >
-                    <table>{children}</table>
-                  </div>
-                ),
-                a: ({ href, children }) => {
-                  const isExternal = href?.startsWith("http");
-                  return (
-                    <a
-                      href={href}
-                      {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    >
-                      {children}
-                    </a>
-                  );
-                },
-              }}
-            >
-              {post.body}
-            </Markdown>
-          </div>
-
-          {post.caveats && post.caveats.length > 0 && (
+          {/* DEDICATED #APPENDIX: SHOW THE RECEIPTS */}
+          {hasAppendix && (
             <section
-              id="known-limits-caveats"
-              className={css.ledger}
-              aria-labelledby="ledger-heading"
+              id="appendix"
+              className={css.appendixBand}
+              aria-labelledby="appendix-heading"
             >
-              <div className={css.ledgerHead}>
-                <AlertTriangle size={18} aria-hidden="true" />
-                <small>
-                  PEER-REVIEW LEDGER · METHODOLOGICAL QUALIFICATIONS &amp; HONEST FAILURE MODES
-                </small>
-              </div>
-              <h2 id="ledger-heading">Known Limits, Provenance &amp; Where It Breaks</h2>
-              <ol className={css.ledgerList}>
-                {post.caveats.map((item, idx) => (
-                  <li key={item} className={css.ledgerItem}>
-                    <span className={css.ledgerNum}>0{idx + 1}</span>
-                    <div>{item}</div>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
+              <div className={css.appendixHeader}>
+                <small>SHOW THE RECEIPTS · FULL TECHNICAL APPENDIX</small>
+                <h2 id="appendix-heading">
+                  Show the Receipts: Technical Appendix &amp; Full Audit Ledger
+                </h2>
+                <p className={css.appendixLead}>
+                  Every raw leaderboard table, real-world failure mode, errata disclosure, and
+                  verifiable upstream link lives here in full.
+                </p>
+                <p className={css.verifNoteBox}>{post.verificationNote}</p>
 
-          {post.proofLinks && post.proofLinks.length > 0 && (
-            <section className={css.proofBar} aria-label="Verifiable public proof links">
-              <small>VERIFIABLE PUBLIC EVIDENCE</small>
-              <h2>Inspect Upstream Commits, PRs &amp; Leaderboards</h2>
-              <div className={css.proofList}>
-                {post.proofLinks.map((link) => (
-                  <a
-                    key={link.url}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={css.proofPill}
-                  >
-                    <span>{link.label}</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                ))}
+                {post.fleetRoles && post.fleetRoles.length > 0 && (
+                  <div className={css.seatChips} aria-label="Participating fleet seats">
+                    {post.fleetRoles.map((role) => (
+                      <span key={role} className={css.seatChip}>
+                        {role}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
+
+              {post.caveats && post.caveats.length > 0 && (
+                <section
+                  id="known-limits-caveats"
+                  className={css.ledger}
+                  aria-labelledby="ledger-heading"
+                >
+                  <div className={css.ledgerHead}>
+                    <AlertTriangle size={18} aria-hidden="true" />
+                    <small>
+                      PEER-REVIEW LEDGER · METHODOLOGICAL QUALIFICATIONS &amp; HONEST FAILURE MODES
+                    </small>
+                  </div>
+                  <h3 id="ledger-heading">Known Limits, Provenance &amp; Where It Breaks</h3>
+                  <ol className={css.ledgerList}>
+                    {post.caveats.map((item, idx) => (
+                      <li key={item} className={css.ledgerItem}>
+                        <span className={css.ledgerNum}>0{idx + 1}</span>
+                        <div>{item}</div>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+
+              {isSgmFlagship && <LeaderboardExplorer headingLevel="h3" />}
+
+              {appendixCharts.map((chart) => (
+                <details key={chart.id} className={css.appendixDetails}>
+                  <summary>
+                    <span>{chart.title}</span>
+                    <ChevronDown size={18} className={css.appendixChevron} aria-hidden="true" />
+                  </summary>
+                  <div className={css.appendixDetailsBody}>
+                    <CaseStudyChart chart={chart} headingLevel="h3" />
+                  </div>
+                </details>
+              ))}
+
+              {parsedAppendix.intro && (
+                <ArticleMarkdown content={parsedAppendix.intro} inAppendix />
+              )}
+
+              {parsedAppendix.sections.map((sec) => (
+                <details key={sec.id} id={sec.id} className={css.appendixDetails}>
+                  <summary>
+                    <span>{sec.title}</span>
+                    <ChevronDown size={18} className={css.appendixChevron} aria-hidden="true" />
+                  </summary>
+                  <div className={css.appendixDetailsBody}>
+                    <ArticleMarkdown content={sec.content} inAppendix />
+                  </div>
+                </details>
+              ))}
+
+              {post.proofLinks && post.proofLinks.length > 0 && (
+                <section className={css.proofBar} aria-label="Verifiable public proof links">
+                  <small>VERIFIABLE PUBLIC EVIDENCE</small>
+                  <h3>Inspect Upstream Commits, PRs &amp; Leaderboards</h3>
+                  <div className={css.proofList}>
+                    {post.proofLinks.map((link) => (
+                      <a
+                        key={link.url}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={css.proofPill}
+                      >
+                        <span>{link.label}</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              )}
             </section>
           )}
 

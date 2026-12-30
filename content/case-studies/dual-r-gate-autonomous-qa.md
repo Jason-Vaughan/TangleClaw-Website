@@ -1,7 +1,7 @@
 ---
 title: "Dual R-Gate Autonomous QA: Why One Model Should Never Grade Its Own Homework"
-subtitle: "Placeholder draft for Week 2 — how TangleClaw fleets pair a creative/architect reviewer with a cross-model adversarial QC seat and SHA-256 artifact locking before anything reaches the human operator."
-summary: "Draft placeholder: Inside TangleClaw's Dual R-Gate workflow — cross-model adversarial QC, deterministic diffs, and byte-identical keeper hashes."
+subtitle: "Placeholder draft for Week 2 — how TangleClaw fleets pair a creative director with an independent cross-model QC reviewer so broken frames and regressions get caught before they ever reach the human operator."
+summary: "Draft placeholder: How TangleClaw's Dual R-Gate workflow pairs creative intent checks with cross-model adversarial QC before human review."
 publishedAt: "2027-01-12"
 status: "draft"
 format: "case-study"
@@ -28,45 +28,53 @@ seoKeywords:
   - "multi-engine AI verification"
   - "TangleClaw Dual R-Gate"
 featured: false
-readTime: "7 min"
+readTime: "4 min"
 metrics:
-  - label: "Sign-Off Gates"
-    value: "2 Independent"
+  - label: "Independent Sign-Offs"
+    value: "2 Gates"
     qualifier: "Creative/Architect + Adversarial QC"
     tone: "accent"
-  - label: "Boundary Tolerance"
+  - label: "Visual Boundary Check"
     value: "MAD <= 4.0"
-    qualifier: "Frame-level visual continuity check"
+    qualifier: "Frame-level continuity verification"
     tone: "neutral"
-  - label: "Keeper Re-Render"
-    value: "0s (SHA-256)"
-    qualifier: "Approved keepers stream-copied byte-identical"
+  - label: "Approved Keeper Re-Render"
+    value: "0s"
+    qualifier: "SHA-256 locked · stream-copied identical"
     tone: "gold"
 ---
 
-> **DRAFT PLACEHOLDER (NOT QUEUED FOR PRODUCTION):** This Week 2 placeholder renders on `stage.tangleclaw.com` for editorial queue review only. The Tuesday 6:00 AM PT / 9:00 AM ET GitHub Action will **never** publish `status: draft` content until Lord JSON approves final evidence and promotes `status` to `scheduled`.
+> **DRAFT PLACEHOLDER (NOT QUEUED FOR PRODUCTION):** This Week 2 placeholder previews on `stage.tangleclaw.com` using the Story-First + Technical Appendix template. The Tuesday 6:00 AM PT / 9:00 AM ET GitHub Action will **never** publish `status: draft` content until Lord JSON approves final evidence and promotes `status` to `scheduled`.
 
-## Planned Narrative Arc
+## The Story (Layer 1 — Human-Readable Narrative Placeholder)
 
-### 1. The Self-Grading Failure Mode
-- Explain why asking the same agent session that built a UI, video cut, or PR to "double-check its own work" produces polite rubber-stamping instead of defect detection.
-- Frame the TangleClaw architectural answer: **Dual Screening Room Sign-Off (`R-Gate`)** — zero deliverables reach the operator until two independent seats certify `ACCEPT` against the exact artifact SHA-256 hash.
+### 1. Why Asking an Agent to Check Its Own Work Fails
+- Tell the relatable human story: ask the same AI session that built a UI screen, video cut, or PR to "double-check for bugs" and it almost always rationalizes its own mistakes.
+- Introduce **Dual R-Gate** in plain English: nothing reaches the human operator until two completely separate seats sign off on the exact final file hash — one checking **creative & architectural intent**, the other acting as a **cross-model adversarial inspector** looking for anything broken.
 
-### 2. Anatomy of a Dual R-Gate Fleet
-- **Pre-Flight (`D-Gate`):** Creative/Architectural direction locked with exact coordinates, bounding-box invariants (`>= 24px` padding), and root-cause mapping *before* builders write code.
-- **Gate 1 — Intent & Design Review (`TV-ArtDir` / Architect):** Verifies visual hierarchy, brand tokens, typography, and narrative intent.
-- **Gate 2 — Cross-Model Adversarial QC (`TV-QC`):** Runs on an independent seat/model to extract rendered PNG frames, check boundary continuity (`MAD <= 4.0`), inspect `0.1s` RMS audio envelopes, and audit text/layout regressions without attachment to the implementation.
-- **Immutable Keeper Locking:** Approved segments marked `★ KEEPER` are hash-locked and byte-copied unchanged (`0s` re-render time), isolating diffs strictly to modified components.
+<!-- visual:pipeline -->
 
-### 3. Evidence & Metrics to Plug In Before Scheduling
-- `[TODO — Lord JSON / TV-Obsr]`: Select 1–2 concrete, public-safe sprint examples (e.g., TangleClaw website/brand QA or sanitized TangleVision motion pipeline metrics) showing real defects caught by `R-Gate` before reaching Operator Dailies.
-- `[TODO — TV-ArtDir]`: Provide a clean before/after defect-catch diagram or rendered PNG diff frame (zero private paths, stripped PNG metadata).
+### 2. How Two Gates Catch What One Misses
+- Walk through a concrete, plain-English before/after example (`[TODO — Lord JSON / TV-Obsr]`: pick 1–2 public-safe catches from TangleClaw website/brand QA or sanitized studio production) showing a real defect caught before human review.
+- Explain **Keeper Locking** in human terms: once a scene or component is approved, lock its SHA-256 hash and copy it byte-for-byte (`0s` re-render) so fixing one section can never accidentally break an approved neighbor.
 
-### 4. Honest Trade-Offs & Operational Cost
-- Document the real overhead of running two verification passes (token cost, round-trip latency, false-positive friction) and explain when Dual R-Gate pays for itself vs. when single-pass CI is sufficient.
+<!-- visual:headline-chart -->
 
-### 5. Pre-Publish Verification Checklist
-- [ ] Operator-approved public-safe metrics & screenshots attached
-- [ ] Zero private hostnames, local paths, or unapproved client details (`npm run check:parity` clean)
-- [ ] `TV-ArtDir` + `TV-QC` R-Gate sign-off on `opengraph-image` and Stage preview
-- [ ] Promote `status: draft` → `status: scheduled` for target Tuesday 6:00 AM PT / 9:00 AM ET release
+### 3. Honest Trade-Offs & Human Takeaway
+- Be candid about the real cost: running two review passes adds latency and token spend — explain when Dual R-Gate pays for itself vs. when standard automated CI is plenty.
+
+<!-- appendix -->
+
+## Technical Appendix: Pipeline Specs, Diff Metrics & Pre-Publish Checklist
+
+### A. Dual R-Gate Verification Contract
+- **Pre-Flight (`D-Gate`):** Creative/Architectural staging spec locked with exact pixel coordinates, `>= 24px` container padding invariant, and code-level root-cause diagnosis before implementation.
+- **Gate 1 (`TV-ArtDir` / Architect):** Intent, design tokens, typography, and brand hygiene.
+- **Gate 2 (`TV-QC`):** Cross-model adversarial check extracting rendered PNG frames, verifying boundary continuity (`MAD <= 4.0`), `0.1s` RMS audio envelopes, and zero-drift parity.
+- **Keeper Immutability:** Approved segments marked `★ KEEPER` are hash-locked (`SHA-256`) and stream-copied byte-identical.
+
+### B. Evidence & Assets Needed Before Scheduling
+- `[TODO — Lord JSON / TV-Obsr]`: Verified sprint catch counts and sanitized before/after defect metrics.
+- `[TODO — TV-ArtDir]`: Clean before/after visual comparison card (zero private paths, zero PNG metadata chunks).
+- [ ] `npm run check:parity` clean; `TV-ArtDir` + `TV-QC` R-Gate sign-off on Stage preview & `opengraph-image`
+- [ ] Promote `status: draft` → `status: scheduled` for Tuesday 6:00 AM PT / 9:00 AM ET release

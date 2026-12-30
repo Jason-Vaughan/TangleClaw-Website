@@ -21,7 +21,9 @@
 }
 
 .chartHead h2,
-.explorerTop h2 {
+.chartHead h3,
+.explorerTop h2,
+.explorerTop h3 {
   margin: 6px 0 4px;
   font-size: 1.15rem;
   color: var(--tc-ivory);

@@ -235,12 +235,20 @@ const TABS: Array<{ id: TabId; label: string; meta: string }> = [
   { id: "abstention", label: "Abstention Matrix", meta: "Synthetic vs. Real Docs" },
 ];
 
+interface LeaderboardExplorerProps {
+  headingLevel?: "h2" | "h3";
+}
+
 /**
  * Interactive 3-tab benchmark explorer for Case Study #1 (sqlite-graph-memory memory-bench v0.1)
  * tracing the progression from #8 tangleclaw-style (CI-reproduced) to #1 tangleclaw-hybrid
  * (first or tied for first in every column, self-reported) alongside the SilverBullet real-docs reality check.
+ *
+ * @param {LeaderboardExplorerProps} [props] - Optional heading level override when nested inside `#appendix`.
  */
-export default function LeaderboardExplorer() {
+export default function LeaderboardExplorer({
+  headingLevel = "h2",
+}: LeaderboardExplorerProps = {}) {
   const [tab, setTab] = useState<TabId>("overall");
 
   /**
@@ -264,7 +272,11 @@ export default function LeaderboardExplorer() {
       <div className={css.explorerTop}>
         <div>
           <small>INTERACTIVE BENCHMARK LEDGER · MEMORY-BENCH V0.1</small>
-          <h2>Upstream Leaderboard &amp; Real-Docs Reality Check</h2>
+          {headingLevel === "h3" ? (
+            <h3>Upstream Leaderboard &amp; Real-Docs Reality Check</h3>
+          ) : (
+            <h2>Upstream Leaderboard &amp; Real-Docs Reality Check</h2>
+          )}
         </div>
         <div className={css.tabBar} role="tablist" aria-label="memory-bench v0.1 leaderboard views">
           {TABS.map((t, idx) => (

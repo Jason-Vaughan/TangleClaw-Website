@@ -9,6 +9,7 @@ import css from "../CaseStudies.module.css";
 export interface TocHeading {
   id: string;
   text: string;
+  isAppendix?: boolean;
 }
 
 interface CaseStudyTrackerProps {
@@ -109,7 +110,7 @@ export default function CaseStudyTracker({
           <span className={css.tocKicker}>ON THIS PAGE</span>
           <ul className={css.tocList}>
             {headings.map((h) => (
-              <li key={h.id}>
+              <li key={h.id} className={h.isAppendix ? css.tocDivider : undefined}>
                 <a
                   href={`#${h.id}`}
                   className={`${css.tocLink} ${activeId === h.id ? css.tocLinkActive : ""}`}

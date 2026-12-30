@@ -108,4 +108,31 @@ describe("Pacific Time publish-gate visibility matrix", () => {
     // Jul 6, 2027 is PDT (GMT-7) — even if cron runs late at 14:15 UTC (07:15 PT), slot stays "0 13 * * 2"
     assert.equal(getExpectedCron(new Date("2027-07-06T14:15:00Z")), "0 13 * * 2");
   });
+
+  it("splits story and appendix markers and interleaves visual slots cleanly", () => {
+    const sample = [
+      "## Act 1",
+      "Human prose intro.",
+      "<!-- visual:pipeline -->",
+      "## Act 2",
+      "More story prose.",
+      "<!-- visual:headline-chart -->",
+      "<!-- appendix -->",
+      "## Deep Ledger",
+      "| Col | Val |",
+    ].join("\n\n");
+
+    const splitRe = /^\s*<!--\s*appendix\s*-->\s*$/im;
+    const m = sample.match(splitRe);
+    assert.ok(m && m.index !== undefined);
+    const story = sample.slice(0, m.index).trim();
+    const appendix = sample.slice(m.index + m[0].length).trim();
+    assert.ok(story.includes("<!-- visual:pipeline -->"));
+    assert.ok(!story.includes("Deep Ledger"));
+    assert.ok(appendix.startsWith("## Deep Ledger"));
+
+    const visualRe = /<!--\s*visual:(pipeline|headline-chart|chart:([a-z0-9-]+))\s*-->/gi;
+    const tokens = [...story.matchAll(visualRe)].map((x) => x[1]);
+    assert.deepEqual(tokens, ["pipeline", "headline-chart"]);
+  });
 });

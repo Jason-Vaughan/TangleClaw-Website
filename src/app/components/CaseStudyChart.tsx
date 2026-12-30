@@ -3,6 +3,7 @@ import css from "./CaseStudyVisuals.module.css";
 
 interface CaseStudyChartProps {
   chart: CaseStudyChartSpec;
+  headingLevel?: "h2" | "h3";
 }
 
 /**
@@ -24,7 +25,10 @@ function formatValue(val: number, unit?: CaseStudyChartSpec["unit"]): string {
  *
  * @param {CaseStudyChartProps} props - Validated chart specification.
  */
-export default function CaseStudyChart({ chart }: CaseStudyChartProps) {
+export default function CaseStudyChart({
+  chart,
+  headingLevel = "h2",
+}: CaseStudyChartProps) {
   const maxVal =
     chart.unit === "ratio"
       ? 1
@@ -50,7 +54,7 @@ export default function CaseStudyChart({ chart }: CaseStudyChartProps) {
       <div className={css.chartHead}>
         <div>
           <small>BENCHMARK CHART</small>
-          <h2>{chart.title}</h2>
+          {headingLevel === "h3" ? <h3>{chart.title}</h3> : <h2>{chart.title}</h2>}
           {chart.subtitle && <p className={css.chartSub}>{chart.subtitle}</p>}
         </div>
         {isGrouped && (

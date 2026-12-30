@@ -1,6 +1,6 @@
 ---
 title: "Ecosystem Spotlight: Shipping TangleArk Across macOS & Windows with Dedicated Release-Gate Lanes"
-subtitle: "Placeholder draft for Week 5 — how a multi-lane TangleClaw fleet coordinates cross-platform macOS and Windows builds, setup flows, and release gates for TangleArk."
+subtitle: "Placeholder draft for Week 5 — how a multi-lane TangleClaw fleet coordinates cross-platform macOS and Windows builds and dedicated release gates for TangleArk."
 summary: "Draft placeholder: How TangleClaw orchestrates cross-platform macOS/Windows build lanes and dedicated release gates for TangleArk."
 publishedAt: "2027-02-02"
 status: "draft"
@@ -26,7 +26,7 @@ seoKeywords:
   - "TangleClaw release gate case study"
   - "autonomous macOS Windows build pipeline"
 featured: false
-readTime: "7 min"
+readTime: "4 min"
 metrics:
   - label: "Target Platforms"
     value: "macOS + Windows"
@@ -38,24 +38,35 @@ metrics:
     tone: "gold"
 ---
 
-> **DRAFT PLACEHOLDER (NOT QUEUED FOR PRODUCTION):** This Week 5 ecosystem placeholder previews on `stage.tangleclaw.com` only. **CI Parity Prerequisite:** `scripts/check-parity.mjs` in `TangleClaw-Website` currently flags cross-project product references across `content/` to protect core TangleClaw product docs. Before committing this draft into `TangleClaw-Website/content/case-studies/`, `TV-Editor` must add the scoped `category: Ecosystem` allowlist documented in `TANGLECLAW_SEO_AND_IN_ACTION_SPEC.md` (keeping the strict guard intact on Help KB, tips, and product pages).
+> **DRAFT PLACEHOLDER (NOT QUEUED FOR PRODUCTION):** This Week 5 ecosystem placeholder previews on `stage.tangleclaw.com` using the Story-First + Technical Appendix template. **CI Parity Prerequisite:** Before committing any TangleArk ecosystem post into `TangleClaw-Website/content/case-studies/`, `TV-Editor` must enable the scoped `category: Ecosystem` allowlist in `scripts/check-parity.mjs` (preserving strict isolation on Help KB, tips, and core product pages).
 
-## Operator Input Needed Before Drafting
+## The Story (Layer 1 — Human-Readable Narrative Placeholder)
 
-1. **Selected TangleArk Release Milestone:** Which cross-platform release, installer/setup wave, or `TA-RGate` catch should anchor the narrative?
-2. **Approved Public Evidence:** Cleared release tags, architecture diagrams, or anonymized build/gate telemetry (zero private customer data or hostnames).
-3. **Honest Lessons:** Real macOS-vs-Windows parity bugs or release-gate holds that stopped a broken cut from shipping.
+### 1. Why Cross-Platform Builds Drift Without Dedicated Release Gates
+- Plain-English story of running parallel macOS and Windows builder lanes under a single PM and a dedicated release-gate seat (`TA-RGate`) so platform-specific regressions get caught before cutover.
 
-## Planned Editorial Structure
+<!-- visual:pipeline -->
 
-1. **The Cross-Platform Coordination Problem:** Why parallel macOS and Windows lanes drift without a central PM and dedicated release gate.
-2. **Fleet Topology:** Separating `TA-PM`, platform lanes (`TA-Mac`, `TA-Windows`), `TA-Setup`, `TA-Release-Core`, and `TA-RGate`.
-3. **What `TA-RGate` Caught Before Release:** Concrete pre-release catch and rollback/fix cycle.
-4. **Takeaways for Multi-Platform Engineering Teams:** How to adapt TangleClaw's Software Factory Fleet Pack (`/marketplace/software-factory-10-role`).
+### 2. What the Release Gate Caught Before Cutover
+- Highlight one concrete pre-release catch and rollback/fix loop (sourced strictly from verified `TA-PM` / Lord JSON approved records).
 
-## Pre-Publish Verification Checklist
-- [ ] Scoped `category: Ecosystem` allowlist enabled in `scripts/check-parity.mjs` (never weakening core product-doc checks)
-- [ ] Lord JSON approves TangleArk scope, public evidence, and target Tuesday date
+<!-- visual:headline-chart -->
+
+### 3. The Takeaway for Multi-Platform Engineering Teams
+- Connect to TangleClaw's [Software Factory Fleet Pack](/marketplace/software-factory-10-role).
+
+<!-- appendix -->
+
+## Technical Appendix: Operator Brief Inputs & Verification Checklist
+
+### A. Operator Input Needed Before Drafting
+1. **Selected TangleArk Milestone:** Which cross-platform milestone or `TA-RGate` catch should anchor the story? *(Note: TA-PM's separate 2-part offline-reader / compact-search pitch is archived separately under `projects/tangleark/marketing/` as pitch intake only — do not publish or disclose private links without explicit Operator + `TA-PM` clearance.)*
+2. **Approved Public Evidence:** Cleared public facts, architecture diagrams, or sanitized gate telemetry (zero private preview URLs or hostnames).
+3. **Honest Lessons:** Real platform-parity bugs or holds that stopped a broken cut from shipping.
+
+### B. Pre-Publish Verification Checklist
+- [ ] Scoped `category: Ecosystem` allowlist enabled in `scripts/check-parity.mjs`
+- [ ] Lord JSON + `TA-PM` approve scope, exact technical distinctions, and target Tuesday date
 - [ ] Strict brand separation verified (TangleClaw OS vs. TangleArk product)
 - [ ] `npm run check:parity && npm run build` passes cleanly
 - [ ] Promote `status: draft` → `status: scheduled`
