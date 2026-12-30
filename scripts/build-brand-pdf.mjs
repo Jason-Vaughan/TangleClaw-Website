@@ -24,7 +24,7 @@ const ASSET_PATHS = {
   emblem: path.join(ROOT, "public", "tangleclaw-logo-real.png"),
   wordmark: path.join(ROOT, "public", "logo-text.png"),
   appleIcon: path.join(ROOT, "public", "apple-touch-icon.png"),
-  vwRibbon: path.join(ROOT, "public", "visual-works-ribbon.png"),
+  vwRibbon: path.join(ROOT, "public", "visual-works-ribbon.svg"),
   ogCard: path.join(ROOT, "public", "og", "tangleclaw-og-v1.png"),
   fleetView: path.join(ROOT, "public", "screenshots", "v6.9.0", "10-fleet-view-acme-focused.png"),
   settingsAtlas: path.join(
@@ -244,7 +244,7 @@ function prepareAssets(tmpDir) {
     emblem: optimizeImageToDataUri(ASSET_PATHS.emblem, tmpDir, "emblem-768.png", 768, "png"),
     wordmark: prepareTransparentWordmark(ASSET_PATHS.wordmark, tmpDir),
     appleIcon: loadDataUri(ASSET_PATHS.appleIcon, "image/png"),
-    vwRibbon: loadDataUri(ASSET_PATHS.vwRibbon, "image/png"),
+    vwRibbon: loadDataUri(ASSET_PATHS.vwRibbon, "image/svg+xml"),
     ogCard: loadDataUri(ASSET_PATHS.ogCard, "image/png"),
     fleetView: optimizeImageToDataUri(ASSET_PATHS.fleetView, tmpDir, "fleet-1280.jpg", 1280, "jpeg"),
     settingsAtlas: optimizeImageToDataUri(
@@ -506,8 +506,8 @@ function buildPage2Logos(assets, releaseTag) {
           <strong>Visual Works, LLC ↗</strong>
         </div>
         <p class="dodont-copy">
-          Pair transparent ribbon (<code>visual-works-ribbon.png</code>, <code>162×50 @3x</code>, rendered
-          <code>45×14</code>, zero box/backdrop) with Ivory link to <code>visualworksllc.com</code>.
+          Pair pure-vector ribbon (<code>visual-works-ribbon.svg</code>, <code>2.95:1</code> SVG, rendered
+          <code>42×14</code>, zero box/backdrop) with Ivory link to <code>visualworksllc.com</code>.
         </p>
       </div>
 
@@ -1036,7 +1036,7 @@ function buildPage6MotionKit(assets, releaseTag) {
     ["public/logo-text.png", "1668×292 official TangleClaw wordmark master"],
     ["public/apple-touch-icon.png", "180×180 opaque iOS icon (24px safe inset)"],
     ["public/og/tangleclaw-og-v1.png", "1200×630 OpenGraph & iMessage preview card"],
-    ["public/visual-works-ribbon.png", "162×50 @3x transparent Visual Works, LLC ribbon"],
+    ["public/visual-works-ribbon.svg", "Pure flat vector Visual Works, LLC ribbon (2.95:1 SVG)"],
   ];
 
   const body = `
@@ -1473,7 +1473,7 @@ function buildHtml(assets, releaseTag) {
     }
 
     .vw-ribbon-sm {
-      width: 36px;
+      width: 33px;
       height: 11px;
       object-fit: contain;
     }
@@ -1883,7 +1883,7 @@ function buildHtml(assets, releaseTag) {
     .vw-specimen strong { color: var(--ivory); font-weight: 600; }
 
     .vw-ribbon-md {
-      width: 45px;
+      width: 42px;
       height: 14px;
       object-fit: contain;
     }
@@ -2543,7 +2543,7 @@ function buildHtml(assets, releaseTag) {
     }
 
     .vw-ribbon-lg {
-      width: 68px;
+      width: 62px;
       height: 21px;
       object-fit: contain;
       margin-bottom: 2px;

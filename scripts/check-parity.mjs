@@ -314,7 +314,7 @@ function checkScreenshotsAndPngs(release, errors) {
     ...walkFiles(join(ROOT, "public", "og")).filter((f) => f.endsWith(".png")),
     ...walkFiles(join(ROOT, "public", "brand")).filter((f) => f.endsWith(".png")),
   ];
-  for (const extraRel of ["apple-touch-icon.png", "visual-works-ribbon.png"]) {
+  for (const extraRel of ["apple-touch-icon.png"]) {
     const extraPath = join(ROOT, "public", extraRel);
     if (existsSync(extraPath)) pngFiles.push(extraPath);
   }
@@ -460,6 +460,7 @@ function checkBrandKit(errors) {
     "public/brand/TangleClaw_Brand_Guidelines_v1.0.pdf",
     "public/brand/tokens.css",
     "public/brand/tokens.json",
+    "public/visual-works-ribbon.svg",
     "docs/BRAND_GUIDELINES.md",
   ];
   let verified = 0;
@@ -487,6 +488,14 @@ function checkBrandKit(errors) {
       const cssText = readFileSync(full, "utf8");
       if (!cssText.includes(":root") || !cssText.includes('[data-theme="light"]')) {
         errors.push(`Brand kit ${rel} missing required dark/light theme selectors`);
+      }
+    } else if (rel.endsWith(".svg")) {
+      const svgText = readFileSync(full, "utf8");
+      if (!svgText.includes("<svg") || !svgText.includes("</svg>")) {
+        errors.push(`Brand kit ${rel} is not valid SVG markup`);
+      }
+      if (/<image\b/i.test(svgText) || /data:image\/(?:png|jpe?g|webp|gif)/i.test(svgText)) {
+        errors.push(`Brand kit ${rel} must be pure flat vector SVG (embedded raster detected)`);
       }
     } else if (rel.endsWith("tokens.json")) {
       try {
