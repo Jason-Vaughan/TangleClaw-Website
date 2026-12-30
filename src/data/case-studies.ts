@@ -336,12 +336,16 @@ export function getVisibleCaseStudies(opts?: {
     })
     .filter((p): p is CaseStudyPost => p !== null)
     .sort((a, b) => {
-      if (a.visibility === "live" && b.visibility !== "live") return -1;
-      if (a.visibility !== "live" && b.visibility === "live") return 1;
-      if (a.visibility === "live" && b.visibility === "live" && a.featured !== b.featured) {
+      const rank = { live: 0, "scheduled-preview": 1, "draft-preview": 2 } as const;
+      if (rank[a.visibility] !== rank[b.visibility]) {
+        return rank[a.visibility] - rank[b.visibility];
+      }
+      if (a.featured !== b.featured) {
         return a.featured ? -1 : 1;
       }
-      return b.publishedAt.localeCompare(a.publishedAt);
+      return a.visibility === "live"
+        ? b.publishedAt.localeCompare(a.publishedAt)
+        : a.publishedAt.localeCompare(b.publishedAt);
     });
 }
 

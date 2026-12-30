@@ -15,7 +15,13 @@ import css from "./InActionSpotlight.module.css";
  */
 export default function InActionSpotlight() {
   const visible = getVisibleCaseStudies();
-  const featured = visible.find((p) => p.visibility === "live") ?? visible[0] ?? null;
+  const featured =
+    visible.find((p) => p.visibility === "live" && p.featured) ??
+    visible.find((p) => p.visibility === "live") ??
+    visible.find((p) => p.visibility === "scheduled-preview" && p.featured) ??
+    visible.find((p) => p.visibility === "scheduled-preview") ??
+    visible[0] ??
+    null;
 
   if (featured) {
     const isSelfReported =
