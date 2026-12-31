@@ -32,9 +32,9 @@ const portals = [
 ] as const;
 const plans = [
   [
-    "v6.9.1 · Queued",
-    "Docs parity checks",
-    "Check each change against the CLI, API references and public Help export.",
+    "v6.9.2 · Shipped",
+    "API Guide & docs parity",
+    "Check each release against the CLI, API Guide, settings registries and public Help export.",
   ],
   [
     "v6.9.x · Planned",
@@ -151,7 +151,7 @@ export default function Home() {
         <FleetTopologyDiagram />
       </section>
       <section>
-        <small className="gold">Roadmap · v6.9.1 / v6.10.0</small>
+        <small className="gold">Roadmap · {release.tag} / v6.10.0</small>
         <h2>What’s on the roadmap</h2>
         <div className="trio">
           {plans.map(([v, t, d]) => (

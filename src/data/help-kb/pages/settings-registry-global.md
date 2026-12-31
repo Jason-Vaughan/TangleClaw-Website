@@ -61,13 +61,13 @@ Reasoning effort a session launches with when neither its project nor the launch
 
 ## Admin Fleet Settings (`master`)
 
-Admin Fleet Settings control Admin-PM's accessLevel (read-only, suggest, write), pinned engine/model/effort, launch mode and its engine, scope and startup. No settings route returns its API token (apiToken). Only the Operator can enable "May set up projects and fleets" (fleetProvisioningEnabled). It is off by default and requires write access and an active API token. Save leaves it alone. Lowering access turns it off. It grants API permission only. Stricter Hard rules can prevent use, including the shipped “Read-only” rule limiting changes to session lifecycle actions. New projects start with folder trust. Version 2 adds seats to an existing fleet with a Fleet Coordinator. They answer to that coordinator and start in Bypass by default, without permission questions. For earlier grants the Operator must turn the switch off and back on to consent to version 2 before adding seats. Admin-PM needs a direct instruction from the Operator in the Operator's own window before archiving or unregistering a project or removing a group member. Discord and other sessions cannot give it. The server checks the switch, access level, API token, authority generation and consent version. It cannot verify who gave the instruction.
+Admin Fleet Settings control Admin-PM's accessLevel (read-only, suggest, write), pinned engine/model/effort, launch mode and its engine, scope and startup. “Skip routine shared document updates” (suppressNonActionableWakes) is on by default. It keeps new routine notices out of the Admin-PM inbox and prevents older notices from waking Admin-PM on their own. Upgrades preserve saved choices. No settings route returns its API token (apiToken). Only the Operator can enable "May set up projects and fleets" (fleetProvisioningEnabled). It is off by default and requires write access and an active API token. Save leaves it alone. Lowering access turns it off. It grants API permission only. Stricter Hard rules can prevent use, including the shipped “Read-only” rule limiting changes to session lifecycle actions. New projects start with folder trust. Version 2 adds seats to an existing fleet with a Fleet Coordinator. They answer to that coordinator and start in Bypass by default, without permission questions. For earlier grants the Operator must turn the switch off and back on to consent to version 2 before adding seats. Admin-PM needs a direct instruction from the Operator in the Operator's own window before archiving or unregistering a project or removing a group member. Discord and other sessions cannot give it. The server checks the switch, access level, API token, authority generation and consent version. It cannot verify who gave the instruction.
 
 - Key: `master` (global setting, type object)
 - Exposure: ui (control in `public/api-helper.js`)
 - Risk: sensitive
-- Default: `{"accessLevel":"read-only","engine":null,"model":null,"effort":null,"launchMode":"default","scope":"all","autoStart":false}`
-- Routes: `GET /api/config`, `PATCH /api/config`
+- Default: `{"accessLevel":"read-only","engine":null,"model":null,"effort":null,"launchMode":"default","scope":"all","autoStart":false,"suppressNonActionableWakes":true}`
+- Routes: `GET /api/config`, `PATCH /api/config`, `GET /api/master/status`
 - Read more: help-fleets-and-roles#admin-pm
 
 ## Projects directory (`projectsDir`)
@@ -507,9 +507,9 @@ The least serious message the server log keeps: debug, info, warn or error, and 
 - Takes effect after a restart
 - Read more: help-settings#global-settings
 
-## CI result recipients (`checkWatch`)
+## CI result recipients and sibling repositories (`checkWatch`)
 
-Which projects' sessions are told when a watched pull request's checks pass or fail: coordinatorProject and architectProject, each a project name. Nobody is told while it is absent.
+Which projects' sessions are told when a watched pull request's checks pass or fail: coordinatorProject and architectProject, each a project name. When absent, there are no extra recipients or grants. siblingRepositories defaults to an empty list of server grants binding ownerProjectId, groupId, siblingProjectId and repo.
 
 - Key: `checkWatch` (global setting, type object)
 - Exposure: file — set it by hand in `config.json`; no settings PATCH accepts it
