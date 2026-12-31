@@ -1,7 +1,655 @@
 {
   "schema": "tc.public-help-kb/v1",
-  "version": "6.9.1",
+  "version": "6.9.2",
   "sections": [
+    {
+      "citation": "api-guide#api-guide",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "api-guide",
+      "heading": "API Guide",
+      "text": "What the server's API is for, family by family: who uses it, how it is used and what it refuses. Every operation the server answers belongs to one section here; `docs/api-route-index.json` holds the exact list.\n\nA session normally uses `tc`, which finds the address and sends the right headers. The `tc` Command Reference describes it. This guide is for what `tc` does not cover, and for understanding a refusal.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#how-requests-are-asked-and-answered",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "how-requests-are-asked-and-answered",
+      "heading": "How requests are asked and answered",
+      "text": "The address is in `TANGLECLAW_API`, which each launched session has. Requests and answers are JSON. A refusal has a status, a text in `error` and a fixed word in `code`; programs should read `code`. An address nobody answers gives `404 NOT_FOUND`.\n\nA request that changes something has to say who asks: a signed-in person, or a session by its headers `x-tangleclaw-project-id` and `x-tangleclaw-launch-id`. Without them the answer is `403 LAUNCH_BINDING_REQUIRED`; after the session was replaced it is `403 LAUNCH_BINDING_INVALID`. Many operations are the operator's alone. In a path, a word that starts with a colon stands for a value.",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#server-status-version-and-updates",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "server-status-version-and-updates",
+      "heading": "Server status, version and updates",
+      "text": "Check server health, inspect the running version and apply an update.\n\n**Who uses it:** The dashboard, `tc freshness` and release verifiers.\n\n**How to use it:** The operator or an authorized session can update and restart. Only the operator can pull. A dirty checkout blocks updates. Request restart separately. A wrap blocks restart with `WRAP_RESTART_BLOCKED`.\n\nAfter restart, open `GET /api/update/verification` as the signed-in operator without launch headers. Pass only fresh JSON to the verifier on standard input. Match `runningVersion`, `startupSha` and `startedAt` to the new instance. Check `checkedAt`, `quickCheck` (`ok`), `schemaVersion` and seven table `counts`. Stop on refusal. Never open the live database externally.\n\n**Paths:** `/api/health`, `/api/version`, `/api/server-info`, `/api/system`, `/api/update-status`, `/api/update/apply`, `/api/server/restart`, `/api/update/verification`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#activity-scorecard-and-awareness",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "activity-scorecard-and-awareness",
+      "heading": "Activity, scorecard and awareness",
+      "text": "What happened on this install: the activity log, the scorecard of this machine's projects, and which sessions never confirmed their launch context. The page also reports here that it loaded.\n\n**Who uses it:** The dashboard, for the sessions without confirmation and its own report. The log and the scorecard have no page; they are read by a direct request.\n\n**How to use it:** Filter the log with `project`, `type` and `limit`. The scorecard always answers 200 and says in `status` whether it is `ok`, `stale` or `missing`.\n\n**Paths:** `/api/activity`, `/api/scorecard`, `/api/awareness`, `/api/dashboard/boot`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#login-password-and-recovery",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "login-password-and-recovery",
+      "heading": "Login, password and recovery",
+      "text": "Signing in and out, the first account of an install, changing the password, and one-time recovery codes.\n\n**Who uses it:** People, through the login page and Settings. A session of a project has no account and does not call these.\n\n**How to use it:** Login takes a user name and a password and sets a cookie. New recovery codes need the current password again and are shown only once. Wrong recovery codes are limited in number (`RECOVERY_RATE_LIMITED`). The first account can be made only while the install waits for one.\n\n**Paths:** `/api/auth/login`, `/api/auth/me`, `/api/auth/password`, `/api/auth/recover`, `/api/auth/recovery-codes`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#view-only-access",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "view-only-access",
+      "heading": "View-only access",
+      "text": "Lets a session look at the dashboard for a limited time without being able to change anything.\n\n**Who uses it:** A session asks and collects; the signed-in operator approves or revokes.\n\n**How to use it:** The session sends a reason and the hash of a secret of its own. The operator approves with the password typed again and a number of minutes. The session then exchanges the secret for a view cookie; until then it is told `VIEW_ACCESS_WAITING`. Revoking needs no password.\n\n**Paths:** `/api/view-access`, `/api/view-access/:id/approve`, `/api/view-access/collect`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#first-setup-and-https",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "first-setup-and-https",
+      "heading": "First setup and HTTPS",
+      "text": "What the setup wizard does: create the projects folder, find existing projects, make a certificate, put the login in front, and say what became of it. Also the repair of a Caddy file that no longer matches.\n\n**Who uses it:** A person in the setup wizard, and the Caddy banner on the dashboard.\n\n**How to use it:** The wizard calls these in its own order. Starting the login front restarts the server, so its result is read afterwards from `provision-status`. The Caddy repair either writes the generated file back or records that the difference is wanted.\n\n**Paths:** `/api/setup/scan`, `/api/setup/complete`, `/api/setup/generate-cert`, `/api/https/remote-ca-plan`, `/api/caddy-drift/resolve`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#global-settings-and-rules",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "global-settings-and-rules",
+      "heading": "Global settings and rules",
+      "text": "The settings and the global rules that hold for the whole install, the startup prompt, the service token and mouse mode in the terminal.\n\n**Who uses it:** The operator, through Settings. The session page switches mouse mode for its own terminal.\n\n**How to use it:** Read the configuration with `GET`, change named fields with `PATCH`; secrets are never in the answer. The policy for messages between fleets has a route of its own and is refused in the general one (`DEDICATED_POLICY_ROUTE_REQUIRED`). A new service token takes effect in each project at its next launch. Every setting is explained in the configuration reference.\n\n**Paths:** `/api/config`, `/api/config/medusa-cross-fleet-policy`, `/api/rules/global`, `/api/startup-prompt`, `/api/service-token`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#session-rules-and-learnings",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "session-rules-and-learnings",
+      "heading": "Session rules and learnings",
+      "text": "The startup rules of each project with their history and state, and the learnings a rule can come from.\n\n**Who uses it:** The operator, on the rules page. A session may propose a rule for its own project and change or withdraw its proposal; `tc rules` and `tc learnings` read them.\n\n**How to use it:** Only the operator creates, approves, retires, restores or deletes a rule that governs. Several proposals can be decided at once. The rules shipped for the Admin-PM ask for a confirmation before they are changed. `deliveries` says which session received which set.\n\n**Paths:** `/api/session-rules`, `/api/session-rules/:id/status`, `/api/session-rules/bulk-decide`, `/api/learnings`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#engines-models-and-canaries",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "engines-models-and-canaries",
+      "heading": "Engines, models and canaries",
+      "text": "Which AI engines and models this install can start, their effort levels and extensions, warnings about models that end, and the check of an unknown engine build.\n\n**Who uses it:** The launch and settings pages, and the operator for the checks of a build.\n\n**How to use it:** `?refresh=1` looks for newly installed engines, and `models/refresh` reads an engine's list of models again. A build that was not checked can be allowed only by the operator, who gives a reason, the last version that worked and the way back.\n\n**Paths:** `/api/engines`, `/api/engines/:id/models`, `/api/engines/:id/effort`, `/api/engines/:engineId/canary`, `/api/models/status`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#ports",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "ports",
+      "heading": "Ports",
+      "text": "The register of network ports, so that two projects never take the same one.\n\n**Who uses it:** Every session and service that listens on a port; `tc ports` reads the list.\n\n**How to use it:** Lease a port before use and release it afterwards. A lease change needs the launch headers of the session, or the service token while that is switched on. `409` means that another project holds the port, or that a program without a lease listens on it. A lease that is not permanent ends unless a heartbeat renews it.\n\n**Paths:** `/api/ports`, `/api/ports/lease`, `/api/ports/release`, `/api/ports/heartbeat`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#usage-and-quota",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "usage-and-quota",
+      "heading": "Usage and quota",
+      "text": "How much of each provider's quota is used in its 5-hour, weekly and monthly window, and how full each live session's context is.\n\n**Who uses it:** The usage window of the dashboard, coordinators, and `tc usage`.\n\n**How to use it:** The windows are computed from the engines' own logs and are estimates. The probe asks the engine itself, on request or at the chosen interval. Only the operator records a correction, as a percentage. The windows answer carries an `ETag`. While the same reading of the logs stands, a poll whose `If-None-Match` matches it gets a `304` with no body. A full `200` answer is gzip-compressed when the request accepts gzip and the body is large enough. Within one answer the hours until the weekly reset can be up to 20 seconds old.\n\n**Paths:** `/api/usage/windows`, `/api/usage/probe`, `/api/usage/refresh`, `/api/usage/calibrate`, `/api/usage/sessions`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#uploads-and-clipboard",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "uploads-and-clipboard",
+      "heading": "Uploads and clipboard",
+      "text": "Files, pictures, copied text and secrets that a person hands to a session.\n\n**Who uses it:** People, on the session page.\n\n**How to use it:** An upload goes into the project's `.uploads` folder. A secret is sent as a file or pasted into the terminal; the list of pending secrets shows names only, and only the operator can send, see or delete one. `clipboard` returns what was last copied in the terminal.\n\n**Paths:** `/api/upload`, `/api/uploads`, `/api/sessions/:project/clipboard`, `/api/sessions/:project/secure-clipboard`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#projects",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "projects",
+      "heading": "Projects",
+      "text": "The projects of this install: list, create, attach a folder, import, change settings, archive and delete, and repairs of old hooks and settings files.\n\n**Who uses it:** The operator, on the landing page. The Admin-PM may create and archive when the operator has allowed it to provision.\n\n**How to use it:** `GET` returns a project with its state. Adding one from an existing folder is `attach`. Most changes are refused for everybody but the operator. The two scans only read; repairing is a separate call.\n\n**Paths:** `/api/projects`, `/api/projects/:name`, `/api/projects/attach`, `/api/projects/import`, `/api/checkouts`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#plans-and-stranded-wraps",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "plans-and-stranded-wraps",
+      "heading": "Plans and stranded wraps",
+      "text": "The plans a project serves, each with a link to hand on, and wraps whose branch was pushed but never got a pull request.\n\n**Who uses it:** The operator, and a session for its own project.\n\n**How to use it:** The list of plans accepts the project's number or name. A stranded wrap can be checked against GitHub again, acknowledged at its exact commit, or given a pull request.\n\n**Paths:** `/api/projects/:project/plans`, `/api/projects/:project/stranded-wraps`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#project-documents-and-publishing",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "project-documents-and-publishing",
+      "heading": "Project documents and publishing",
+      "text": "The documents a project shows in the dashboard, among them its five workspace pages for sprints, charter, roadmap, reports and Kaizen, and the preview of a link in the chat.\n\n**Who uses it:** People read them in the dashboard. The operator, a Fleet Coordinator or an assigned delegate publishes, with `tc docs workspace-publish`.\n\n**How to use it:** Publishing names the digest of the version it replaces, so a change made by somebody else is refused instead of overwritten. `/ssot/...` leads to the document in the dashboard.\n\n**Paths:** `/api/v6/projects/:id/ssot-docs`, `/api/projects/:name/workspace/roadmap/publish`, `/ssot/:project/:docId`, `/api/v6/unfurl`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#groups-and-shared-documents",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "groups-and-shared-documents",
+      "heading": "Groups and shared documents",
+      "text": "Groups of projects that belong together and the documents they share, with a lock for editing, a record of every revision, and notices of changes.\n\n**Who uses it:** The operator, and sessions of the member projects; `tc docs` covers the daily use.\n\n**How to use it:** Each request carries the launch headers. A session sees only its own groups; any other answers `404`. Lock a document before editing it and unlock it afterwards. Registering, renaming or deleting a document and changing a group are the operator's.\n\n**Paths:** `/api/groups`, `/api/shared-docs`, `/api/shared-docs/:id/lock`, `/api/shared-docs/:id/attest`, `/api/shared-docs/:id/events`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#session-history-and-continuity",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "session-history-and-continuity",
+      "heading": "Session history and continuity",
+      "text": "What earlier sessions of a project did: their list, summaries and transcripts, and a search through them.\n\n**Who uses it:** People, on the history page of a project, and sessions that look something up.\n\n**How to use it:** The search covers the summaries unless `scope` asks for the transcripts. One session can be opened, and its transcript searched, by its id. These routes only read.\n\n**Paths:** `/api/continuity/:project/sessions`, `/api/continuity/:project/search`, `/api/sessions/:project/history`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#switchboard-messages",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "switchboard-messages",
+      "heading": "Switchboard messages",
+      "text": "Mail between sessions: send, read, answer, close, take back, and see who can be reached and what was delivered. The same operations exist for a project's session and for the Admin-PM.\n\n**Who uses it:** Sessions, through `tc message`, which sends the needed headers; people, in the message panel.\n\n**How to use it:** Every write needs the launch headers of the session that acts. A message to another fleet follows the policy in Settings and may be refused with `CROSS_FLEET_FORBIDDEN`. Whoever starts an exchange closes it. The fleet-wide reads list messages that were not noticed.\n\nBoth participants’ Medusa status reads can report a `wakeBlock`. Its `reason` is `input`, `unconfirmed`, `busy` or `unreadable`. Only `input` means text was observed. The warning contains no message or terminal text.\n\n**Paths:** `/api/sessions/:project/medusa/send`, `/api/master/medusa/send`, `/api/medusa/deliveries`, `/api/medusa/escalations`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#chunk-boundaries",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "chunk-boundaries",
+      "heading": "Chunk boundaries",
+      "text": "Receipts for finished pieces of work: a Builder records one, a coordinator clears the session after it, and the next piece may start only when the receipt is complete.\n\n**Who uses it:** Builders and coordinators, through `tc chunk-boundary`.\n\n**How to use it:** Read a receipt by its id, or by assignment and chunk. Each step moves a receipt on; one that is out of order is refused. `validate-next-dispatch` only reads and answers with `ok` or a HOLD.\n\n**Paths:** `/api/sessions/:project/chunk-boundary`, `/api/sessions/:project/chunk-boundary/:receiptId/clear-intent`, `/api/tc/chunk-boundary/reconcile`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#governed-wrap-and-finalize",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "governed-wrap-and-finalize",
+      "heading": "Governed wrap and finalize",
+      "text": "Ending a session in a controlled way: a wrap that is asked for first and decided afterwards, and the retirement of a session that has nothing open.\n\n**Who uses it:** The operator, and coordinators with authority over the session; a session retires itself with `tc finalize`.\n\n**How to use it:** A request records the facts of that moment, and the decision is checked against them again before anything runs. An open request can be withdrawn. Its progress can be followed as a stream.\n\n**Paths:** `/api/sessions/:project/governed-wrap`, `/api/sessions/:project/finalize`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#wrapping-a-session",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "wrapping-a-session",
+      "heading": "Wrapping a session",
+      "text": "The wrap that closes a session's work: start it, follow it, stop it, ask the session to fix a step that blocked, and see what became of the pull request.\n\n**Who uses it:** The operator in the wrap drawer, coordinators with authority, and `tc wrap`.\n\n**How to use it:** Start one with `POST`, then follow `status` or the stream. Stopping and setting aside name the exact run, so they never touch a newer one. A documentation note can be dismissed with a reason.\n\n**Paths:** `/api/sessions/:project/wrap`, `/api/sessions/:project/wrap/status`, `/api/sessions/:project/wrap/cancel`, `/api/sessions/:project/wrap/pr-status`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#merge-gate",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "merge-gate",
+      "heading": "Merge gate",
+      "text": "Holds that keep a pull request, branch or issue from being merged, and the question whether one may be merged now.\n\n**Who uses it:** Coordinators and reviewers, through `tc merge-gate`.\n\n**How to use it:** The server records who issued a hold from the caller's launch, not from the request. Only the issuer or the operator acknowledges it; an authorized coordinator may override it. Publishing the result to GitHub does nothing unless it is switched on in the request.\n\n**Paths:** `/api/sessions/:project/merge-gate/holds`, `/api/sessions/:project/merge-gate/evaluate`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#lifecycle-handoff",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "lifecycle-handoff",
+      "heading": "Lifecycle handoff",
+      "text": "The careful replacement of one session by another: checkpoint, wrap, end, start the successor, check it, take over.\n\n**Who uses it:** Coordinators with authority over the session, and the operator; `tc handoff` finds and clears one that got stuck.\n\n**How to use it:** A project has at most one open handoff (`LIFECYCLE_HANDOFF_IN_PROGRESS`). Each step has its own call and records what was seen. A blocker can be recorded, and an open handoff can be cancelled. Cleaning up a stale one needs the diagnosis first.\n\n**Paths:** `/api/sessions/:project/lifecycle-handoff`, `/api/sessions/:project/lifecycle-handoff/:handoffId/takeover`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#launch-isolation-and-recovery",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "launch-isolation-and-recovery",
+      "heading": "Launch, isolation and recovery",
+      "text": "Evidence about launches: which steps a session read, whether it runs apart from its engine's shared process, and which launches wait for a person before they may go on.\n\n**Who uses it:** The operator, on the recovery page; coordinators read, and one with a grant may clear another project's launch.\n\n**How to use it:** Clearing a recovery names the exact session, launch and revision. Several can be cleared in one request, which reports on each. `preflight` and `launch-check` only read. Overriding isolation is the operator's alone.\n\n**Paths:** `/api/launch/recovery-held`, `/api/launch/isolation`, `/api/launch-sequences`, `/api/sessions/:project/launch/recovery-clear`, `/api/sessions/:project/preflight`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#engine-health-failover-and-model-switch",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "engine-health-failover-and-model-switch",
+      "heading": "Engine health, failover and model switch",
+      "text": "Whether the engine behind a session works, and the ways out when it does not: restart it, change to another engine or model, or go on by hand.\n\n**Who uses it:** The operator, on the session page; a coordinator with authority through `tc model switch`.\n\n**How to use it:** Nothing is changed by itself: a failover needs `userConfirmed`. A model switch normally waits for a finished piece of work; the mode for an outage does not. The probe can be told that a long task is running.\n\n**Paths:** `/api/sessions/:project/engine-health`, `/api/sessions/:project/engine-failover`, `/api/sessions/:project/switch-model`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#decisions-and-permissions",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "decisions-and-permissions",
+      "heading": "Decisions and permissions",
+      "text": "Questions a session cannot go on without, and requests for a permission, kept until somebody answers.\n\n**Who uses it:** A session asks, through `tc decision`. The operator answers in the dashboard.\n\n**How to use it:** An answer repeats the digest of the question, so that it cannot land on a changed one. A session reads only its own requests. Permission requests end as granted or refused, and the receipt stays readable.\n\n**Paths:** `/api/decisions/:decisionId/answer`, `/api/sessions/:project/decisions`, `/api/permissions/requests/:requestId/decide`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#sessions",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "sessions",
+      "heading": "Sessions",
+      "text": "Start, inspect, command or end a session.\n\n**Who uses it:** Operators and authorized project coordinators.\n\n**How to use it:** POST starts, DELETE ends. Read `status` or `peek`. Slash commands require operator or clear authority (`SLASH_COMMAND_OPERATOR_ONLY`). Process lists cover OpenClaw.\n\nTwo blocked checks ≥90 seconds apart set `wakeBlock` in active status. UTC `since`, `reasonSince`, `observedAt` mark wait, reason and observation. Null or absent means no warning.\n\nRaw requires a signed-in operator, same origin and CSRF. POST `mode` (`view` or `input`) with projectId and sessionId for projects or `seat` (master or advisor) for Admin Fleet. Use the ticket once within 15 seconds. POST only `cancel` with the view label to close.\n\n**Paths:** `/api/admin-fleet/raw-terminal`, `/api/sessions/:project`, `/api/sessions/:project/status`, `/api/sessions/:project/peek`, `/api/sessions/:project/command`, `/api/sessions/:project/raw-terminal`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#release-leases-and-receipts",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "release-leases-and-receipts",
+      "heading": "Release leases and receipts",
+      "text": "The permission to release: a limited lease from the operator, the reviewers who may sign, and their signed verdicts on a pull request.\n\n**Who uses it:** The signed-in operator grants and revokes; a reviewer's own session records its verdict.\n\n**How to use it:** The server takes the reviewer's role from its own records, never from the request. The policy is switched on only with the digest of the approved rule. A revoked lease or role stays in the history.\n\n**Paths:** `/api/release-leases`, `/api/release-leases/policy`, `/api/release-leases/reviewer-roles`, `/api/release-qualification-receipts`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#coordinator-roles-and-rotation",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "coordinator-roles-and-rotation",
+      "heading": "Coordinator roles and rotation",
+      "text": "Which projects are coordinators, and the exchange of a coordinator's full context for a fresh one without losing its open work.\n\n**Who uses it:** The operator assigns and revokes the role; the coordinator rotates itself with `tc rotation`.\n\n**How to use it:** `prepare` stores a checkpoint and closes the coordinator to new work. `resume` is accepted only when the receipt of the new context agrees with what the server sees. The operator can abandon a rotation that cannot finish.\n\n**Paths:** `/api/coordinator-roles`, `/api/rotations`, `/api/tc/rotation/prepare`, `/api/tc/rotation/resume`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#launch-context-and-workload-of-a-session",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "launch-context-and-workload-of-a-session",
+      "heading": "Launch context and workload of a session",
+      "text": "What a session asks about itself: who it is, its launch steps, the other sessions, its own work report, and a look at a terminal.\n\n**Who uses it:** Sessions, through `tc whoami`, `tc start`, `tc sessions`, `tc workload` and `tc capture`.\n\n**How to use it:** The server checks the launch headers. The steps are read and acknowledged one page at a time; `review` reads them again and changes nothing. `/api/tc/rules-check` is for Claude's session-start hook: one line saying whether the caller's rule files on disk match the rules in force, differ, or could not be checked. It compares files only and changes nothing. Capturing another session's terminal needs a coordinator's authority, is limited in length and hides secrets. Only the operator narrows a work report.\n\n**Paths:** `/api/tc/whoami`, `/api/tc/start/next`, `/api/tc/rules-check`, `/api/tc/sessions`, `/api/tc/workload`, `/api/tc/capture`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#fleet-coordinator-and-provisioning",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "fleet-coordinator-and-provisioning",
+      "heading": "Fleet coordinator and provisioning",
+      "text": "Building and governing fleets: who may coordinate one, creating its sessions, templates, settings for a whole fleet, and when its coordinators have to be refreshed.\n\n**Who uses it:** The operator; a Fleet Coordinator for its own fleet through `tc fleet`; the Admin-PM when it was allowed to provision.\n\n**How to use it:** The coordinator flag is set by the operator alone. Creating several sessions answers for each of them. A configuration for many sessions is applied to all or to none. A session reads the refresh policy of its own project only.\n\n**Paths:** `/api/tc/fleet/provision`, `/api/tc/lifecycle/status`, `/api/v6/fleets/convert`, `/api/v6/fleet-templates`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#durable-control-state",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "durable-control-state",
+      "heading": "Durable control state",
+      "text": "HOLD and STOP: orders to a session that are stored, so that they still count after a restart.\n\n**Who uses it:** The operator and the project's authorities give them, through `tc control`; the session acknowledges them. The git hooks ask `check`.\n\n**How to use it:** Each order raises the assignment's generation, and a release names the holds it ends. While one is held, TangleClaw refuses its own changes for that session. It cannot stop a command that somebody types into a shell. A coordinator can ask for a pause.\n\n**Paths:** `/api/control/assignments`, `/api/control/assignments/:id/hold`, `/api/control/mine`, `/api/control/check`, `/api/control/pause`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#merge-queue-and-check-watches",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "merge-queue-and-check-watches",
+      "heading": "Merge queue and check watches",
+      "text": "A queue that lands pull requests in order, one step at a time, and watches that wake a session when a named check on a commit has finished.\n\n**Who uses it:** The session of the queue's owner submits and advances with `tc queue`; the operator makes a queue and records its own gate. A session watches with `tc check`.\n\n**How to use it:** The server reads PRs and checks from GitHub. Only `advance` lands work. The operator clears a stopped queue. On `POST /api/tc/check-watches`, omit `repo` for the project's origin or specify an approved sibling as `owner/name`. Other selectors return 403 (`CHECK_WATCH_REPO_DENIED`). The project owns the watch. `hostNudge` reports prompts separately from mail. `authorizationHold` names the blocked step. See [check watches](check-watch.md).\n\n**Paths:** `/api/merge-queue`, `/api/merge-queue/entries`, `/api/merge-queue/advance`, `/api/tc/check-watches`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#admin-pm",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "admin-pm",
+      "heading": "Admin-PM",
+      "text": "The session that looks after all projects: start, stop and wrap it, talk to it, send it pictures, and set what it is allowed to do. Also its helper seats and moving project folders.\n\n**Who uses it:** The operator, on the Admin Fleet page.\n\n**How to use it:** Its authority has three levels, and creating projects is a permission of its own; the operator sets both. Starting it twice does no harm. Moving folders is planned first and done only after the operator confirms. Its token can be replaced when it may have been seen.\n\nAdmin-PM can be listening while its CLI cannot take a wake. Read `medusa.wakeBlock` on status or `masterWakeBlock` on server info. A successful nudge clears the warning even if the message remains unread. Evidence expires after two minutes.\n\n**Paths:** `/api/master/status`, `/api/master/ensure`, `/api/master/command`, `/api/master/authority`, `/api/master/utility-seats`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#advisor",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "advisor",
+      "heading": "Advisor",
+      "text": "The session that answers questions about the projects without working on them, and a limited read of repositories for outside advisors.\n\n**Who uses it:** The operator, in the Advisor chat and its settings.\n\n**How to use it:** Start it with `launch`, then `send` and `peek`. The Advisor cannot change its own engine or model. The read for outside advisors works only for the repositories that are set up, and has a limit per minute and per day (`RATE_LIMIT`, `DAILY_BUDGET`).\n\n**Paths:** `/api/advisor/launch`, `/api/advisor/send`, `/api/advisor/settings`, `/api/v6/advisor/advise`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#openclaw-connections",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "openclaw-connections",
+      "heading": "OpenClaw connections",
+      "text": "Connections to OpenClaw instances on other machines: address, tunnel, version and pairing.\n\n**Who uses it:** People, in the OpenClaw settings.\n\n**How to use it:** Test a connection before saving it. Each one gets a local port for its tunnel (`PORT_CONFLICT`, `PORT_EXHAUSTED`). Version and folder are read over SSH. An address given as a number can be changed to a name after a confirmation.\n\n**Paths:** `/api/openclaw/connections`, `/api/openclaw/test`, `/api/openclaw/connections/:id/tunnel`, `/api/openclaw/connections/:id/version`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#eval-audit",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "eval-audit",
+      "heading": "Eval audit",
+      "text": "Quality checks of what an agent answered: scores, trends, unusual results, incidents, and how well sessions were wrapped.\n\n**Who uses it:** People, on the audit page. OpenClaw and launched sessions send the data.\n\n**How to use it:** `ingest` and `heartbeat` need the sender's own secret or launch and are refused with `UNAUTHORIZED` otherwise. A person can add a score and accept or dismiss an incident. The baseline can be computed again from recent scores.\n\n**Paths:** `/api/audit/:project/scores`, `/api/audit/:project/incidents`, `/api/audit/:project/baseline`, `/api/audit/ingest`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#operator-bridge-for-admin-pm",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "operator-bridge-for-admin-pm",
+      "heading": "Operator bridge for Admin-PM",
+      "text": "Messages the operator writes in Discord: the Admin-PM reads each one, answers it or passes it to a project, and decides which notices of sessions are posted.\n\n**Who uses it:** The live Admin-PM, through `tc bridge`. A session offers a notice with `tc candidate` and can see what became of it.\n\n**How to use it:** Each decision names the version that was read, so an outdated one is refused. The same request id used again changes nothing. The status, the open messages, the destinations and the nicknames can be read while the bridge is off.\n\n**Paths:** `/api/bridge/master/routes`, `/api/bridge/master/candidates`, `/api/bridge/master/status`, `/api/bridge/session/candidates`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#operator-bridge-settings",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "operator-bridge-settings",
+      "heading": "Operator bridge settings",
+      "text": "Setting up the Discord bridge: channels, who may write, short names, which projects can be reached, which notices are sent, advice limits, and confirmations for risky actions.\n\n**Who uses it:** The operator, signed in, on the bridge settings page.\n\n**How to use it:** Make a token for the helper, name the channels and people, then switch the bridge on. Items that could not be posted are put back or withdrawn here as well. A project can be taken out of reach.\n\n**Paths:** `/api/bridge/operator/status`, `/api/bridge/operator/channels`, `/api/bridge/operator/enable`, `/api/bridge/operator/step-up/pending`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#operator-bridge-helper",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "operator-bridge-helper",
+      "heading": "Operator bridge helper",
+      "text": "What the separate Discord helper program asks of the server: hand in a message, fetch what has to be posted, and report how that went.\n\n**Who uses it:** Only the helper program. Neither people nor sessions call these.\n\n**How to use it:** Each call needs the helper's own token, which opens nothing else. The helper claims an item, reports the parts it posted, and then acknowledges it or reports the failure. The operator bridge helper guide explains how to run it.\n\n**Paths:** `/api/bridge/helper/inbound`, `/api/bridge/helper/outbound/claim`, `/api/bridge/helper/preflight`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#sprint-waves-and-reports",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "sprint-waves-and-reports",
+      "heading": "Sprint waves and reports",
+      "text": "The planning board of a release, its reports, the roadmap, and tools for reports: search, quote, present, print, and compare what-if plans.\n\n**Who uses it:** People, on the sprint and report pages.\n\n**How to use it:** `sync` reads the board from GitHub again. The check for overlap says whether two pieces of work touch the same files. The report tools compute an answer and store nothing.\n\n**Paths:** `/api/sprint-waves`, `/api/sprint-reports/:version`, `/api/roadmap-feed`, `/api/v6/reports/ask`, `/api/v6/whatif/simulate`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#tanglelens",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "tanglelens",
+      "heading": "TangleLens",
+      "text": "Questions about the published reports, answered from their text, and a presentation with questions from the audience.\n\n**Who uses it:** The signed-in operator; a presenter with the live demo token; the audience, by phone, through the link with the code.\n\n**How to use it:** Only the operator loads the reports; before that the answer is `REPORTS_NOT_PUBLISHED`. The audience reaches its page and the form to send a question, and nothing else. A question is shown only after it was approved. The picture on stage is kept in memory only.\n\n**Paths:** `/api/v6/tanglelens/query`, `/api/v6/tanglelens/reports`, `/api/v6/tanglelens/qa/session`, `/qa/:code`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#kaizen",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "kaizen",
+      "heading": "Kaizen",
+      "text": "The list of recurring problems with cause, remedy and proof that the remedy worked, and short notes about friction.\n\n**Who uses it:** The operator and the Observer; any launched session records with `tc kaizen`.\n\n**How to use it:** A session reaches only its own project's entries. An entry moves on in fixed steps and closes only when measurements prove the effect (`INVALID_TRANSITION`). The operator alone promotes or dismisses a note.\n\n**Paths:** `/api/v6/kaizen/items`, `/api/v6/kaizen/items/:id/state`, `/api/v6/kaizen/pings`, `/api/v6/kaizen/gate0-feed`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#help-and-glossary",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "help-and-glossary",
+      "heading": "Help and glossary",
+      "text": "This manual: search it, read a topic, and see what a setting does and which value it has. Also the glossary, guided tours, and a bundle for a support request.\n\n**Who uses it:** Everybody in Help; launched sessions may search and read too. Glossary, tours and support are the operator's.\n\n**How to use it:** Search with `q`, and choose the audience and the size of the answer. A topic returns its sections. The support bundle is cleaned of secrets on the server, and the issue is only previewed, not sent.\n\n**Paths:** `/api/v6/help/search`, `/api/v6/help/topic/:slug`, `/api/v6/help/setting/:key`, `/api/v6/kb/search`, `/api/v6/glossary/:term`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#settings-explained-and-branding",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "settings-explained-and-branding",
+      "heading": "Settings explained and branding",
+      "text": "The catalog of settings with an explanation of each, a test of a change before it is made, and the rules for TangleClaw's name in commits and documents.\n\n**Who uses it:** Only the signed-in operator. The settings page of the dashboard reads the catalog; the other calls are direct requests.\n\n**How to use it:** `explain` answers for one key, and an unknown one is refused with `UNKNOWN_SETTING`. The checks only say whether a change would be allowed; the change itself is made under Global settings.\n\n**Paths:** `/api/v6/settings/catalog`, `/api/v6/settings/explain/:key`, `/api/v6/branding/effective`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#documentation-planes-and-parity",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "documentation-planes-and-parity",
+      "heading": "Documentation planes and parity",
+      "text": "Where a document of this repository belongs, whether it may be written, which documents go into a session's context, and whether code and documents name the same things.\n\n**Who uses it:** Only the signed-in operator, by a direct request; no page and no `tc` command calls them.\n\n**How to use it:** The server works on its own checkout; a request names a document, never another folder. The index can be written again and checked: a difference answers `409`. The other calls only judge.\n\n**Paths:** `/api/v6/doc-planes/classify`, `/api/v6/doc-planes/context-bundle`, `/api/v6/doc-parity/check`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#project-charter",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "project-charter",
+      "heading": "Project charter",
+      "text": "The agreed purpose and limits of a project, in versions that have to be approved before they count.\n\n**Who uses it:** The operator writes and approves. A session reads the charter of its own project or fleet.\n\n**How to use it:** Save a version, collect the approvals it needs, then activate it. The server records who approved from the login, never from the request. An approval can be taken back. The export gives the charter as a document, and `drift-check` compares it with what exists.\n\n**Paths:** `/api/v6/projects/:id/charter`, `/api/v6/projects/:id/charter/active`, `/api/v6/projects/:id/charter/versions`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#github-connection-and-webhook",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "github-connection-and-webhook",
+      "heading": "GitHub connection and webhook",
+      "text": "The link between a project and its GitHub repository: connection, bound repository, milestones, approved writes, and the events GitHub sends.\n\n**Who uses it:** The operator. The webhook is called by GitHub only.\n\n**How to use it:** A write to GitHub needs a lease and the approval of a second signed-in person (`DISTINCT_OPERATOR_REQUIRED`); it can be previewed, and the same key never writes twice. The webhook has no login: it is accepted only with GitHub's signature over the exact bytes, and a repeated delivery is recognized.\n\n**Paths:** `/api/v6/projects/:id/github/connection`, `/api/v6/projects/:id/github/outbox`, `/api/v6/projects/:id/g1-approvals`, `/api/v6/webhooks/github`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#authority-grants-and-leases",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "authority-grants-and-leases",
+      "heading": "Authority, grants and leases",
+      "text": "Who may do what in a project: its policies, permissions for one operation, roles for a limited time, and access to shared resources.\n\n**Who uses it:** Only the signed-in operator. Grants, leases and policies are changed by a direct request; no page offers it.\n\n**How to use it:** A policy is changed with the version that was read, so two changes cannot cross. Grants and leases are given for a purpose and can be revoked or closed. `authority-drift` compares the stored policies with the project's settings.\n\n**Paths:** `/api/v6/authority-grants`, `/api/v6/role-leases`, `/api/v6/projects/:id/authority/:key`, `/api/v6/asset-grants`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#recovery-and-incidents",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "recovery-and-incidents",
+      "heading": "Recovery and incidents",
+      "text": "Keeping a project running: what to change to when a model fails, reports of incidents, checks whether the records agree with reality, and the switch that stops repeated recovery.\n\n**Who uses it:** The operator, in the recovery console.\n\n**How to use it:** The failover policy counts only after the operator has approved it, and each use leaves a receipt. A reset of the switch needs a reason (`REASON_REQUIRED`). Changes of a running resource are started and then settled with evidence.\n\n**Paths:** `/api/v6/projects/:id/recovery-console`, `/api/v6/projects/:id/failover-policy`, `/api/v6/projects/:id/incidents`, `/api/v6/projects/:id/telemetry`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#conversations-and-attestations",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "conversations-and-attestations",
+      "heading": "Conversations and attestations",
+      "text": "The stored conversation of a session, the record of which model really answered, and checks of the message format and of access between projects.\n\n**Who uses it:** Only the signed-in operator. The dashboard shows a session's conversation and attestations, and the state of the message format in its settings.\n\n**How to use it:** Secrets are removed on the server before an entry is stored. Deleting one overwrites its text and names the places where a copy may remain. An attestation belongs to one generation of a session.\n\n**Paths:** `/api/v6/projects/:id/sessions/:sessionId/conversation/events`, `/api/v6/projects/:id/sessions/:sessionId/attestations`, `/api/v6/medusa-v2/status`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#hierarchy-of-projects-and-resources",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "hierarchy-of-projects-and-resources",
+      "heading": "Hierarchy of projects and resources",
+      "text": "The order above single projects: a logical project with its fleets, resources and checkouts, and how an older project maps to it.\n\n**Who uses it:** Only the signed-in operator. The dashboard exports the specification of a fleet; the other calls are direct requests.\n\n**How to use it:** Create an entry, read it or the whole tree, and change its state; a change that is not allowed from the present state is refused. A project or fleet can be exported as a specification that a template can use.\n\n**Paths:** `/api/v6/logical-projects`, `/api/v6/logical-projects/:id/hierarchy`, `/api/v6/resources`, `/api/v6/projects/:id/fleet-spec`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "api-guide#placement-sandboxing-and-open-models",
+      "pageId": "api-guide",
+      "pageTitle": "API Guide",
+      "anchor": "placement-sandboxing-and-open-models",
+      "heading": "Placement, sandboxing and open models",
+      "text": "Advice before a launch: which model suits a task and the quota that is left, how far a session can be shut off on this machine, and which open models were tested.\n\n**Who uses it:** Only the signed-in operator. The dashboard's settings show the sandbox state and the profiles; the other calls are direct requests.\n\n**How to use it:** These calls compute an answer and start nothing. A sandbox plan refuses folders named in the request, since the server decides them (`SERVER_OWNED_FIELD`). The profiles say which optional services run and what they cost.\n\n**Paths:** `/api/v6/placement/recommend`, `/api/v6/sandboxing/plan`, `/api/v6/openweight/catalog`, `/api/v6/operating-profiles`",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
     {
       "citation": "help-settings#settings",
       "pageId": "help-settings",
@@ -32,7 +680,7 @@
       "pageTitle": "Settings",
       "anchor": "project-settings",
       "heading": "Project settings",
-      "text": "**Project settings** has the tabs Engine & Launch, Fleet & Authority, Rules & Wrap, and Advanced. **Save Properties** saves the changes; **Save & Launch / Restart Session** also starts the session anew with them.\n\nProject settings live in the project's own `.tangleclaw/project.json` and apply to that project's sessions. Most are changed with `PATCH /api/projects/:name`, or from Project Settings (the gear on a project card or the `#/settings` route in the Fleet Shell); `acceptFolderTrust` is the exception, which only the Operator may change (a project's own session is answered `403 OPERATOR_ONLY`). `GET /api/projects/:name` returns many of them, not all: an entry that does not name it can be read only in the file. Some settings, such as `testCommand`, are set only by hand in that file, and `PATCH` ignores them without saying so. A project's own session can read and write that file directly, so a project setting is never a security boundary against the project itself.",
+      "text": "**Project settings** has the tabs Engine & Launch, Fleet & Authority, Rules & Wrap, and Advanced. **Save Properties** saves the changes; **Save & Launch / Restart Session** also starts the session anew with them.\n\n**May merge PRs** is under **Fleet & Authority**. It starts off, including for projects previously allowed by name. Sign in as the Operator, check the repository shown, then toggle the switch and confirm. The server saves and audits the decision immediately, independently of **Save Properties**. Turn it off to revoke permission before the next merge. If the check fails, reopen settings to verify the saved decision.\n\nOnly a standalone project with a unique registered checkout and readable Git origin qualifies. The `gh` and `curl` wrappers check the active launch, checkout and repository for each merge. A changed identity makes the grant inactive. Revoke the old grant before enabling the new one. Fleet roles, review holds and merge-method restrictions still apply. Editing `project.json` cannot grant permission.\n\nMost project settings live in the project's own `.tangleclaw/project.json` and apply to that project's sessions. Most are changed with `PATCH /api/projects/:name`, or from Project Settings (the gear on a project card or the `#/settings` route in the Fleet Shell); only the Operator may change `acceptFolderTrust` (a project's own session is answered `403 OPERATOR_ONLY`). `GET /api/projects/:name` returns many of them, not all: an entry that does not name it can be read only in the file. Some settings, such as `testCommand`, are set only by hand in that file, and `PATCH` ignores them without saying so. A project's own session can read and write that file directly, so a project setting is never a security boundary against the project itself.",
       "audience": [
         "human",
         "nhe"
@@ -236,7 +884,7 @@
       "pageTitle": "Fleets and roles",
       "anchor": "admin-pm",
       "heading": "Admin-PM",
-      "text": "**Admin Fleet** in the header opens Admin-PM's chat and, under the hood, its terminal. The gear there opens **Admin Fleet Settings**.\n\nAdmin-PM leads the Admin Fleet across all projects. In Admin Fleet Settings, choose its access level (`read-only`, `suggest` or `write`), an optional pinned engine, model and effort, its launch mode, its scope and whether it starts at boot. Choose `write` carefully. It gives a persistent agent write access across the fleet.\n\n**May set up projects and fleets** is off by default. Only the Operator can turn it on after reviewing the list of actions. It requires `write` access and an active API token. Save leaves the switch alone. The Operator can turn it off at any time, and lowering access below `write` turns it off automatically.\n\nThe switch grants API permission only. Stricter Hard rules can still prevent Admin-PM from using it. For example, the shipped “Read-only” rule limits changes to session lifecycle actions.\n\nWith this permission, Admin-PM can ask the API to do the following.\n\n- Create, import, archive and unregister projects without deleting files. Projects that Admin-PM creates start with folder trust enabled. Imported projects start with it disabled. Only the Operator can change that setting.\n- Change a project's engine, Medusa, Medusa wake, tags, default launch mode and launch-mode picker. Admin-PM can plan a folder move. The Operator runs it.\n- Create groups, change a group's name, description and shared folder, add or remove members, sync the shared folder and register shared documents.\n- Propose rules for the Operator to activate and open a new seat's first assignment.\n- Add seats to an existing fleet with a Fleet Coordinator. The seats answer to that coordinator and start in Bypass by default, without permission questions.\n\nVersion 2 added the ability to add seats. If the Operator approved an earlier list, the server refuses this action until the Operator turns the switch off and back on to consent to version 2.\n\nAdmin-PM must wait for a direct instruction from the Operator in the Operator's own window before archiving or unregistering a project or removing a group member. Discord and other sessions cannot give that instruction. The server checks the switch, access level, API token, authority generation and consent version. It cannot verify who gave the instruction.\n\nA separate action, `medusa-cross-fleet-policy-set`, lets Admin-PM set the global policy for project messages. Send `PATCH /api/config/medusa-cross-fleet-policy` with only `{\"medusaCrossFleetPolicy\":\"blocked\"}` or `{\"medusaCrossFleetPolicy\":\"opt-in\"}`. The latter restores the default, which requires explicit consent on each send outside the fleet.\n\nAdmin-PM needs a current launch binding, an enabled API bearer token and recorded write authority. The request must include the authority generation header with a positive integer matching the current generation. Fleet provisioning alone grants no such right. The action grants no general settings access. The Operator can also use this route with an active signed-in session and CSRF token. Keep the two identities separate. Changes apply to subsequent sends immediately.",
+      "text": "**Admin Fleet** in the header opens Admin-PM's chat and, under the hood, its terminal. The gear there opens **Admin Fleet Settings**.\n\nOpen **Under the Hood** to inspect Admin-PM or Advisor. Both terminals start read-only, including in session drawers. To type or paste, choose **Enable input** and confirm. Closing or hiding the terminal ends that permission. Choose **Open read-only** to reconnect.\n\nSending Admin-PM chat can open the read-only terminal so the chat can follow the reply. If the terminal closes during a send, check delivery before resending.\n\nAdmin-PM leads the Admin Fleet across all projects. In Admin Fleet Settings, choose its access level (`read-only`, `suggest` or `write`), an optional pinned engine, model and effort, its launch mode, its scope and whether it starts at boot. Choose `write` carefully. It gives a persistent agent write access across the fleet.\n\n**Skip routine shared document updates** is on by default for Admin-PM. With it on, routine document changes stay out of the Admin-PM inbox. Older notices stay in the inbox but no longer wake Admin-PM on their own. Direct messages, escalations and requests for your decision still get through. Project inboxes keep their own settings.\n\nUpgrading keeps a saved choice, including an older off setting. To silence those updates, turn on the switch in **Admin Fleet Settings** and choose **Save**. Turn it off and save to receive future notices again.\n\n**Switchboard message waiting** means Admin-PM has a message that the monitor repeatedly could not nudge it to read. If **Inspect CLI** is available, use it to see the connected terminal. Otherwise check Admin-PM manually when safe. Let work finish and save unsent input before you clear it. The warning never sends or clears a draft.\n\n**May set up projects and fleets** is off by default. Only the Operator can turn it on after reviewing the list of actions. It requires `write` access and an active API token. Save leaves the switch alone. The Operator can turn it off at any time, and lowering access below `write` turns it off automatically.\n\nThe switch grants API permission only. Stricter Hard rules can still prevent Admin-PM from using it. For example, the shipped “Read-only” rule limits changes to session lifecycle actions.\n\nWith this permission, Admin-PM can ask the API to do the following.\n\n- Create, import, archive and unregister projects without deleting files. Projects that Admin-PM creates start with folder trust enabled. Imported projects start with it disabled. Only the Operator can change that setting.\n- Change a project's engine, Medusa, Medusa wake, tags, default launch mode and launch-mode picker. Admin-PM can plan a folder move. The Operator runs it.\n- Create groups, change a group's name, description and shared folder, add or remove members, sync the shared folder and register shared documents.\n- Propose rules for the Operator to activate and open a new seat's first assignment.\n- Add seats to an existing fleet with a Fleet Coordinator. The seats answer to that coordinator and start in Bypass by default, without permission questions.\n\nVersion 2 added the ability to add seats. If the Operator approved an earlier list, the server refuses this action until the Operator turns the switch off and back on to consent to version 2.\n\nAdmin-PM must wait for a direct instruction from the Operator in the Operator's own window before archiving or unregistering a project or removing a group member. Discord and other sessions cannot give that instruction. The server checks the switch, access level, API token, authority generation and consent version. It cannot verify who gave the instruction.\n\nA separate action, `medusa-cross-fleet-policy-set`, lets Admin-PM set the global policy for project messages. Send `PATCH /api/config/medusa-cross-fleet-policy` with only `{\"medusaCrossFleetPolicy\":\"blocked\"}` or `{\"medusaCrossFleetPolicy\":\"opt-in\"}`. The latter restores the default, which requires explicit consent on each send outside the fleet.\n\nAdmin-PM needs a current launch binding, an enabled API bearer token and recorded write authority. The request must include the authority generation header with a positive integer matching the current generation. Fleet provisioning alone grants no such right. The action grants no general settings access. The Operator can also use this route with an active signed-in session and CSRF token. Keep the two identities separate. Changes apply to subsequent sends immediately.",
       "audience": [
         "human",
         "nhe"
@@ -248,7 +896,7 @@
       "pageTitle": "Fleets and roles",
       "anchor": "fleet-coordinators",
       "heading": "Fleet coordinators",
-      "text": "The **New Project / Fleet Wizard** creates one project, a whole fleet from a template or a specification, or turns a project into a fleet. **Fleet Settings** changes engine, model, effort, launch mode, folder trust and rules for several seats at once, and names the fleet's Primary Decider and its two backups.\n\nA project with `fleetCoordinator` enabled, and an active `project-manager` coordinator role, may provision and govern its own sibling fleet. Only a signed-in operator grants it, through the Fleet Coordinator toggle in Project Settings or `POST /api/tc/fleet/coordinator`. Coordinator roles (`architect`, `project-manager`) are the operator's durable statements of who decides; a rotation may be prepared only under an active role.",
+      "text": "To watch a check from a planning project, ask the operator to configure a sibling repository\ngrant in [checkWatch](../configuration-reference.md). Use `tc check watch` with `--repo owner/name`.\nThe watch stays with the planning project. Only the original session can receive its host\nprompt. After a relaunch, use `tc check list` and `tc check show` to recover the result.\n\nThe **New Project / Fleet Wizard** creates one project, a whole fleet from a template or a specification, or turns a project into a fleet. **Fleet Settings** changes engine, model, effort, launch mode, folder trust and rules for several seats at once, and names the fleet's Primary Decider and its two backups.\n\nA project with `fleetCoordinator` enabled, and an active `project-manager` coordinator role, may provision and govern its own sibling fleet. Only a signed-in operator grants it, through the Fleet Coordinator toggle in Project Settings or `POST /api/tc/fleet/coordinator`. Coordinator roles (`architect`, `project-manager`) are the operator's durable statements of who decides; a rotation may be prepared only under an active role.",
       "audience": [
         "human",
         "nhe"
@@ -428,7 +1076,7 @@
       "pageTitle": "Advisor and Discord",
       "anchor": "switchboard-messages",
       "heading": "Switchboard messages",
-      "text": "The number beside a session's Medusa switch opens the **Medusa inbox**, where you can also send a message to a session by its nickname. **Session loops** give another session a task with criteria for when it is done, and a limit for rounds and minutes.\n\nSessions coordinate through the Medusa switchboard. A project's `replyGuidance` is one line that replaces the standard text on how to reply. `suppressNonActionableWakes` keeps an idle session asleep while every unread message is only a shared-document notice; an ordinary message still wakes it, also one that needs no reply, unless a sender on the same TangleClaw server sent it with `--no-wake`. A message that needs a reply stays open until the initiator closes it.\n\nTo send a project message outside its fleet, put `--cross-fleet` or `--allow-cross-fleet` before the workspace ID. For example, `tc message send --cross-fleet --in-reply-to <message-id> <workspace-id> \"Done\"` opts in for that reply alone. The API equivalent is `allowCrossFleet: true`.\n\nThe global `medusaCrossFleetPolicy` defaults to `opt-in` on new and existing installations. With `blocked`, even an explicit request fails with 403 `CROSS_FLEET_FORBIDDEN`. Check `details.policyReason` for `CROSS_FLEET_BLOCKED` or `CROSS_FLEET_POLICY_UNAVAILABLE`. In either case a flag cannot help. Ordinary destinations, including same-fleet sessions and system listeners, remain reachable. This setting leaves Operator and Admin-PM sends, roster visibility and broadcasts unchanged.",
+      "text": "The number beside a session's Medusa switch opens the **Medusa inbox**, where you can also send a message to a session by its nickname. **Session loops** give another session a task with criteria for when it is done, and a limit for rounds and minutes.\n\nSessions coordinate through the Medusa switchboard. A project's `replyGuidance` is one line that replaces the standard text on how to reply. The project's `suppressNonActionableWakes` setting keeps an idle project session asleep while every unread message is only a shared-document notice; an ordinary message still wakes it, also one that needs no reply, unless a sender on the same TangleClaw server sent it with `--no-wake`. A message that needs a reply stays open until the initiator closes it.\n\nTo send a project message outside its fleet, put `--cross-fleet` or `--allow-cross-fleet` before the workspace ID. For example, `tc message send --cross-fleet --in-reply-to <message-id> <workspace-id> \"Done\"` opts in for that reply alone. The API equivalent is `allowCrossFleet: true`.\n\nThe global `medusaCrossFleetPolicy` defaults to `opt-in` on new and existing installations. With `blocked`, even an explicit request fails with 403 `CROSS_FLEET_FORBIDDEN`. Check `details.policyReason` for `CROSS_FLEET_BLOCKED` or `CROSS_FLEET_POLICY_UNAVAILABLE`. In either case a flag cannot help. Ordinary destinations, including same-fleet sessions and system listeners, remain reachable. This setting leaves Operator and Admin-PM sends, roster visibility and broadcasts unchanged.",
       "audience": [
         "human",
         "nhe"
@@ -500,7 +1148,7 @@
       "pageTitle": "Troubleshooting",
       "anchor": "a-session-that-will-not-wake",
       "heading": "A session that will not wake",
-      "text": "A session reads Ready but does not pick up a message when its pane is not at a prompt, when its composer holds an operator's draft, or when its engine thread cannot be identified. The peer route and `tc message status` report the exact reason; the wake monitor retries by itself once the pane is at rest.",
+      "text": "A session reads Ready but does not pick up a message when its pane is not at a prompt, when its composer holds an operator's draft, or when its engine thread cannot be identified. The peer route and `tc message status` report the exact reason; the wake monitor retries by itself once the pane is at rest.\n\n**Switchboard message waiting** appears after at least two checks at least 90 seconds apart find the same actionable message waiting for a nudge. The listener can still be working. A busy CLI may need time. If the monitor cannot read the CLI or confirm an empty prompt, check it yourself before assuming there is a draft.\n\n1. In the project session or Admin-PM, choose **Inspect CLI** if available. It brings the connected terminal into view without typing or moving focus into it. If privacy masking is on or the terminal cannot be verified, review the session manually when safe.\n2. Let any work finish. Save any text you want to keep before clearing the line yourself.\n3. Wait for the next wake check. The warning clears after a successful nudge even if the message still needs a reply. It also disappears when the monitor loses current evidence, so check the inbox if you need to confirm delivery.",
       "audience": [
         "human",
         "nhe"
@@ -620,7 +1268,7 @@
       "pageTitle": "Settings registry: global settings",
       "anchor": "admin-fleet-settings-master",
       "heading": "Admin Fleet Settings (`master`)",
-      "text": "Admin Fleet Settings control Admin-PM's accessLevel (read-only, suggest, write), pinned engine/model/effort, launch mode and its engine, scope and startup. No settings route returns its API token (apiToken). Only the Operator can enable \"May set up projects and fleets\" (fleetProvisioningEnabled). It is off by default and requires write access and an active API token. Save leaves it alone. Lowering access turns it off. It grants API permission only. Stricter Hard rules can prevent use, including the shipped “Read-only” rule limiting changes to session lifecycle actions. New projects start with folder trust. Version 2 adds seats to an existing fleet with a Fleet Coordinator. They answer to that coordinator and start in Bypass by default, without permission questions. For earlier grants the Operator must turn the switch off and back on to consent to version 2 before adding seats. Admin-PM needs a direct instruction from the Operator in the Operator's own window before archiving or unregistering a project or removing a group member. Discord and other sessions cannot give it. The server checks the switch, access level, API token, authority generation and consent version. It cannot verify who gave the instruction.\n\n- Key: `master` (global setting, type object)\n- Exposure: ui (control in `public/api-helper.js`)\n- Risk: sensitive\n- Default: `{\"accessLevel\":\"read-only\",\"engine\":null,\"model\":null,\"effort\":null,\"launchMode\":\"default\",\"scope\":\"all\",\"autoStart\":false}`\n- Routes: `GET /api/config`, `PATCH /api/config`\n- Read more: help-fleets-and-roles#admin-pm",
+      "text": "Admin Fleet Settings control Admin-PM's accessLevel (read-only, suggest, write), pinned engine/model/effort, launch mode and its engine, scope and startup. “Skip routine shared document updates” (suppressNonActionableWakes) is on by default. It keeps new routine notices out of the Admin-PM inbox and prevents older notices from waking Admin-PM on their own. Upgrades preserve saved choices. No settings route returns its API token (apiToken). Only the Operator can enable \"May set up projects and fleets\" (fleetProvisioningEnabled). It is off by default and requires write access and an active API token. Save leaves it alone. Lowering access turns it off. It grants API permission only. Stricter Hard rules can prevent use, including the shipped “Read-only” rule limiting changes to session lifecycle actions. New projects start with folder trust. Version 2 adds seats to an existing fleet with a Fleet Coordinator. They answer to that coordinator and start in Bypass by default, without permission questions. For earlier grants the Operator must turn the switch off and back on to consent to version 2 before adding seats. Admin-PM needs a direct instruction from the Operator in the Operator's own window before archiving or unregistering a project or removing a group member. Discord and other sessions cannot give it. The server checks the switch, access level, API token, authority generation and consent version. It cannot verify who gave the instruction.\n\n- Key: `master` (global setting, type object)\n- Exposure: ui (control in `public/api-helper.js`)\n- Risk: sensitive\n- Default: `{\"accessLevel\":\"read-only\",\"engine\":null,\"model\":null,\"effort\":null,\"launchMode\":\"default\",\"scope\":\"all\",\"autoStart\":false,\"suppressNonActionableWakes\":true}`\n- Routes: `GET /api/config`, `PATCH /api/config`, `GET /api/master/status`\n- Read more: help-fleets-and-roles#admin-pm",
       "audience": [
         "human",
         "nhe"
@@ -1095,12 +1743,12 @@
       ]
     },
     {
-      "citation": "settings-registry-global#ci-result-recipients-checkwatch",
+      "citation": "settings-registry-global#ci-result-recipients-and-sibling-repositories-checkwatch",
       "pageId": "settings-registry-global",
       "pageTitle": "Settings registry: global settings",
-      "anchor": "ci-result-recipients-checkwatch",
-      "heading": "CI result recipients (`checkWatch`)",
-      "text": "Which projects' sessions are told when a watched pull request's checks pass or fail: coordinatorProject and architectProject, each a project name. Nobody is told while it is absent.\n\n- Key: `checkWatch` (global setting, type object)\n- Exposure: file — set it by hand in `config.json`; no settings PATCH accepts it\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/config`\n- Read more: help-fleets-and-roles#fleet-coordinators",
+      "anchor": "ci-result-recipients-and-sibling-repositories-checkwatch",
+      "heading": "CI result recipients and sibling repositories (`checkWatch`)",
+      "text": "Which projects' sessions are told when a watched pull request's checks pass or fail: coordinatorProject and architectProject, each a project name. When absent, there are no extra recipients or grants. siblingRepositories defaults to an empty list of server grants binding ownerProjectId, groupId, siblingProjectId and repo.\n\n- Key: `checkWatch` (global setting, type object)\n- Exposure: file — set it by hand in `config.json`; no settings PATCH accepts it\n- Risk: safe\n- Default: none is stored; the text above says what happens while it is absent\n- Routes: `GET /api/config`\n- Read more: help-fleets-and-roles#fleet-coordinators",
       "audience": [
         "human",
         "nhe"
@@ -1161,6 +1809,18 @@
       "anchor": "maintain-featuresmd-featureindexenabled",
       "heading": "Maintain FEATURES.md (`featureIndexEnabled`)",
       "text": "Have the wrap keep FEATURES.md up to date.\n\n- Key: `featureIndexEnabled` (project setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: safe\n- Default: `false`\n- Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`\n- Read more: help-settings#project-settings",
+      "audience": [
+        "human",
+        "nhe"
+      ]
+    },
+    {
+      "citation": "settings-registry-project#may-merge-prs-maymergeprs",
+      "pageId": "settings-registry-project",
+      "pageTitle": "Settings registry: project settings",
+      "anchor": "may-merge-prs-maymergeprs",
+      "heading": "May merge PRs (`mayMergePrs`)",
+      "text": "A signed-in Operator can let a standalone project merge pull requests for its registered checkout. Off by default. The server records each change. Method limits and review holds still apply.\n\n- Key: `mayMergePrs` (project setting, type boolean)\n- Exposure: ui (control in `public/ui.js`)\n- Risk: sensitive\n- Default: `false`\n- Routes: `PATCH /api/projects/:name`\n- Read more: help-settings#project-settings",
       "audience": [
         "human",
         "nhe"

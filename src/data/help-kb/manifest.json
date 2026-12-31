@@ -1,7 +1,290 @@
 {
   "schema": "tc.public-help-kb/v1",
-  "version": "6.9.1",
+  "version": "6.9.2",
   "pages": [
+    {
+      "id": "api-guide",
+      "title": "API Guide",
+      "file": "pages/api-guide.md",
+      "virtual": false,
+      "audience": [
+        "human",
+        "nhe"
+      ],
+      "sections": [
+        {
+          "anchor": "api-guide",
+          "heading": "API Guide",
+          "citation": "api-guide#api-guide"
+        },
+        {
+          "anchor": "how-requests-are-asked-and-answered",
+          "heading": "How requests are asked and answered",
+          "citation": "api-guide#how-requests-are-asked-and-answered"
+        },
+        {
+          "anchor": "server-status-version-and-updates",
+          "heading": "Server status, version and updates",
+          "citation": "api-guide#server-status-version-and-updates"
+        },
+        {
+          "anchor": "activity-scorecard-and-awareness",
+          "heading": "Activity, scorecard and awareness",
+          "citation": "api-guide#activity-scorecard-and-awareness"
+        },
+        {
+          "anchor": "login-password-and-recovery",
+          "heading": "Login, password and recovery",
+          "citation": "api-guide#login-password-and-recovery"
+        },
+        {
+          "anchor": "view-only-access",
+          "heading": "View-only access",
+          "citation": "api-guide#view-only-access"
+        },
+        {
+          "anchor": "first-setup-and-https",
+          "heading": "First setup and HTTPS",
+          "citation": "api-guide#first-setup-and-https"
+        },
+        {
+          "anchor": "global-settings-and-rules",
+          "heading": "Global settings and rules",
+          "citation": "api-guide#global-settings-and-rules"
+        },
+        {
+          "anchor": "session-rules-and-learnings",
+          "heading": "Session rules and learnings",
+          "citation": "api-guide#session-rules-and-learnings"
+        },
+        {
+          "anchor": "engines-models-and-canaries",
+          "heading": "Engines, models and canaries",
+          "citation": "api-guide#engines-models-and-canaries"
+        },
+        {
+          "anchor": "ports",
+          "heading": "Ports",
+          "citation": "api-guide#ports"
+        },
+        {
+          "anchor": "usage-and-quota",
+          "heading": "Usage and quota",
+          "citation": "api-guide#usage-and-quota"
+        },
+        {
+          "anchor": "uploads-and-clipboard",
+          "heading": "Uploads and clipboard",
+          "citation": "api-guide#uploads-and-clipboard"
+        },
+        {
+          "anchor": "projects",
+          "heading": "Projects",
+          "citation": "api-guide#projects"
+        },
+        {
+          "anchor": "plans-and-stranded-wraps",
+          "heading": "Plans and stranded wraps",
+          "citation": "api-guide#plans-and-stranded-wraps"
+        },
+        {
+          "anchor": "project-documents-and-publishing",
+          "heading": "Project documents and publishing",
+          "citation": "api-guide#project-documents-and-publishing"
+        },
+        {
+          "anchor": "groups-and-shared-documents",
+          "heading": "Groups and shared documents",
+          "citation": "api-guide#groups-and-shared-documents"
+        },
+        {
+          "anchor": "session-history-and-continuity",
+          "heading": "Session history and continuity",
+          "citation": "api-guide#session-history-and-continuity"
+        },
+        {
+          "anchor": "switchboard-messages",
+          "heading": "Switchboard messages",
+          "citation": "api-guide#switchboard-messages"
+        },
+        {
+          "anchor": "chunk-boundaries",
+          "heading": "Chunk boundaries",
+          "citation": "api-guide#chunk-boundaries"
+        },
+        {
+          "anchor": "governed-wrap-and-finalize",
+          "heading": "Governed wrap and finalize",
+          "citation": "api-guide#governed-wrap-and-finalize"
+        },
+        {
+          "anchor": "wrapping-a-session",
+          "heading": "Wrapping a session",
+          "citation": "api-guide#wrapping-a-session"
+        },
+        {
+          "anchor": "merge-gate",
+          "heading": "Merge gate",
+          "citation": "api-guide#merge-gate"
+        },
+        {
+          "anchor": "lifecycle-handoff",
+          "heading": "Lifecycle handoff",
+          "citation": "api-guide#lifecycle-handoff"
+        },
+        {
+          "anchor": "launch-isolation-and-recovery",
+          "heading": "Launch, isolation and recovery",
+          "citation": "api-guide#launch-isolation-and-recovery"
+        },
+        {
+          "anchor": "engine-health-failover-and-model-switch",
+          "heading": "Engine health, failover and model switch",
+          "citation": "api-guide#engine-health-failover-and-model-switch"
+        },
+        {
+          "anchor": "decisions-and-permissions",
+          "heading": "Decisions and permissions",
+          "citation": "api-guide#decisions-and-permissions"
+        },
+        {
+          "anchor": "sessions",
+          "heading": "Sessions",
+          "citation": "api-guide#sessions"
+        },
+        {
+          "anchor": "release-leases-and-receipts",
+          "heading": "Release leases and receipts",
+          "citation": "api-guide#release-leases-and-receipts"
+        },
+        {
+          "anchor": "coordinator-roles-and-rotation",
+          "heading": "Coordinator roles and rotation",
+          "citation": "api-guide#coordinator-roles-and-rotation"
+        },
+        {
+          "anchor": "launch-context-and-workload-of-a-session",
+          "heading": "Launch context and workload of a session",
+          "citation": "api-guide#launch-context-and-workload-of-a-session"
+        },
+        {
+          "anchor": "fleet-coordinator-and-provisioning",
+          "heading": "Fleet coordinator and provisioning",
+          "citation": "api-guide#fleet-coordinator-and-provisioning"
+        },
+        {
+          "anchor": "durable-control-state",
+          "heading": "Durable control state",
+          "citation": "api-guide#durable-control-state"
+        },
+        {
+          "anchor": "merge-queue-and-check-watches",
+          "heading": "Merge queue and check watches",
+          "citation": "api-guide#merge-queue-and-check-watches"
+        },
+        {
+          "anchor": "admin-pm",
+          "heading": "Admin-PM",
+          "citation": "api-guide#admin-pm"
+        },
+        {
+          "anchor": "advisor",
+          "heading": "Advisor",
+          "citation": "api-guide#advisor"
+        },
+        {
+          "anchor": "openclaw-connections",
+          "heading": "OpenClaw connections",
+          "citation": "api-guide#openclaw-connections"
+        },
+        {
+          "anchor": "eval-audit",
+          "heading": "Eval audit",
+          "citation": "api-guide#eval-audit"
+        },
+        {
+          "anchor": "operator-bridge-for-admin-pm",
+          "heading": "Operator bridge for Admin-PM",
+          "citation": "api-guide#operator-bridge-for-admin-pm"
+        },
+        {
+          "anchor": "operator-bridge-settings",
+          "heading": "Operator bridge settings",
+          "citation": "api-guide#operator-bridge-settings"
+        },
+        {
+          "anchor": "operator-bridge-helper",
+          "heading": "Operator bridge helper",
+          "citation": "api-guide#operator-bridge-helper"
+        },
+        {
+          "anchor": "sprint-waves-and-reports",
+          "heading": "Sprint waves and reports",
+          "citation": "api-guide#sprint-waves-and-reports"
+        },
+        {
+          "anchor": "tanglelens",
+          "heading": "TangleLens",
+          "citation": "api-guide#tanglelens"
+        },
+        {
+          "anchor": "kaizen",
+          "heading": "Kaizen",
+          "citation": "api-guide#kaizen"
+        },
+        {
+          "anchor": "help-and-glossary",
+          "heading": "Help and glossary",
+          "citation": "api-guide#help-and-glossary"
+        },
+        {
+          "anchor": "settings-explained-and-branding",
+          "heading": "Settings explained and branding",
+          "citation": "api-guide#settings-explained-and-branding"
+        },
+        {
+          "anchor": "documentation-planes-and-parity",
+          "heading": "Documentation planes and parity",
+          "citation": "api-guide#documentation-planes-and-parity"
+        },
+        {
+          "anchor": "project-charter",
+          "heading": "Project charter",
+          "citation": "api-guide#project-charter"
+        },
+        {
+          "anchor": "github-connection-and-webhook",
+          "heading": "GitHub connection and webhook",
+          "citation": "api-guide#github-connection-and-webhook"
+        },
+        {
+          "anchor": "authority-grants-and-leases",
+          "heading": "Authority, grants and leases",
+          "citation": "api-guide#authority-grants-and-leases"
+        },
+        {
+          "anchor": "recovery-and-incidents",
+          "heading": "Recovery and incidents",
+          "citation": "api-guide#recovery-and-incidents"
+        },
+        {
+          "anchor": "conversations-and-attestations",
+          "heading": "Conversations and attestations",
+          "citation": "api-guide#conversations-and-attestations"
+        },
+        {
+          "anchor": "hierarchy-of-projects-and-resources",
+          "heading": "Hierarchy of projects and resources",
+          "citation": "api-guide#hierarchy-of-projects-and-resources"
+        },
+        {
+          "anchor": "placement-sandboxing-and-open-models",
+          "heading": "Placement, sandboxing and open models",
+          "citation": "api-guide#placement-sandboxing-and-open-models"
+        }
+      ],
+      "integrity": "sha256-pOcjwpcGaUPU0jWPFUUsv1yhKjMbH1Y4bBZsXvyQZTo="
+    },
     {
       "id": "help-settings",
       "title": "Settings",
@@ -552,9 +835,9 @@
           "citation": "settings-registry-global#log-level-loglevel"
         },
         {
-          "anchor": "ci-result-recipients-checkwatch",
-          "heading": "CI result recipients (`checkWatch`)",
-          "citation": "settings-registry-global#ci-result-recipients-checkwatch"
+          "anchor": "ci-result-recipients-and-sibling-repositories-checkwatch",
+          "heading": "CI result recipients and sibling repositories (`checkWatch`)",
+          "citation": "settings-registry-global#ci-result-recipients-and-sibling-repositories-checkwatch"
         },
         {
           "anchor": "service-token-for-local-programs-machineclientrequiresservicetoken",
@@ -592,6 +875,11 @@
           "anchor": "maintain-featuresmd-featureindexenabled",
           "heading": "Maintain FEATURES.md (`featureIndexEnabled`)",
           "citation": "settings-registry-project#maintain-featuresmd-featureindexenabled"
+        },
+        {
+          "anchor": "may-merge-prs-maymergeprs",
+          "heading": "May merge PRs (`mayMergePrs`)",
+          "citation": "settings-registry-project#may-merge-prs-maymergeprs"
         },
         {
           "anchor": "accept-folder-trust-acceptfoldertrust",

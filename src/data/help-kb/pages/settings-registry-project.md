@@ -35,6 +35,17 @@ Have the wrap keep FEATURES.md up to date.
 - Routes: `GET /api/projects/:name`, `PATCH /api/projects/:name`
 - Read more: help-settings#project-settings
 
+## May merge PRs (`mayMergePrs`)
+
+A signed-in Operator can let a standalone project merge pull requests for its registered checkout. Off by default. The server records each change. Method limits and review holds still apply.
+
+- Key: `mayMergePrs` (project setting, type boolean)
+- Exposure: ui (control in `public/ui.js`)
+- Risk: sensitive
+- Default: `false`
+- Routes: `PATCH /api/projects/:name`
+- Read more: help-settings#project-settings
+
 ## Accept folder trust (`acceptFolderTrust`)
 
 Whether TangleClaw accepts an engine's question whether this folder is trusted: it records the folder as trusted in the engine's own file before a launch, where it can, and answers the dialog with the engine profile's declared keys if it is positively observed. Off when nothing set it; a project created in TangleClaw starts with it on, and an attached repository keeps it off. Only the Operator may change it: PATCH from a project's own session answers 403 OPERATOR_ONLY, and the home folder, the disk root, the projects folder and every folder above one of them are never written as trusted.

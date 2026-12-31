@@ -3,15 +3,24 @@ import { quickStart, source } from "../links";
 import { Gallery } from "../components/Captures";
 import JsonLd from "../components/JsonLd";
 import KnowledgeBase from "./KnowledgeBase";
+import { pages, sections } from "@/data/help-kb";
 import release from "@/data/release.json";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
+const guideCount = pages.filter((p) => !p.pageId.startsWith("settings-")).length;
+const registryCount = pages.filter((p) => p.pageId.startsWith("settings-")).length;
+const settingCount = sections.filter((s) => Boolean(s.setting)).length;
+
 export const metadata = buildPageMetadata({
   title: "Documentation, CLI & Settings Atlas",
-  description:
-    "1:1 synced TangleClaw Help documentation: search 132 sections across 7 guides, 59+ global and project settings, interactive Atlas, and tc CLI reference.",
+  description: `1:1 synced TangleClaw Help documentation: search ${sections.length} sections across ${guideCount} guides and ${registryCount} registries (${settingCount} settings), API Guide, Atlas, and tc CLI reference.`,
   path: "/docs",
-  keywords: ["TangleClaw documentation", "tc CLI reference", "AI fleet governance settings"],
+  keywords: [
+    "TangleClaw documentation",
+    "TangleClaw API Guide",
+    "tc CLI reference",
+    "AI fleet governance settings",
+  ],
 });
 
 export default function Docs() {
@@ -26,8 +35,9 @@ export default function Docs() {
       <small className="sync">1:1 Synced with In-App Help · TangleClaw {release.tag}</small>
       <h1>Documentation</h1>
       <p className="lede">
-        Agents read this same release of Help locally in TangleClaw. Search 132 sections across
-        seven guides and two registries, including 86 settings. Browse CLI examples below.
+        Agents read this same release of Help locally in TangleClaw. Search {sections.length}{" "}
+        sections across {guideCount} guides (including the API Guide) and {registryCount}{" "}
+        registries, covering {settingCount} settings. Browse CLI examples below.
       </p>
       <div className="actions">
         <a className="button primary" href="#atlas">

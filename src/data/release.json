@@ -1,8 +1,8 @@
 {
-  "version": "6.9.1",
-  "tag": "v6.9.1",
-  "commit": "40ccc1152c7b",
-  "releaseUrl": "https://github.com/Jason-Vaughan/TangleClaw/releases/tag/v6.9.1",
+  "version": "6.9.2",
+  "tag": "v6.9.2",
+  "commit": "53ab45b4fcea",
+  "releaseUrl": "https://github.com/Jason-Vaughan/TangleClaw/releases/tag/v6.9.2",
   "screenshotsBase": "/screenshots/v6.9.0",
   "hotspotsPath": "public/screenshots/v6.9.0/settings-atlas/hotspots.json",
   "helpKbDir": "src/data/help-kb",
@@ -19,7 +19,7 @@
     "atlasScreens": 17,
     "hotspots": 219,
     "navRegions": 108,
-    "helpPages": 9,
+    "helpPages": 10,
     "settingsRegistryKeys": 59
   }
 }

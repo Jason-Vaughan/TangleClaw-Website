@@ -1,8 +1,9 @@
 {
   "schema": "tc.public-help-kb/v1",
-  "version": "6.9.1",
+  "version": "6.9.2",
   "files": [
     "manifest.json",
+    "pages/api-guide.md",
     "pages/help-advisor-and-discord.md",
     "pages/help-continuity.md",
     "pages/help-engines.md",
@@ -17,7 +18,7 @@
   ],
   "source": {
     "manualManifestPages": 13,
-    "helpPages": 7,
-    "registryEntries": 88
+    "helpPages": 8,
+    "registryEntries": 89
   }
 }
