@@ -130,6 +130,19 @@
     padding: 18px;
   }
 
+  .badgeAcid,
+  .badgeGold {
+    max-width: 100%;
+    white-space: normal;
+    border-radius: 10px;
+    line-height: 1.35;
+  }
+
+  .badgeAcid svg,
+  .badgeGold svg {
+    flex-shrink: 0;
+  }
+
   .metrics {
     grid-template-columns: minmax(0, 1fr);
   }
