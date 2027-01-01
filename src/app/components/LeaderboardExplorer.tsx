@@ -25,7 +25,7 @@ const OVERALL_ROWS: OverallRow[] = [
   {
     rank: 1,
     adapter: "tangleclaw-hybrid",
-    provenance: "self-reported",
+    provenance: "ci-reproduced",
     r5: "1.00",
     r10: "1.00",
     answer: 0.96,
@@ -34,7 +34,7 @@ const OVERALL_ROWS: OverallRow[] = [
     abstains: 1.0,
     falseAbstain: "0.01",
     highlight: "primary",
-    tag: "PR #183",
+    tag: "PR #183 · CI #210",
   },
   {
     rank: 2,
@@ -200,7 +200,8 @@ const REAL_DOCS_ROWS = [
     syntheticAbs: "1.00 (0.01 false)",
     realAns: "32/60 (53%; 12/20 ChatGPT)",
     realRefuse: "22/30 (21/28 w/o errata)",
-    realNote: "2x next best on real docs, but missed 26/30 refusal bar; 20/52 wrong; lowest R@5 (0.683)",
+    realNote:
+      "Self-reported real-docs track (PR #204, not rerun in upstream CI): 2x next best on real docs, missed 26/30 refusal bar, 20/52 wrong, lowest R@5 (0.683).",
     highlight: true,
   },
   {
@@ -242,7 +243,8 @@ interface LeaderboardExplorerProps {
 /**
  * Interactive 3-tab benchmark explorer for Case Study #1 (sqlite-graph-memory memory-bench v0.1)
  * tracing the progression from #8 tangleclaw-style (CI-reproduced) to #1 tangleclaw-hybrid
- * (first or tied for first in every column, self-reported) alongside the SilverBullet real-docs reality check.
+ * (first or tied for first in every column, CI-reproduced since PR #210) alongside the
+ * self-reported SilverBullet real-docs reality check (PR #204).
  *
  * @param {LeaderboardExplorerProps} [props] - Optional heading level override when nested inside `#appendix`.
  */
@@ -301,7 +303,7 @@ export default function LeaderboardExplorer({
         <span className={css.progChipBase}>tangleclaw-style (#8 · CI-reproduced · zero-ML)</span>
         <ArrowRight size={15} className={css.progArrow} aria-hidden="true" />
         <span className={css.progChipTop}>
-          tangleclaw-hybrid (#1 · first or tied for first in every column · self-reported)
+          tangleclaw-hybrid (#1 · first or tied for first in every column · CI-reproduced)
         </span>
       </div>
 
@@ -426,7 +428,7 @@ export default function LeaderboardExplorer({
               <tr>
                 <th>Question Class</th>
                 <th>style (CI)</th>
-                <th>hybrid (Self-Rep)</th>
+                <th>hybrid (CI)</th>
                 <th>Engineering Driver</th>
               </tr>
             </thead>
@@ -491,10 +493,12 @@ export default function LeaderboardExplorer({
       )}
 
       <p className={css.explorerFoot}>
-        First or tied for first in every column (<code>faithful quotes</code> ties at{" "}
-        <code>1.00</code> across all 11 rows; zero made-up quotes, never &ldquo;zero
-        hallucinations&rdquo;). <code>tangleclaw-hybrid</code> is self-reported;{" "}
-        <code>tangleclaw-style</code> &amp; <code>plain-rag</code> are CI-reproduced.
+        As of January 1, 2027: first or tied for first in every column (
+        <code>faithful quotes</code> ties at <code>1.00</code> across all 11 rows; zero made-up
+        quotes, never &ldquo;zero hallucinations&rdquo;). <code>tangleclaw-hybrid</code> (CI-reproduced
+        since PR #210 when an input changes), <code>tangleclaw-style</code>, and{" "}
+        <code>plain-rag</code> are CI-reproduced; <code>mempalace</code> and the PR #204
+        SilverBullet real-docs track are self-reported.
       </p>
     </section>
   );

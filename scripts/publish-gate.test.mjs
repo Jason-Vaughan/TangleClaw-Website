@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 /**
@@ -134,5 +135,15 @@ describe("Pacific Time publish-gate visibility matrix", () => {
     const visualRe = /<!--\s*visual:(pipeline|headline-chart|chart:([a-z0-9-]+))\s*-->/gi;
     const tokens = [...story.matchAll(visualRe)].map((x) => x[1]);
     assert.deepEqual(tokens, ["pipeline", "headline-chart"]);
+  });
+
+  it("recognizes ci-reproduced as a dedicated verificationStatus on Case Study #1", () => {
+    const raw = readFileSync(
+      new URL("../content/case-studies/sqlite-graph-memory-benchmark-leadership.md", import.meta.url),
+      "utf8",
+    );
+    assert.match(raw, /^verificationStatus:\s*"ci-reproduced"\s*$/m);
+    assert.match(raw, /^status:\s*"scheduled"\s*$/m);
+    assert.match(raw, /^publishedAt:\s*"2027-01-05"\s*$/m);
   });
 });
