@@ -1964,10 +1964,10 @@
           "id": "17-3-merge",
           "label": "May merge PRs",
           "bounds": {
-            "x": 17.986111,
-            "y": 26.777778,
-            "w": 80.555556,
-            "h": 8.666667
+            "x": 17.70833,
+            "y": 26.5,
+            "w": 80.97222,
+            "h": 9.7
           },
           "docHref": "/docs/settings-registry-project#may-merge-prs-maymergeprs",
           "scope": "project",
@@ -1983,10 +1983,10 @@
           "id": "17-3",
           "label": "Sibling authority",
           "bounds": {
-            "x": 17.986111,
-            "y": 37,
-            "w": 80.555556,
-            "h": 5
+            "x": 17.70833,
+            "y": 36.7,
+            "w": 80.97222,
+            "h": 6.2
           },
           "docHref": "/docs/help-fleets-and-roles#fleet-coordinators",
           "scope": "Fleet",
@@ -2001,10 +2001,10 @@
           "id": "17-4",
           "label": "Fleet Coordinator / Decider",
           "bounds": {
-            "x": 17.986111,
-            "y": 43.555556,
-            "w": 80.555556,
-            "h": 6.777778
+            "x": 17.70833,
+            "y": 43.3,
+            "w": 80.97222,
+            "h": 7.4
           },
           "docHref": "/docs/settings-registry-project#fleet-coordinator-decider-fleetcoordinator",
           "scope": "project",
