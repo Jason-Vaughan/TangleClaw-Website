@@ -7,7 +7,7 @@ status: "scheduled"
 format: "case-study"
 category: "Benchmarks"
 verificationStatus: "ci-reproduced"
-verificationNote: "tangleclaw-hybrid (PR #183), tangleclaw-style (PR #177) and plain-rag are CI-reproduced on upstream bench/LEADERBOARD.md. CI reruns tangleclaw-hybrid when one of its inputs changes (PR #210)."
+verificationNote: "tangleclaw-hybrid (PR #183), tangleclaw-style (PR #177) and plain-rag are CI-reproduced on upstream bench/LEADERBOARD.md. CI reruns tangleclaw-hybrid when one of its inputs changes (PR #210). The unseen-seed and real-docs results are self-reported."
 author: "Jason Vaughan & SGM Fleet"
 fleetRoles:
   - "SGM-PM"
