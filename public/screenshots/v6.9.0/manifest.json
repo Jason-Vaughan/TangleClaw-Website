@@ -45,15 +45,15 @@
     "file": "07-admin-fleet-settings.png",
     "width": 2880,
     "height": 1800,
-    "bytes": 345817,
-    "sha256": "433f22f2df10f074b1c208ecb415989161037f09183707516dc75fe10b4aa3f7"
+    "bytes": 340692,
+    "sha256": "ee10f7f3d559100d9f2c35dffbeb60588d76c2cb58e61d5bb48050f342decdb0"
   },
   {
     "file": "08-decision-card-and-medusa.png",
     "width": 2880,
     "height": 1800,
-    "bytes": 1356849,
-    "sha256": "97888ab4dffb8e23e16f7fefa6a1142ee0fa41af471874172b6053d4aecb424c"
+    "bytes": 1452644,
+    "sha256": "f76442db9884581f41a0334779e56ec87d9753eb76dff630fa48bae620e1b2ac"
   },
   {
     "file": "09-global-settings-engines.png",
@@ -66,7 +66,7 @@
     "file": "10-fleet-view-acme-focused.png",
     "width": 2880,
     "height": 1800,
-    "bytes": 1329951,
-    "sha256": "603a39be38e43aa2450b7c6ab07e688a4ea529d787647eff0feaac8283487166"
+    "bytes": 1345286,
+    "sha256": "998e0618196ee35f73acfc76a21156b267162438242115e7a5f36f85e005837e"
   }
 ]
