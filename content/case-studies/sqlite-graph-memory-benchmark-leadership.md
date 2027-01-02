@@ -6,8 +6,8 @@ publishedAt: "2027-01-05"
 status: "scheduled"
 format: "case-study"
 category: "Benchmarks"
-verificationStatus: "self-reported"
-verificationNote: "tangleclaw-hybrid (PR #183, merged) is self-reported on upstream bench/LEADERBOARD.md; tangleclaw-style (PR #177) and plain-rag are CI-reproduced."
+verificationStatus: "ci-reproduced"
+verificationNote: "tangleclaw-hybrid (PR #183), tangleclaw-style (PR #177) and plain-rag are CI-reproduced on upstream bench/LEADERBOARD.md. CI reruns tangleclaw-hybrid when one of its inputs changes (PR #210). The unseen-seed and real-docs results are self-reported."
 author: "Jason Vaughan & SGM Fleet"
 fleetRoles:
   - "SGM-PM"
@@ -37,7 +37,7 @@ readTime: "5 min"
 metrics:
   - label: "Found the Right Note"
     value: "100%"
-    qualifier: "Recall@5 & Recall@10 · self-reported"
+    qualifier: "Recall@5 & Recall@10 · CI-reproduced"
     tone: "accent"
   - label: "Answered Without an LLM"
     value: "96%"
@@ -58,7 +58,7 @@ proofLinks:
   - label: "Merged PR #177 — tangleclaw-style v2 (CI-reproduced)"
     url: "https://github.com/tonydzi/sqlite-graph-memory/pull/177"
     kind: "pr"
-  - label: "Merged PR #183 — tangleclaw-hybrid (1c3ba341, self-reported)"
+  - label: "Merged PR #183 — tangleclaw-hybrid (1c3ba341, CI-reproduced since PR #210)"
     url: "https://github.com/tonydzi/sqlite-graph-memory/pull/183"
     kind: "pr"
   - label: "Upstream Issue #184 — Opt-in real public-docs track"
@@ -68,7 +68,7 @@ proofLinks:
     url: "https://github.com/tonydzi/sqlite-graph-memory/pull/204"
     kind: "pr"
 caveats:
-  - "tangleclaw-hybrid is self-reported on upstream bench/LEADERBOARD.md (upstream CI does not rerun it yet; tangleclaw-style and plain-rag are CI-reproduced)."
+  - "Upstream CI reruns tangleclaw-hybrid when one of its inputs changes (PR #210), not on every push. The unseen-seed, reworded and deleted-fact results are our own and are not rerun there."
   - "Faithful quotes is 1.00 across all 11 leaderboard rows (zero made-up quotes, NOT zero hallucinations — hybrid had 20 of its 52 SilverBullet answers marked wrong, and it also gives wrong answers on deleted facts)."
   - "On vaults from unseen seeds, accuracy drops from 0.93 as written to 0.43–0.79 across six rewording sets; wrong answers on deleted facts: 108/774 (reworded), 144/160 (unnamed description), 132/210 (last fact of a two-step question)."
   - "On 301 real MIT SilverBullet pages (90 AI-authored questions: 60 by our auditor who saw adapter code, 30 by ChatGPT without seeing code, plus training-data overlap caveat), hybrid scored 32/60 (53%; 12/20 on ChatGPT), refused 22/30 (21/28 excluding answer-key errata a047 and a051 — below our 26/30 bar), and posted the lowest R@5 (0.683)."
@@ -79,13 +79,13 @@ charts:
     subtitle: "Synthetic vault: 202 notes · 91 questions (69 answerable, 22 unanswerable). Source: upstream bench/LEADERBOARD.md."
     type: "grouped-bar"
     unit: "ratio"
-    footnote: "tangleclaw-hybrid and mempalace are self-reported; all other shown rows are CI-reproduced. Faithful quotes ties at 1.00 across all 11 rows. 8 of 11 rows shown; sqlite-graph-memory, second-brain and sqlite-fts5 are in the table below."
+    footnote: "mempalace is self-reported; all other shown rows are CI-reproduced. Faithful quotes ties at 1.00 across all 11 rows. 8 of 11 rows shown; sqlite-graph-memory, second-brain and sqlite-fts5 are in the table below."
     series:
       - label: "tangleclaw-hybrid"
         value: 0.96
         secondaryValue: 1.00
         highlight: true
-        badge: "self-reported"
+        badge: "CI"
       - label: "fidelis 0.2.0"
         value: 0.42
         secondaryValue: 0.18
@@ -203,11 +203,11 @@ Because the system can only quote text that actually exists in the vault, it ach
 
 On December 29, 2026, the upstream maintainer merged our three-model adapter (`tangleclaw-hybrid`, [`PR #183`](https://github.com/tonydzi/sqlite-graph-memory/pull/183)).
 
-Compared to our earlier no-model baseline (currently 8th of 11 rows on the board, and CI-reproduced), `tangleclaw-hybrid` landed **first or tied for first in every single column** of `memory-bench v0.1` as of December 30, 2026 — finding `100%` of the right notes, answering `96%` correctly without an LLM, and refusing `100%` of unanswerable questions with only `1%` false refusals.
+Compared to our earlier no-model baseline (currently 8th of 11 rows on the board, and CI-reproduced), `tangleclaw-hybrid` landed **first or tied for first in every single column** of `memory-bench v0.1` as of January 1, 2027 — finding `100%` of the right notes, answering `96%` correctly without an LLM, and refusing `100%` of unanswerable questions with only `1%` false refusals.
 
 <!-- visual:headline-chart -->
 
-Three caveats belong right beside that headline. Every system on the board ties at `100%` on faithful quotes. `tangleclaw-hybrid` is currently marked **self-reported** because upstream's automated CI does not rerun the three-model pipeline yet (we ran and verified it ourselves on a standard 4-vCPU GitHub Actions Linux runner with `0.0000` drift). And the score is not fully blind: we added one refusal rule after a check on this same public vault failed. On twenty unseen synthetic vaults, the adapter answered `93%` correctly.
+Three caveats belong right beside that headline. Every system on the board ties at `100%` on faithful quotes. Upstream's CI reruns `tangleclaw-hybrid` only when one of its inputs changes, not on every push. And the score is not fully blind: we added one refusal rule after a check on this same public vault failed. On twenty unseen synthetic vaults, the adapter answered `93%` correctly.
 
 ---
 
@@ -215,7 +215,7 @@ Three caveats belong right beside that headline. Every system on the board ties 
 
 A `96%` headline looks great in a launch thread, but we already knew it was not the whole story.
 
-Synthetic benchmarks share clean templates. A system that crushes lab flashcards can still fall apart the moment it meets real human writing.
+Synthetic benchmarks share clean templates. A system that crushes lab flashcards can still fall apart the moment it meets real documentation.
 
 So before `PR #183` was merged, we had already tested the same adapter on **301 real, messy SilverBullet documentation pages**. We used 90 AI-authored questions: 60 written by our auditor, who had seen our adapter code, and 30 by ChatGPT, which had not. We ran it against `tangleclaw-style` first, then added five more unchanged adapters from the repo once those results were known. Nothing was tuned on these pages.
 
@@ -243,7 +243,7 @@ When your builders, architect, integrator, compute node, and auditor work in sep
 
 ## Technical Appendix: Full Benchmark Data & Audit Ledger
 
-*This is a summary of our records as of December 30, 2026. The public results can be checked in upstream [`tonydzi/sqlite-graph-memory`](https://github.com/tonydzi/sqlite-graph-memory). The sealed audit scores are our own and cannot be rerun from there.*
+*This is a summary of our records as of January 1, 2027. The public results can be checked in upstream [`tonydzi/sqlite-graph-memory`](https://github.com/tonydzi/sqlite-graph-memory). The sealed audit scores are our own and cannot be rerun from there.*
 
 ### A. Fleet Architecture & Separation of Powers
 
@@ -296,11 +296,11 @@ The rejection of Attempt 2 (`23/26` against `24/26`) shows why we separate the r
 
 ### D. Upstream `memory-bench v0.1` Leaderboard (`202` Notes · `91` Questions)
 
-*Source: verbatim from upstream [`bench/LEADERBOARD.md`](https://github.com/tonydzi/sqlite-graph-memory/blob/main/bench/LEADERBOARD.md) as of December 30, 2026 (`69` answerable, `22` with no answer in the vault).*
+*Source: verbatim from upstream [`bench/LEADERBOARD.md`](https://github.com/tonydzi/sqlite-graph-memory/blob/main/bench/LEADERBOARD.md) as of January 1, 2027 (`69` answerable, `22` with no answer in the vault).*
 
 | System | R@5 | R@10 | Answer | Verbatim Cite | Faithful Quotes | Abstains When Absent | False Abstain ↓ | CI-Reproduced |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| **`tangleclaw-hybrid`** (`reference`) | **1.00** | **1.00** | **0.96** | **0.96** | **1.00** | **1.00** | **0.01** | **self-reported** |
+| **`tangleclaw-hybrid`** (`reference`) | **1.00** | **1.00** | **0.96** | **0.96** | **1.00** | **1.00** | **0.01** | **yes** |
 | `plain-rag` (`reference`) | 0.93 | 0.94 | 0.33 | 0.33 | 1.00 | 0.18 | 0.20 | yes |
 | `sqlite-graph-memory-vector` (`0.3.0`) | 0.88 | 0.92 | 0.33 | 0.33 | 1.00 | 0.45 | 0.26 | yes |
 | `mem0-local` (`2.2.1`) | 0.87 | 0.92 | 0.36 | 0.36 | 1.00 | 0.14 | 0.13 | yes |
@@ -313,7 +313,7 @@ The rejection of Attempt 2 (`23/26` against `24/26`) shows why we separate the r
 | `sqlite-fts5` (`reference`) | 0.76 | 0.76 | 0.42 | 0.42 | 1.00 | 0.00 | 0.04 | yes |
 
 - **First or tied for first in every column:** Every single row on the board ties at `1.00` on `faithful quotes`, so the leaderboard claim is always framed precisely as first or tied for first.
-- **Self-reported provenance & compute cost:** `tangleclaw-hybrid` is **self-reported** because upstream CI does not rerun the 3-model pipeline yet (`tangleclaw-style` and `plain-rag` are both `CI-reproduced`). Verified on a 4-vCPU GitHub Actions `ubuntu-latest` runner: `5m50s` cold (`~3.4 s/question`), `3.1 GiB` peak RSS, `0.0000` drift, and `0/91` diffs between macOS CPU and `Monad-1` Linux CPU.
+- **Provenance & compute cost:** `tangleclaw-hybrid` is **CI-reproduced** since PR #210, in its own job (`tangleclaw-style` and `plain-rag` are too). That job took 6 to 13 minutes on eight test runs, depending on the runner's CPU. Verified on a 4-vCPU GitHub Actions `ubuntu-latest` runner: `5m50s` cold (`~3.4 s/question`), `3.1 GiB` peak RSS, `0.0000` drift, and `0/91` diffs between macOS CPU and `Monad-1` Linux CPU.
 - **Unseen synthetic generalization:** Across 20 unseen synthetic seeds, `tangleclaw-hybrid` held `0.971` R@5, `0.986` R@10, `0.927` answer accuracy (`0.915` verbatim cite), `0.998` abstention, and `0.022` false abstain (vs. `0.426` answer and `0.455` abstention for `tangleclaw-style` v2 on the same 20 seeds). On `absent_attribute`, it abstained `12/12` (`1.00`). One refusal rule was added after a deleted-fact check on the committed synthetic vault failed, so the committed row is explicitly disclosed as not fully blind.
 
 ---
