@@ -91,9 +91,9 @@ const panels: Panel[] = [
     number: 17,
     group: "Workspace",
     title: "Fleet & Authority",
-    note: "Check the role of a project and which coordinator can manage sibling seats.",
+    note: "Check the role of a project, PR merge permission and which coordinator can manage sibling seats.",
     guide: "help-fleets-and-roles#fleet-coordinators",
-    keys: ["fleetCoordinator", "decisionAuthorityPolicy"],
+    keys: ["fleetCoordinator", "decisionAuthorityPolicy", "mayMergePrs"],
   },
   {
     number: 18,

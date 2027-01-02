@@ -1882,7 +1882,7 @@
       "id": 17,
       "title": "Fleet & Authority",
       "image": "settings-atlas/17-workspace-settings-fleet.png",
-      "sha256": "bfc512c7828821653b0d5a2a66d09a9ac6fbeb1b146f6b841883f3bc5cba60f1",
+      "sha256": "c5a5a2ea3823916370906702fe817a647566d6acb197ed98865ef52b3011c97f",
       "hotspots": [
         {
           "id": "17-1",
@@ -1945,9 +1945,9 @@
           "id": "17-2-settings",
           "label": "Fleet Settings",
           "bounds": {
-            "x": 90.069444,
+            "x": 90.052083,
             "y": 19.333333,
-            "w": 7.708333,
+            "w": 7.725694,
             "h": 4.888889
           },
           "docHref": "/docs/help-fleets-and-roles#fleet-coordinators",
@@ -1961,13 +1961,32 @@
           "watchOut": "Changes there may affect the whole team."
         },
         {
+          "id": "17-3-merge",
+          "label": "May merge PRs",
+          "bounds": {
+            "x": 17.70833,
+            "y": 26.5,
+            "w": 80.97222,
+            "h": 9.7
+          },
+          "docHref": "/docs/settings-registry-project#may-merge-prs-maymergeprs",
+          "scope": "project",
+          "registryKey": "mayMergePrs",
+          "safety": "Only a signed-in Operator can grant or revoke PR merge permission. Merge methods and review holds still apply.",
+          "shortSummary": "Choose whether this standalone project may merge pull requests.",
+          "plainEnglish": "This switch controls whether a standalone project can merge pull requests in its registered Git checkout. It starts off, requires a signed-in Operator to change, and records every decision immediately.",
+          "whenToChange": "Turn it on only for a unique standalone repository with a readable Git origin where you want the session to merge approved PRs. Fleet lanes remain governed by fleet roles.",
+          "optionsExplained": "Off by default so pull requests stay open for manual or Integrator merge. On allows merging within branch protection, merge-method limits, and active review holds.",
+          "watchOut": "Fleet seats cannot enable this switch; it is only available on standalone checkouts with a unique readable Git origin."
+        },
+        {
           "id": "17-3",
           "label": "Sibling authority",
           "bounds": {
             "x": 17.70833,
-            "y": 26.11111,
+            "y": 36.7,
             "w": 80.97222,
-            "h": 6.55556
+            "h": 6.2
           },
           "docHref": "/docs/help-fleets-and-roles#fleet-coordinators",
           "scope": "Fleet",
@@ -1983,9 +2002,9 @@
           "label": "Fleet Coordinator / Decider",
           "bounds": {
             "x": 17.70833,
-            "y": 33.33333,
+            "y": 43.3,
             "w": 80.97222,
-            "h": 7.66667
+            "h": 7.4
           },
           "docHref": "/docs/settings-registry-project#fleet-coordinator-decider-fleetcoordinator",
           "scope": "project",
@@ -2001,10 +2020,10 @@
           "id": "17-5",
           "label": "Cancel",
           "bounds": {
-            "x": 83.95833,
-            "y": 92.55556,
-            "w": 5.34722,
-            "h": 5.22222
+            "x": 83.799913,
+            "y": 92.777778,
+            "w": 5.555556,
+            "h": 4.888889
           },
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
@@ -2020,10 +2039,10 @@
           "id": "17-6",
           "label": "Save Properties",
           "bounds": {
-            "x": 89.72222,
-            "y": 92.55556,
-            "w": 8.95833,
-            "h": 5.22222
+            "x": 89.911024,
+            "y": 92.777778,
+            "w": 8.630642,
+            "h": 4.888889
           },
           "docHref": "/docs/help-settings#project-settings",
           "scope": "Operator",
